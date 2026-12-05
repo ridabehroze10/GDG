@@ -1,0 +1,4 @@
+
+> tokenequity-frontend@0.1.0 lint
+> oxlint --deny-warnings -c .oxlintrc.json src
+

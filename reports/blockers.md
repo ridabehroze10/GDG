@@ -1,0 +1,8 @@
+1. **Live budget nearly exhausted (blocks Coverage/Recovery/Efficiency evidence).** 96/100 generation calls and 70/150 embedding calls used; ~$0.40 of $2.75 settled (incl. $0.26 unreconciled reservations from timed-out/unknown-usage calls). The cap is a call count, not dollars. Completing the gate needs roughly 45–60 more generation calls (6+ cold cases incl. Urdu-script + correction, the warm-session workload W01, and a live fault-injection fallback case). Caps were **not** raised; a human must decide whether to raise `APP_MAX_GENERATION_CALLS` (dollar ceiling would remain $2.75).
+2. **Only 2 live paired cases on the candidate commit** (A01, A02 — both held-out). The 8-case and 10-case runs on pre-candidate code are reported as STALE and do not count.
+3. **No live fallback has ever been observed** (0 fallbacks in 20 live optimized runs); recovery is verified only with mocked fault injection.
+4. **Efficiency gate fails for single-question cold starts:** one-time fact extraction (~1k tokens, output-priced) cancels the ~48% per-request reduction on ~2k-token histories. Multi-question warm sessions and longer histories (X01, ~4.5k tokens) — where savings should amortise — have not been measured live.
+5. **Container vulnerability scan not run** (disk full / Docker unavailable).
+6. **Billing not reconciled** with Cloud Billing (lag); all costs are receipt × price-table estimates.
+
+Protocol deviations to disclose: revisions 00001/00002 were deployed before the QA protocol was received (00002 after the build phase, before the local gate); Cloud Run timeout 300 s vs 60 s; router thresholds were calibrated on the 10 default cases (held-out: U03, C03 and the newly frozen A01, A02, N01, Q01, D02, G01, X01).

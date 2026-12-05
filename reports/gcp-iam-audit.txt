@@ -1,0 +1,32 @@
+## user-managed keys on runtime SA
+## run service IAM policy
+{
+  "etag": "BwZh4SQ4fUs=",
+  "version": 1
+}
+## run service config
+metadata:
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: '1'
+        run.googleapis.com/client-name: gcloud
+        run.googleapis.com/client-version: 594.0.1
+        run.googleapis.com/startup-cpu-boost: 'true'
+    spec:
+      containerConcurrency: 2
+      serviceAccountName: tokenequity-run@gdp-event-ywjjb5.iam.gserviceaccount.com
+      timeoutSeconds: 300
+## env vars (non-sensitive values shown; others redacted)
+[('APP_ENV', 'cloud'), ('GOOGLE_CLOUD_PROJECT', '<set>'), ('GOOGLE_CLOUD_LOCATION', '<set>'), ('FIRESTORE_DATABASE', '<set>'), ('STORAGE_BACKEND', '<set>'), ('GEMINI_MODEL', '<set>'), ('GEMINI_EMBED_MODEL', '<set>'), ('EMBED_BATCH_SIZE', '<set>'), ('GEMINI_THINKING_LEVEL', '<set>'), ('APP_AI_BUDGET_USD', '2.75'), ('APP_MAX_GENERATION_CALLS', '100'), ('APP_MAX_EMBED_CALLS', '150'), ('APP_MAX_BENCHMARK_CASES', '<set>'), ('BENCHMARK_OUTPUT_TOKENS', '<set>'), ('APP_LIVE_ENABLED', 'true'), ('ALLOWED_ORIGINS', ''), ('REQUEST_TIMEOUT_SECONDS', '50'), ('APP_API_KEY', '<secretRef>')]
+## project roles held by runtime SA
+roles/aiplatform.user
+roles/datastore.user
+## secret IAM
+[('roles/secretmanager.secretAccessor', ['serviceAccount:tokenequity-run@gdp-event-ywjjb5.iam.gserviceaccount.com'])]
+## default compute SA roles (Cloud Build / source deploy)
+serviceAccount:986323853135@cloudbuild.gserviceaccount.com	roles/cloudbuild.builds.builder
+serviceAccount:986323853135-compute@developer.gserviceaccount.com	roles/editor

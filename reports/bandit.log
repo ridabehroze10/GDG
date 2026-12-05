@@ -1,0 +1,10 @@
+[tester]	WARNING	nosec encountered (B607), but no failed test on file backend/app/benchmark.py:54
+[tester]	WARNING	nosec encountered (B603), but no failed test on file backend/app/benchmark.py:54
+[tester]	WARNING	nosec encountered (B607), but no failed test on file backend/app/benchmark.py:54
+[tester]	WARNING	nosec encountered (B603), but no failed test on file backend/app/benchmark.py:54
+[tester]	WARNING	nosec encountered (B607), but no failed test on file backend/app/benchmark.py:55
+[tester]	WARNING	nosec encountered (B603), but no failed test on file backend/app/benchmark.py:55
+[tester]	WARNING	nosec encountered (B607), but no failed test on file backend/app/benchmark.py:55
+[tester]	WARNING	nosec encountered (B603), but no failed test on file backend/app/benchmark.py:55
+[tester]	WARNING	nosec encountered (B607), but no failed test on file backend/app/benchmark.py:55
+[tester]	WARNING	nosec encountered (B603), but no failed test on file backend/app/benchmark.py:55

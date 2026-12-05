@@ -1,0 +1,72 @@
+{
+ "commit": "3d54fd4a295a42cb4094463f1d7a54a466474e9c",
+ "code_dirty_at_run": false,
+ "generated_at": "2026-12-05T11:43:59.050496+00:00",
+ "candidate_image": null,
+ "steps": {
+  "pytest": {
+   "exit": 0,
+   "cmd": "backend/.venv/bin/python -m pytest backend/tests/unit backend/tests/integration backend/tests/security -q -p no:cacheprovider --junitxml=reports/tests.xml",
+   "version": "pytest 9.2.0",
+   "ran_at": "2026-12-05T11:43:13.370716+00:00"
+  },
+  "pip_audit": {
+   "exit": 0,
+   "cmd": "/private/tmp/claude-501/s/392917269486/scratchpad/toolsvenv/bin/pip-audit -r backend/requirements.txt -f json -o reports/python-audit.json",
+   "version": "pip-audit 2.10.1",
+   "ran_at": "2026-12-05T11:43:48.091588+00:00"
+  },
+  "bandit": {
+   "exit": 1,
+   "cmd": "/private/tmp/claude-501/s/392917269486/scratchpad/toolsvenv/bin/bandit -r backend/app backend/scripts -f json -o reports/bandit.json -q",
+   "version": "bandit 1.9.4\n  python version = 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+   "ran_at": "2026-12-05T11:43:48.534011+00:00"
+  },
+  "gitleaks_history": {
+   "exit": 0,
+   "cmd": "/opt/homebrew/bin/gitleaks git . --redact --no-banner --report-format json --report-path reports/gitleaks-history.json",
+   "version": "8.30.1",
+   "ran_at": "2026-12-05T11:43:48.810434+00:00"
+  },
+  "gitleaks_worktree": {
+   "exit": 0,
+   "cmd": "/opt/homebrew/bin/gitleaks dir . --redact --no-banner --report-format json --report-path reports/gitleaks-worktree.json",
+   "version": null,
+   "ran_at": "2026-12-05T11:43:49.310446+00:00"
+  },
+  "npm_ci": {
+   "exit": 0,
+   "cmd": "npm ci",
+   "version": "11.21.3",
+   "ran_at": "2026-12-05T11:43:51.399133+00:00"
+  },
+  "npm_lint": {
+   "exit": 0,
+   "cmd": "npm run lint",
+   "version": null,
+   "ran_at": "2026-12-05T11:43:52.385783+00:00"
+  },
+  "npm_build": {
+   "exit": 0,
+   "cmd": "npm run build",
+   "version": null,
+   "ran_at": "2026-12-05T11:43:55.797531+00:00"
+  },
+  "npm_audit": {
+   "exit": 0,
+   "cmd": "npm audit --json",
+   "ran_at": "2026-12-05T11:43:56.590006+00:00"
+  },
+  "trivy_config": {
+   "exit": 0,
+   "cmd": "/opt/homebrew/bin/trivy config --quiet --format json --output reports/trivy-config.json Dockerfile",
+   "version": "Version: 0.77.0\nCheck Bundle:\n  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058\n  DownloadedAt: 2026-12-05 11:39:16.097708 +0000 UTC",
+   "ran_at": "2026-12-05T11:43:59.022160+00:00"
+  },
+  "trivy_image": {
+   "exit": null,
+   "status": "NOT RUN",
+   "reason": "no locally built candidate image (CANDIDATE_IMAGE unset)"
+  }
+ }
+}

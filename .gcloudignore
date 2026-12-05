@@ -9,7 +9,8 @@ frontend/dist
 **/__pycache__
 **/*.pyc
 .git
-backend/benchmark_results
+benchmarks/results
+reports
 **/*credentials*.json
 **/application_default_credentials.json
 cloud-env.yaml

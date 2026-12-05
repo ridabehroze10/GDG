@@ -86,11 +86,24 @@ For offline UI work only, `STORAGE_BACKEND=memory` uses a non-persistent in-memo
 ### Benchmark (CLI)
 
 ```bash
-cd backend && .venv/bin/python -m app.benchmark --cases L01 L02 L03    # start with 3; writes benchmark_results/*.json
+cd backend && APP_LIVE_ENABLED=true .venv/bin/python -m app.benchmark --cases L01 L02 L03 [--warm W01]
+# writes benchmarks/results/run_<UTC>/{case_results.json,case_results.csv,usage_receipts.jsonl}
 ```
 
-There are 13 frozen synthetic cases in `backend/tests/fixtures/benchmark.json`, built by `build_fixtures.py`. The default run uses
-10 of them: L01–L04, U01, U02, U04, U05, C01 and C02. Each case costs about 3 arm generations + 1 extraction + 2 embedding requests.
+There are 20 frozen synthetic cases plus 1 warm-session workload in `benchmarks/fixtures/benchmark.json` (built by
+`build_fixtures.py`; sha256 recorded per run). The default 10 (L01–L04, U01, U02, U04, U05, C01, C02) were used for router
+calibration. U03, C03, A01, A02, N01, Q01, D02, G01 and X01 are held out. A cold case costs 3 arm generations + 1 extraction
++ 2–3 embedding requests.
+
+### Release gate
+
+```bash
+TOOLS_BIN=<dir with bandit/pip-audit> backend/.venv/bin/python scripts/verify_release.py --run-local
+```
+
+This runs tests, scanners and the frontend gate, then writes `reports/RELEASE_GATE.md`, `BENCHMARK_REPORT.md` and
+`SECURITY_REPORT.md` from the artifacts. It exits nonzero when evidence is missing, failed or stale against the commit.
+A zero exit is still not a deployment approval.
 
 ## Cloud Run deployment
 
@@ -136,16 +149,22 @@ gcloud run deploy tokenequity --source . --project <PROJECT> --region <REGION> \
 
 ## Tested models
 
-None yet. This is pending live configuration. Model IDs and prices will be recorded here only after `scripts/smoke.py --live` succeeds.
+`gemini-3.8-flash` (generation, thinking level LOW) and `gemini-embedding-2` (3072-dim), via Vertex AI on the `global`
+endpoint. Prices come from the official Vertex AI pricing page, retrieved 2026-12-05 (`backend/pricing.json`). Gemini 3.8
+Flash pricing is introductory and valid through 2026-12-31. The guard refuses calls after that date until the table is
+updated.
 
-## Verification log
+## Verification status
 
-| Date | Check | Result |
-|---|---|---|
-| 2026-12-05 | `pytest` (fake provider, in-memory) | 42 passed |
-| 2026-12-05 | `npm run build` | OK |
-| 2026-12-05 | local server, memory store: /health, SPA, chat refused when live disabled | OK |
-| — | Firestore round trip | not run (no gcloud/ADC on dev machine) |
-| — | Live Gemini generation / embeddings | not run |
-| — | Benchmark | not run |
-| — | Cloud Run deploy | not run |
+See `reports/RELEASE_GATE.md`. The automated gate result as of commit `3d54fd4` is **NO-GO**:
+
+- **Build:** PASS.
+- **Privacy:** PASS.
+- **Quality:** PASS on 2 live held-out cases.
+- **Security:** NOT RUN, because the container image scan was blocked.
+- **Coverage / Recovery:** NOT RUN, because only 2 live cases fit the remaining call budget.
+- **Budget:** FAIL, with 96/100 generation calls used.
+- **Efficiency:** FAIL. Net generation-token savings were −0.8% including one-time prep, on single-question cold starts
+  over ~2k-token histories. Excluding prep they were +47.9%.
+
+No deployment of the candidate has been made or approved.

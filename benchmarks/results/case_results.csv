@@ -1,0 +1,7 @@
+case,run,category,language,arm,pass_final,pass_first_attempt,critical_correct,critical_total,input_tokens,generation_tokens,overhead_tokens,prep_overhead_tokens,cost_usd,latency_ms,fallback,error,failed_fields
+A01,cli-d948b57ada06,adversarial_lexical,english+roman_urdu,full,True,True,1,1,2083,2096,0,0,0.001611,10145,False,,{}
+A01,cli-d948b57ada06,adversarial_lexical,english+roman_urdu,truncated,False,False,0,1,713,855,0,0,0.00106725,5908,False,,"{""rate_limit_per_minute"": {""expected"": 120, ""actual"": null, ""correct"": false, ""critical"": true}}"
+A01,cli-d948b57ada06,adversarial_lexical,english+roman_urdu,optimized,True,True,1,1,981,1172,0,1076,0.0014582,29505,False,,{}
+A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,full,True,True,1,1,2078,2137,0,0,0.00177975,14702,False,,{}
+A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,truncated,True,True,1,1,790,816,0,0,0.00069,11320,False,,{}
+A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,optimized,True,True,1,1,968,1032,0,987,0.0009732,31101,False,,{}
