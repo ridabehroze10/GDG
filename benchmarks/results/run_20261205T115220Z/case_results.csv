@@ -1,0 +1,3 @@
+case,kind,category,language,arm,pass_final,pass_first_attempt,critical_correct,critical_total,input_tokens,generation_tokens,overhead_tokens,prep_overhead_tokens,embedding_tokens,cost_usd,latency_ms,fallback,mode_used,raw_turn_recall,evidence_recall,error,failed_fields
+L03+fault,cold_start,fault_injection,english,full,True,True,1,1,2095,2176,0,0,0,0.001875,7862,False,full,,,,
+L03+fault,cold_start,fault_injection,english,optimized,True,True,1,1,2530,2609,0,1142,1914,0.00220175,31611,True,strict,1.0,1.0,,

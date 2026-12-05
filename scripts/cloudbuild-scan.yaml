@@ -1,0 +1,30 @@
+# Builds the release-candidate image exactly as the Dockerfile defines it and scans it with Trivy.
+# No push, no deploy: the image exists only on the ephemeral build worker. Results go to GCS as artifacts.
+steps:
+- id: build
+  name: gcr.io/cloud-builders/docker
+  args: ["build", "-t", "tokenequity-candidate:scan", "--build-arg", "BUILDKIT_INLINE_CACHE=0", "."]
+- id: export
+  name: gcr.io/cloud-builders/docker
+  entrypoint: bash
+  args: ["-c", "docker image inspect tokenequity-candidate:scan --format '{{.Id}}' > /workspace/image_id.txt && docker save tokenequity-candidate:scan -o /workspace/image.tar && sha256sum /workspace/image.tar | cut -d' ' -f1 > /workspace/image_tar_sha256.txt && cat /workspace/image_id.txt"]
+- id: trivy
+  name: mirror.gcr.io/aquasec/trivy:0.77.0
+  args: ["image", "--cache-dir", "/workspace/.trivycache", "--input", "/workspace/image.tar", "--scanners", "vuln,secret",
+         "--format", "json", "--output", "/workspace/trivy-image.json"]
+- id: trivy-version
+  name: mirror.gcr.io/aquasec/trivy:0.77.0
+  args: ["version", "--cache-dir", "/workspace/.trivycache", "--format", "json"]
+- id: save-version
+  name: mirror.gcr.io/aquasec/trivy:0.77.0
+  entrypoint: sh
+  args: ["-c", "trivy version --cache-dir /workspace/.trivycache --format json > /workspace/trivy-version.json; echo ${_COMMIT} > /workspace/commit.txt"]
+artifacts:
+  objects:
+    location: gs://run-sources-gdp-event-ywjjb5-asia-south1/qa-scan/${_COMMIT}/
+    paths: ["/workspace/trivy-image.json", "/workspace/trivy-version.json", "/workspace/image_id.txt", "/workspace/image_tar_sha256.txt", "/workspace/commit.txt"]
+substitutions:
+  _COMMIT: unknown
+timeout: 1800s
+options:
+  logging: CLOUD_LOGGING_ONLY
