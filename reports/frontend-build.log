@@ -2,13 +2,27 @@
 > tokenequity-frontend@0.1.0 build
 > tsc -b && vite build
 
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:11:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 vite v8.4.1 building client environment for production...
 transforming...
-✓ 24 modules transformed.
+✓ 27 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                   0.39 kB │ gzip:  0.26 kB
-dist/assets/index-Bkmp4955.css    4.02 kB │ gzip:  1.31 kB
-dist/assets/index-DaCH9LWh.js   255.97 kB │ gzip: 77.68 kB
+dist/index.html                                                   0.41 kB │ gzip:  0.28 kB
+dist/assets/geist-mono-symbols2-wght-normal-CO5SzqOn.woff2        5.81 kB
+dist/assets/geist-mono-cyrillic-ext-wght-normal-X_5orZeX.woff2    6.17 kB
+dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2         7.42 kB
+dist/assets/geist-mono-vietnamese-wght-normal-DadHysG0.woff2      7.69 kB
+dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2           8.00 kB
+dist/assets/geist-mono-cyrillic-wght-normal-DiZS0aHC.woff2       12.94 kB
+dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2      14.69 kB
+dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2            15.08 kB
+dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2           16.51 kB
+dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2          23.12 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2               29.40 kB
+dist/assets/index-CRGs3Fkf.css                                   20.04 kB │ gzip:  5.36 kB
+dist/assets/index-DADX43XV.js                                   287.51 kB │ gzip: 86.08 kB
 
-✓ built in 442ms
+✓ built in 446ms

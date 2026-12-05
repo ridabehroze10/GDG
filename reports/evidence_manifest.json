@@ -1,72 +1,72 @@
 {
- "commit": "01bd6a5a96f59dc03c425b2208a1b6959dac01b2",
+ "commit": "25361a9f3a8965a51b7c7fe1376df0472488c37e",
  "code_dirty_at_run": false,
- "generated_at": "2026-12-05T12:19:49.120872+00:00",
+ "generated_at": "2026-12-05T12:56:08.807262+00:00",
  "candidate_image": null,
  "steps": {
   "pytest": {
    "exit": 0,
    "cmd": "backend/.venv/bin/python -m pytest backend/tests/unit backend/tests/integration backend/tests/security -q -p no:cacheprovider --junitxml=reports/tests.xml",
    "version": "pytest 9.2.0",
-   "ran_at": "2026-12-05T12:19:08.292660+00:00"
+   "ran_at": "2026-12-05T12:55:23.067762+00:00"
   },
   "pip_audit": {
    "exit": 0,
    "cmd": "/private/tmp/claude-501/s/392917269486/scratchpad/toolsvenv/bin/pip-audit -r backend/requirements.txt -f json -o reports/python-audit.json",
    "version": "pip-audit 2.10.1",
-   "ran_at": "2026-12-05T12:19:35.187038+00:00"
+   "ran_at": "2026-12-05T12:55:54.913760+00:00"
   },
   "bandit": {
    "exit": 1,
    "cmd": "/private/tmp/claude-501/s/392917269486/scratchpad/toolsvenv/bin/bandit -r backend/app backend/scripts -f json -o reports/bandit.json -q",
    "version": "bandit 1.9.4\n  python version = 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
-   "ran_at": "2026-12-05T12:19:35.632209+00:00"
+   "ran_at": "2026-12-05T12:55:55.327984+00:00"
   },
   "gitleaks_history": {
    "exit": 0,
    "cmd": "/opt/homebrew/bin/gitleaks git . --redact --no-banner --report-format json --report-path reports/gitleaks-history.json",
    "version": "8.30.1",
-   "ran_at": "2026-12-05T12:19:39.089800+00:00"
+   "ran_at": "2026-12-05T12:55:59.016185+00:00"
   },
   "gitleaks_worktree": {
    "exit": 0,
    "cmd": "/opt/homebrew/bin/gitleaks dir . --redact --no-banner --report-format json --report-path reports/gitleaks-worktree.json",
    "version": null,
-   "ran_at": "2026-12-05T12:19:40.429037+00:00"
+   "ran_at": "2026-12-05T12:56:00.572727+00:00"
   },
   "npm_ci": {
    "exit": 0,
    "cmd": "npm ci",
    "version": "11.21.3",
-   "ran_at": "2026-12-05T12:19:42.120742+00:00"
+   "ran_at": "2026-12-05T12:56:02.127653+00:00"
   },
   "npm_lint": {
    "exit": 0,
    "cmd": "npm run lint",
    "version": null,
-   "ran_at": "2026-12-05T12:19:43.111380+00:00"
+   "ran_at": "2026-12-05T12:56:02.995952+00:00"
   },
   "npm_build": {
    "exit": 0,
    "cmd": "npm run build",
    "version": null,
-   "ran_at": "2026-12-05T12:19:46.382549+00:00"
+   "ran_at": "2026-12-05T12:56:05.899704+00:00"
   },
   "npm_audit": {
    "exit": 0,
    "cmd": "npm audit --json",
-   "ran_at": "2026-12-05T12:19:47.142566+00:00"
+   "ran_at": "2026-12-05T12:56:06.702448+00:00"
   },
   "trivy_config": {
    "exit": 0,
    "cmd": "/opt/homebrew/bin/trivy config --quiet --format json --output reports/trivy-config.json Dockerfile",
    "version": "Version: 0.77.0\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-12-05 07:03:35.145195347 +0000 UTC\n  NextUpdate: 2026-12-06 07:03:35.145194976 +0000 UTC\n  DownloadedAt: 2026-12-05 12:15:42.870478 +0000 UTC\nCheck Bundle:\n  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058\n  DownloadedAt: 2026-12-05 11:39:16.097708 +0000 UTC",
-   "ran_at": "2026-12-05T12:19:49.092565+00:00"
+   "ran_at": "2026-12-05T12:56:08.778685+00:00"
   },
   "trivy_image": {
    "exit": null,
    "status": "NOT RUN",
-   "reason": "skipped"
+   "reason": "no locally built candidate image (CANDIDATE_IMAGE unset)"
   }
  }
 }
