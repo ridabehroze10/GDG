@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { useApp } from "../app/AppContext";
 import { IChart, IClock, ICoin, ILayers, IPin, IProof, IVault } from "../ui/icons";
-import { Allocation, CompareBars, Empty, MeasuredTag, Panel, Skeleton, Sparkline, fmtInt, fmtPct, fmtUsd, signClass } from "../ui/viz";
+import { Allocation, CompareBars, Empty, MeasuredTag, Panel, Skeleton, Sparkline, fmtCostChange, fmtInt, fmtPct, fmtUsd, signClass } from "../ui/viz";
 
 export function SavingsHero({ compact = false }: { compact?: boolean }) {
   const { evidence: ev } = useApp();
@@ -51,20 +51,28 @@ export function SavingsHero({ compact = false }: { compact?: boolean }) {
 export function CostCard() {
   const { evidence: ev } = useApp();
   if (!ev) return <Panel title="Estimated cost" icon={<ICoin />}><Skeleton h={40} /></Panel>;
-  const c = ev.cost.cold_start, w = ev.cost.warm_session;
+  const b = ev.cost_breakdown?.cold_start, w = ev.cost_breakdown?.warm_session ?? null;
+  const c = ev.cost.cold_start;
   return (
-    <Panel title="Estimated cost" icon={<ICoin />} right={<span className="pill">estimate</span>}>
-      <div className={`metric metric-lg ${signClass(c.net_pct)}`}>{fmtPct(c.net_pct)}</div>
-      <div className="label" style={{ marginTop: 4 }}>
-        {c.net_pct != null && c.net_pct < 0 ? "Costs more than full context today" : "Saved vs full context"} (single-question cases)
+    <Panel title="Estimated cost vs full context" icon={<ICoin />} right={<span className="pill">estimate</span>}>
+      <div className="stat-row">
+        <div>
+          <div className={`metric metric-lg ${signClass(b?.answer_only_pct)}`}>{fmtCostChange(b?.answer_only_pct)}</div>
+          <div className="tiny">per answer, after setup</div>
+        </div>
+        <div>
+          <div className={`metric metric-lg ${signClass(c.net_pct)}`}>{fmtCostChange(c.net_pct)}</div>
+          <div className="tiny">first question, incl. one-time setup</div>
+        </div>
       </div>
       <hr className="divider" />
       <dl className="kv">
-        <dt>Full context</dt><dd>{fmtUsd(c.full_usd)}</dd>
-        <dt>TokenEquity incl. setup + embeddings</dt><dd>{fmtUsd(c.optimized_incl_prep_and_embeddings_usd)}</dd>
-        <dt>4-question session</dt><dd className={signClass(w?.net_pct)}>{fmtPct(w?.net_pct)}</dd>
+        <dt>Full context ({b?.cases ?? "—"} questions)</dt><dd>{fmtUsd(c.full_usd)}</dd>
+        <dt>TokenEquity answers</dt><dd>{fmtUsd(b?.answer_only_usd)}</dd>
+        <dt>One-time setup (fact extraction + embedding)</dt><dd className="warn">{fmtUsd(b?.setup_usd)}</dd>
+        <dt>4-question session, setup included</dt><dd className={signClass(w?.total_pct)}>{fmtCostChange(w?.total_pct)}</dd>
       </dl>
-      <div className="tiny" style={{ marginTop: 8 }}>Fact extraction is billed at the output-token rate. Receipts × verified price table; not an invoice.</div>
+      <div className="tiny" style={{ marginTop: 8 }}>Answers are cheaper because the prompt is ~half the size, but the one-time setup costs more than it saves on these short (~2k-token) test chats. Receipts × verified price table; not an invoice.</div>
     </Panel>
   );
 }

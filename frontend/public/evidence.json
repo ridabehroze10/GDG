@@ -1,7 +1,7 @@
 {
  "source": "benchmarks/results/case_results.json (live Vertex AI runs on the release candidate)",
- "exported_at": "2026-12-05T12:29:52+00:00",
- "exported_from_commit": "248dc66",
+ "exported_at": "2026-12-05T13:25:39+00:00",
+ "exported_from_commit": "5025656",
  "measured": true,
  "model": "gemini-3.8-flash",
  "embed_model": "gemini-embedding-2",
@@ -239,6 +239,30 @@
    "optimized_incl_prep_and_embeddings_usd": 0.009113,
    "net_usd_saved": -0.00314,
    "net_pct": -52.57
+  }
+ },
+ "cost_breakdown": {
+  "cold_start": {
+   "cases": 10,
+   "full_usd": 0.018375,
+   "answer_only_usd": 0.013377,
+   "answer_only_pct": 27.2,
+   "fact_extraction_usd": 0.013673,
+   "history_embedding_usd": 0.004293,
+   "setup_usd": 0.017966,
+   "total_usd": 0.031344,
+   "total_pct": -70.58
+  },
+  "warm_session": {
+   "cases": 4,
+   "full_usd": 0.005973,
+   "answer_only_usd": 0.004449,
+   "answer_only_pct": 25.52,
+   "fact_extraction_usd": 0.004391,
+   "history_embedding_usd": 0.000273,
+   "setup_usd": 0.004664,
+   "total_usd": 0.009113,
+   "total_pct": -52.57
   }
  },
  "quality": {

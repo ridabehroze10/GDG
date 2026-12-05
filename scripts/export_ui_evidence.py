@@ -48,6 +48,34 @@ def main() -> int:
             "evidence_recall": ((opt or {}).get("retrieval") or {}).get("evidence_recall"),
             "run": r["_run"],
         })
+    # Where the money goes: per-answer cost vs one-time setup, from the same receipts (no new numbers).
+    breakdown = {}
+    for kind in ("cold_start", "warm_session"):
+        F = A = X = E = 0.0
+        n = 0
+        for r in eff:
+            full, opt = r["arms"].get("full"), r["arms"].get("optimized")
+            if r["kind"] != kind or not full or not opt:
+                continue
+            fc, oc = full["usage"].get("estimated_cost_usd"), opt["usage"].get("estimated_cost_usd")
+            if fc is None or oc is None:
+                continue
+            n += 1
+            F += fc
+            A += oc
+            for rc in r["prep_receipts"]:
+                if rc["purpose"] == "embedding":
+                    E += rc.get("estimated_cost_usd") or 0
+                else:
+                    X += rc.get("estimated_cost_usd") or 0
+        if n:
+            breakdown[kind] = {
+                "cases": n, "full_usd": round(F, 6), "answer_only_usd": round(A, 6),
+                "answer_only_pct": round(100 * (F - A) / F, 2) if F else None,
+                "fact_extraction_usd": round(X, 6), "history_embedding_usd": round(E, 6),
+                "setup_usd": round(X + E, 6), "total_usd": round(A + X + E, 6),
+                "total_pct": round(100 * (F - A - X - E) / F, 2) if F else None,
+            }
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()  # nosec
     out = {
         "source": "benchmarks/results/case_results.json (live Vertex AI runs on the release candidate)",
@@ -56,7 +84,7 @@ def main() -> int:
         "definition": "B = full-history generation tokens; O = optimized generation + fallback + one-time fact extraction "
                       "(when 'incl. prep'). Weighted (ΣB−ΣO)/ΣB. Embeddings reported separately. Costs are estimates from "
                       "receipts × verified price table, not an invoice.",
-        "per_arm": rep["per_arm"], "savings": rep["savings"], "cost": rep["cost"], "quality": rep["quality"],
+        "per_arm": rep["per_arm"], "savings": rep["savings"], "cost": rep["cost"], "cost_breakdown": breakdown, "quality": rep["quality"],
         "cases": cases, "case_count": len(cases),
         "limitations": ["Single run per case on frozen synthetic fixtures: descriptive evidence only.",
                         "Most histories are ~2k tokens; savings grow with history length.",

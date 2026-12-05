@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 export const fmtInt = (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
 export const fmtPct = (v: number | null | undefined, digits = 1) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(digits)}%`);
 export const fmtUsd = (v: number | null | undefined, digits = 4) => (v == null ? "—" : `${v < 0 ? "−" : ""}$${Math.abs(v).toFixed(digits)}`);
+/** Cost change in words: positive = cheaper, negative = more expensive. Avoids a bare "-70%" being misread as a saving. */
+export const fmtCostChange = (v: number | null | undefined, digits = 1) =>
+  v == null ? "—" : v >= 0 ? `${v.toFixed(digits)}% cheaper` : `${Math.abs(v).toFixed(digits)}% more`;
 export const signClass = (v: number | null | undefined) => (v == null ? "muted" : v > 0 ? "pos" : v < 0 ? "neg" : "muted");
 
 /** Sparkline over measured values (e.g. per-case net %), with a dashed zero line so negative results stay visible. */
@@ -89,6 +92,33 @@ export function Diverge({ value, max = 100 }: { value: number | null; max?: numb
       <span style={value >= 0 ? { left: "50%", width: `${w}%`, background: "linear-gradient(90deg,#3B82F6,#93C5FD)" }
         : { right: "50%", width: `${w}%`, background: "#FBBF24" }} />
     </span>
+  );
+}
+
+/** Full context vs TokenEquity cost, with the one-time setup shown as its own segments. */
+export function CostBars({ b }: { b: { full_usd: number; answer_only_usd: number; fact_extraction_usd: number; history_embedding_usd: number; total_usd: number } }) {
+  const max = Math.max(b.full_usd, b.total_usd, 1e-9);
+  const pc = (v: number) => `${(v / max) * 100}%`;
+  return (
+    <div className="stack" style={{ gap: 12 }}>
+      <div>
+        <div className="between label"><span>Full context</span><span className="num">{fmtUsd(b.full_usd)}</span></div>
+        <div className="bar" style={{ marginTop: 6 }}><span className="base" style={{ width: pc(b.full_usd) }} /></div>
+      </div>
+      <div>
+        <div className="between label"><span>TokenEquity, setup included</span><span className="num">{fmtUsd(b.total_usd)}</span></div>
+        <div className="bar" style={{ marginTop: 6 }}>
+          <span className="opt" style={{ width: pc(b.answer_only_usd), borderRadius: 0 }} />
+          <span className="ovh" style={{ left: pc(b.answer_only_usd), width: pc(b.fact_extraction_usd), borderRadius: 0 }} />
+          <span style={{ left: pc(b.answer_only_usd + b.fact_extraction_usd), width: pc(b.history_embedding_usd), background: "rgba(251,191,36,.55)", borderRadius: 0 }} />
+        </div>
+        <div className="legend" style={{ marginTop: 6 }}>
+          <span><i style={{ background: "linear-gradient(90deg,#1D4ED8,#60A5FA)" }} />answers {fmtUsd(b.answer_only_usd)}</span>
+          <span><i style={{ background: "repeating-linear-gradient(135deg,rgba(147,197,253,.7) 0 2px,rgba(147,197,253,.25) 2px 4px)" }} />fact extraction {fmtUsd(b.fact_extraction_usd)}</span>
+          <span><i style={{ background: "rgba(251,191,36,.55)" }} />embedding history {fmtUsd(b.history_embedding_usd)}</span>
+        </div>
+      </div>
+    </div>
   );
 }
 

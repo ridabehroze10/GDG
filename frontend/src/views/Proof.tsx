@@ -3,7 +3,7 @@ import { api, errText } from "../api";
 import { useApp } from "../app/AppContext";
 import type { Fixtures } from "../types";
 import { IClock, ICoin, IProof } from "../ui/icons";
-import { CompareBars, Diverge, Empty, MeasuredTag, Panel, Skeleton, fmtInt, fmtPct, fmtUsd, signClass } from "../ui/viz";
+import { CompareBars, CostBars, Diverge, Empty, MeasuredTag, Panel, Skeleton, fmtCostChange, fmtInt, fmtPct, fmtUsd, signClass } from "../ui/viz";
 
 const ARM_LABEL: Record<string, string> = { full: "Full context", truncated: "Naive last-6", optimized: "TokenEquity" };
 const passMark = (v: boolean | null | undefined) => v == null ? <span className="muted">error</span> : v ? <span className="good">pass</span> : <span className="bad">fail</span>;
@@ -67,6 +67,7 @@ export default function Proof() {
   const arms = ["full", "truncated", "optimized"].filter((a) => ev.per_arm[a]);
   const incl = ev.savings.cold_start_including_all_prep, excl = ev.savings.cold_start_excluding_prep;
   const cost = ev.cost.cold_start;
+  const bd = ev.cost_breakdown?.cold_start;
   const neg = ev.cases.filter((c) => (c.net_pct_incl_prep ?? 0) < 0);
   return (
     <>
@@ -91,13 +92,13 @@ export default function Proof() {
           </div>
           <CompareBars baseline={incl.sum_baseline ?? 0} optimized={incl.sum_optimized ?? 0} overhead={(incl.sum_optimized ?? 0) - (excl.sum_optimized ?? 0)} />
         </Panel>
-        <Panel title="Estimated monetary comparison" icon={<ICoin />} right={<span className="pill">estimate</span>}>
+        <Panel title="Estimated cost vs full context" icon={<ICoin />} right={<span className="pill">estimate</span>}>
           <div className="row" style={{ gap: 24, marginBottom: 14 }}>
-            <div><div className={`metric metric-lg ${signClass(cost.net_pct)}`}>{fmtPct(cost.net_pct)}</div><div className="tiny">{(cost.net_pct ?? 0) < 0 ? "more expensive than full context" : "cheaper than full context"}</div></div>
-            <div><div className="metric metric-md">{fmtUsd(cost.net_usd_saved, 4)}</div><div className="tiny">net difference</div></div>
+            <div><div className={`metric metric-lg ${signClass(bd?.answer_only_pct)}`}>{fmtCostChange(bd?.answer_only_pct)}</div><div className="tiny">per answer, after setup</div></div>
+            <div><div className={`metric metric-lg ${signClass(cost.net_pct)}`}>{fmtCostChange(cost.net_pct)}</div><div className="tiny">first question, incl. one-time setup</div></div>
           </div>
-          <CompareBars baseline={cost.full_usd * 1e6} optimized={cost.optimized_incl_prep_and_embeddings_usd * 1e6} unit="µ$" />
-          <div className="tiny" style={{ marginTop: 10 }}>Setup cost (fact extraction at the output-token rate, plus embeddings) outweighs per-answer savings on these ~2k-token histories. Savings grow with history length.</div>
+          {bd && <CostBars b={bd} />}
+          <div className="tiny" style={{ marginTop: 10 }}>The prompt is about half the size, so each answer costs less. The one-time setup (reading the history to extract facts, plus embedding it) is larger than those savings on these ~2k-token test chats, and new turns are re-extracted as a session grows.</div>
         </Panel>
       </div>
 

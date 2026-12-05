@@ -2,7 +2,7 @@
 import { AppProvider, connLabel, useApp } from "./app/AppContext";
 import { LogoMark } from "./ui/Logo";
 import { IExternal, IPin, IProof, IVault } from "./ui/icons";
-import { Allocation, CompareBars, MeasuredTag, Panel, Skeleton, Sparkline, fmtInt, fmtPct, signClass } from "./ui/viz";
+import { Allocation, CompareBars, MeasuredTag, Panel, Skeleton, Sparkline, fmtCostChange, fmtInt, fmtPct, signClass } from "./ui/viz";
 import { isExtension } from "./lib/platform";
 
 // Resolve the window id up front so sidePanel.open() runs synchronously inside the click's user gesture.
@@ -58,7 +58,7 @@ function PopupBody() {
           <Allocation recent={lastChat.context.recent_ids.length} retrieved={lastChat.context.retrieved_ids.length} paged={lastChat.context.paged_out_ids.length} />
         </div>)}
 
-      {ev && <div className="tiny">Estimated cost is <b className={signClass(ev.cost.cold_start.net_pct)}>{fmtPct(ev.cost.cold_start.net_pct)}</b> vs full context on single questions; details in Proof.</div>}
+      {ev && <div className="tiny">Estimated cost: each answer <b className={signClass(ev.cost_breakdown?.cold_start?.answer_only_pct)}>{fmtCostChange(ev.cost_breakdown?.cold_start?.answer_only_pct)}</b>, but the first question incl. one-time setup is <b className={signClass(ev.cost.cold_start.net_pct)}>{fmtCostChange(ev.cost.cold_start.net_pct)}</b>. Details in Proof.</div>}
 
       <button className="btn btn-primary btn-block" onClick={openSidePanel}>Open Side Panel <IExternal size={15} /></button>
       <footer className="between tiny"><span>{health?.provider.model ?? "Gemini via Vertex AI"}</span><span>{conn === "connected" ? "key active" : "no key"}</span></footer>

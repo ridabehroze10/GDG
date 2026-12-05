@@ -79,6 +79,8 @@ export interface EvidenceCase {
   cost_full_usd: number | null; cost_optimized_incl_prep_usd: number | null;
   latency_ms: Record<string, number | null>; fallback_used: boolean; evidence_recall: number | null; run: string;
 }
+export interface CostBreakdown { cases: number; full_usd: number; answer_only_usd: number; answer_only_pct: number | null;
+  fact_extraction_usd: number; history_embedding_usd: number; setup_usd: number; total_usd: number; total_pct: number | null }
 export interface Evidence {
   source: string; exported_at: string; exported_from_commit: string; measured: boolean; model: string; embed_model: string;
   definition: string;
@@ -89,6 +91,7 @@ export interface Evidence {
   savings: { cold_start_including_all_prep: Aggregate; cold_start_excluding_prep: Aggregate; cold_start_gross_input_reduction: Aggregate;
     warm_session_including_all_prep: Aggregate; warm_session_excluding_prep: Aggregate; embedding_tokens_total: number; definition: string };
   cost: Record<string, { full_usd: number; optimized_incl_prep_and_embeddings_usd: number; net_usd_saved: number; net_pct: number | null }>;
+  cost_breakdown?: Record<string, CostBreakdown>;
   quality: { regressions_full_pass_optimized_fail: string[]; optimized_critical_failures: { id: string }[];
     mean_evidence_recall: number | null; mean_raw_turn_recall: number | null; fallback_rate_optimized: number | null;
     answer_disagreements_full_vs_optimized: string[] };
