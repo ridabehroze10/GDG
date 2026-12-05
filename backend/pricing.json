@@ -1,0 +1,17 @@
+{
+  "currency": "USD",
+  "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing (Standard, Global endpoint, text)",
+  "retrieved_at": "2026-12-05",
+  "notes": "gemini-3.8-flash introductory price valid through 2026-12-31; standard price from 2027-01-01 is $1.50 in / $0.15 cached / $7.50 out per 1M. Output price covers response and reasoning (thinking) tokens. gemini-embedding-2 uses the named 'Gemini Embedding 2' text-input online price ($0.20/1M), the higher of two figures on the page (conservative).",
+  "models": {
+    "gemini-3.8-flash": {
+      "input_per_1m": 0.75,
+      "cached_input_per_1m": 0.075,
+      "output_per_1m": 3.75,
+      "valid_until": "2026-12-31"
+    },
+    "gemini-embedding-2": {
+      "input_per_1m": 0.20
+    }
+  }
+}

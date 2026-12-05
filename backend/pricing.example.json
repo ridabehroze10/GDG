@@ -1,0 +1,20 @@
+{
+  "_instructions": "Copy to pricing.json and fill ONLY with prices verified on the official Vertex AI pricing page for the exact model IDs and location you use. Unknown model => live execution disabled for it. Never use 0 as a placeholder.",
+  "currency": "USD",
+  "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+  "retrieved_at": "YYYY-MM-DD",
+  "models": {
+    "<generation-model-id>": {
+      "input_per_1m": null,
+      "output_per_1m": null,
+      "cached_input_per_1m": null,
+      "long_context_threshold": null,
+      "input_per_1m_long": null,
+      "output_per_1m_long": null
+    },
+    "<embedding-model-id>": {
+      "input_per_1m": null,
+      "_or_per_1k_characters": null
+    }
+  }
+}

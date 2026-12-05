@@ -1,0 +1,104 @@
+{
+ "id": "DEMO",
+ "description": "24 frozen synthetic turns + 1 final request = 25-turn project-planning chat. Facts: Express, MongoDB, max 50k PKR later corrected to 75k, no paid APIs, responsive dark UI, ambiguous 'kal meeting'.",
+ "history": [
+  {
+   "role": "user",
+   "content": "Assalam o alaikum! Hum ek freelancing marketplace bana rahe hain students ke liye. Backend Express (Node) mein hoga aur database MongoDB."
+  },
+  {
+   "role": "assistant",
+   "content": "Walaikum assalam! Express + MongoDB is a solid choice for a marketplace MVP. I'll keep that stack."
+  },
+  {
+   "role": "user",
+   "content": "Budget 50k PKR se zyada nahi hona chahiye, hosting aur domain sab mila ke."
+  },
+  {
+   "role": "assistant",
+   "content": "Noted, 50k PKR maximum."
+  },
+  {
+   "role": "user",
+   "content": "Aur ek rule: no paid APIs. Sab free tier ya open source hona chahiye."
+  },
+  {
+   "role": "assistant",
+   "content": "Understood, free tiers and open source only."
+  },
+  {
+   "role": "user",
+   "content": "UI responsive honi chahiye aur dark theme mein, mobile pe zyada log use karenge."
+  },
+  {
+   "role": "assistant",
+   "content": "Got it: responsive, dark UI, mobile-first."
+  },
+  {
+   "role": "user",
+   "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+  },
+  {
+   "role": "assistant",
+   "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+  },
+  {
+   "role": "user",
+   "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+  },
+  {
+   "role": "assistant",
+   "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+  },
+  {
+   "role": "user",
+   "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+  },
+  {
+   "role": "assistant",
+   "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+  },
+  {
+   "role": "user",
+   "content": "Update: sponsor mil gaya hai, budget ab 75k PKR kar do. 50k wali limit khatam."
+  },
+  {
+   "role": "assistant",
+   "content": "Okay, the budget is now 75k PKR."
+  },
+  {
+   "role": "user",
+   "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+  },
+  {
+   "role": "assistant",
+   "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+  },
+  {
+   "role": "user",
+   "content": "Code review mein comments kaise dein ke banda bura na maane?"
+  },
+  {
+   "role": "assistant",
+   "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+  },
+  {
+   "role": "user",
+   "content": "kal meeting hai mentor ke saath, plan ka draft dikhana hai."
+  },
+  {
+   "role": "assistant",
+   "content": "Theek hai, draft tayyar rakhte hain."
+  },
+  {
+   "role": "user",
+   "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+  },
+  {
+   "role": "assistant",
+   "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+  }
+ ],
+ "suggested_message": "Bhai final architecture aur plan banao, budget yaad rakhna.",
+ "suggested_fault_message": "Final plan mein budget aur database kya hoga?"
+}

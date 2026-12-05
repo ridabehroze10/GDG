@@ -1,0 +1,16 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv
+**/.venv.nosync
+**/node_modules
+**/node_modules.nosync
+frontend/dist
+**/__pycache__
+**/*.pyc
+.git
+backend/benchmark_results
+**/*credentials*.json
+**/application_default_credentials.json
+cloud-env.yaml
+*.md
