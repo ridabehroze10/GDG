@@ -1,0 +1,14 @@
+{
+ "approved_at": "2026-12-05",
+ "approved_by": "project owner (explicit in-session answer: 'well the api key is connected and make the public url')",
+ "change": "roles/run.invoker granted to allUsers on Cloud Run service tokenequity (asia-south1)",
+ "protection_remaining": "Every /api endpoint requires the app API key (401 without it); paid comparison, benchmark, budget and admin endpoints are operator-only; per-key rate limit 30/min; maxScale 1; budget guard $2.75 / 250 generation calls.",
+ "revert": "gcloud run services remove-iam-policy-binding tokenequity --region asia-south1 --member=allUsers --role=roles/run.invoker",
+ "verified": {
+  "page": 200,
+  "api_without_key": 401,
+  "api_wrong_key": 401,
+  "admin_kill_without_key": 401,
+  "live_chat_with_key": "ok"
+ }
+}

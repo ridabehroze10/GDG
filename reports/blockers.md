@@ -5,9 +5,9 @@
 **Deployment record:**
 - The owner explicitly requested deployment while the gate was still NO-GO, before the coverage run finished.
 - Revision `tokenequity-rc-2211284` was deployed privately (IAM required; no public invoker). Image `sha256:8cf97501…` was rebuilt from source and Trivy-rescanned: 0 fixable HIGH/CRITICAL, 0 secrets.
-- API key rotated: new secret version 2. Version 1 is still **enabled** (disabling it was left to the owner). The local copy is kept outside the repo in `~/.config/tokenequity/api_key` (mode 600), not in `backend/.env`.
+- API key rotated: new secret version 2 in use; old version 1 disabled by the owner. The local copy is kept outside the repo in `~/.config/tokenequity/api_key` (mode 600), not in `backend/.env`.
 - Post-deploy smoke checks: no Google identity → 403; no or wrong app key → 401; correct key → 200; Firestore ok; cloud admin resume → 403.
-- The deployed service keeps `APP_MAX_GENERATION_CALLS=100`, and the shared counter is at 144, so live inference on the deployed service is refused by the budget guard until the owner raises the cloud cap.
+- Owner-approved for presentation: deployed cap raised to 250 generation calls (revision `tokenequity-00004-9cq`, $2.75 unchanged), and **public URL enabled** (`allUsers` invoker; the app API key is still required for all API calls). See `public_access_approval.json`. Public checks: page 200; API without or with a wrong key 401; live chat with the key OK.
 
 **Caveats that PASS marks do not show:**
 - Efficiency passes only narrowly: +2.68% weighted net generation tokens including all one-time prep (10 cold cases, 6 of them negative).

@@ -1,7 +1,22 @@
 {
+ "approved_at": "2026-12-05",
+ "approved_by": "project owner (explicit in-session answer: 'Raise to 160 (Recommended)')",
+ "scope": "Generation-call cap for local benchmark runs only (APP_MAX_GENERATION_CALLS=160 per command). Unchanged: the $2.75 dollar ceiling, the 150 embedding-call cap, the persistent budget document, and the deployed service configuration.",
+ "caps": {
+  "usd": 2.75,
+  "generation_calls": 160,
+  "embedding_calls": 150
+ },
+ "previous_caps": {
+  "usd": 2.75,
+  "generation_calls": 100,
+  "embedding_calls": 150
+ },
+ "deployed_service": {
   "approved_at": "2026-12-05",
-  "approved_by": "project owner (explicit in-session answer: 'Raise to 160 (Recommended)')",
-  "scope": "Generation-call cap for local benchmark runs only (APP_MAX_GENERATION_CALLS=160 per command). Unchanged: the $2.75 dollar ceiling, the 150 embedding-call cap, the persistent budget document, and the deployed service configuration.",
-  "caps": {"usd": 2.75, "generation_calls": 160, "embedding_calls": 150},
-  "previous_caps": {"usd": 2.75, "generation_calls": 100, "embedding_calls": 150}
+  "approved_by": "project owner (explicit in-session answer: 'Raise cap to 250 (Recommended)')",
+  "APP_MAX_GENERATION_CALLS": 250,
+  "usd_ceiling_unchanged": 2.75,
+  "revision": "tokenequity-00004-9cq"
+ }
 }
