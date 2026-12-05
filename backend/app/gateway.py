@@ -25,6 +25,7 @@ from .retrieval import hybrid_rank, is_referential
 from .schemas import Check, ContextInfo, QualityInfo
 from .vault import ValidationError, Vault
 
+_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 MAX_GENERATIONS_PER_REQUEST = 3
 # Heuristics calibrated on 2026-12-05 against gemini-embedding-2 cosine scores on the 10 default benchmark
 # histories (source turns 0.63-0.79, median non-source ~0.50-0.57). Not calibrated certainty; tune per model.
@@ -99,6 +100,9 @@ class Gateway:
             return self._locks.setdefault((tenant, sid), threading.Lock())
 
     def session_or_404(self, tenant: str, sid: str) -> dict:
+        # Strict UUID: a session_id is used as a Firestore document path, so "/" must never reach the repository.
+        if not isinstance(sid, str) or not _UUID.fullmatch(sid):
+            raise GatewayError(404, "session_not_found", "Session not found for this tenant.")
         doc = self.repo.get_session(tenant, sid)
         if doc is None:
             raise GatewayError(404, "session_not_found", "Session not found for this tenant.")
@@ -122,6 +126,19 @@ class Gateway:
         if key not in self._vec_cache:
             self._vec_cache[key] = {r["turn_id"]: r["vector"] for r in self.repo.list_embeddings(tenant, sid, model)}
         return self._vec_cache[key]
+
+    def preflight_budget(self) -> None:
+        """Fail closed BEFORE any write: kill switch, call caps and committed spend (SEC09/SEC16)."""
+        try:
+            b = self.repo.budget_get()
+        except Exception as e:
+            raise GatewayError(503, "budget_store_unavailable", f"Budget store unavailable ({type(e).__name__}); paid operations refused.")
+        if not b.get("enabled", True):
+            raise GatewayError(503, "budget_rejected", "Kill switch is engaged; live inference disabled.")
+        if b.get("generation_calls", 0) >= self.s.max_generation_calls:
+            raise GatewayError(503, "budget_rejected", f"Generation call cap reached ({self.s.max_generation_calls}).")
+        if b.get("reserved_usd", 0) + b.get("settled_usd", 0) >= self.s.ai_budget_usd:
+            raise GatewayError(503, "budget_rejected", "AI budget cap reached.")
 
     def idempotent(self, tenant: str, scope: str, request_id: str, body: dict) -> dict | None:
         rec = self.repo.get_request(tenant, scope, request_id)
@@ -310,18 +327,21 @@ class Gateway:
             out.quality.fallback_used = True
         # ---- generation with bounded response-check fallback
         gens = 0
+        parent_id = None
         while True:
             gens += 1
             purpose = "generation" if gens == 1 else "fallback_generation"
             try:
                 res = self.provider.generate(system=asm.system, messages=asm.messages, request_id=request_id, arm=arm,
-                                             purpose=purpose, json_schema=json_schema, max_output=max_output)
+                                             purpose=purpose, json_schema=json_schema, max_output=max_output,
+                                             parent_call_id=parent_id)
             except ProviderError as e:
                 if e.receipt:
                     out.receipts.append(e.receipt)
                 out.error = {"code": e.kind, "message": str(e), "status": provider_error_status(e)}
                 break
             out.receipts.append(res.receipt)
+            parent_id = res.receipt["id"]
             out.answer, out.parsed = res.text, res.parsed
             if json_schema is None:
                 rchecks = response_checks(res.text, asm)
@@ -329,8 +349,10 @@ class Gateway:
                 rchecks = [Check(name="json_answer_parsed", passed=isinstance(res.parsed, dict),
                                  detail="valid JSON object" if isinstance(res.parsed, dict) else "empty or invalid JSON answer")]
             bad = failed(rchecks)
-            attempts.append({"stage": "generation", "purpose": purpose, "mode": current_mode,
-                             "failed_checks": [c.name for c in bad], "usage": res.usage})
+            attempts.append({"stage": "generation", "purpose": purpose, "mode": current_mode, "receipt_id": res.receipt["id"],
+                             "failed_checks": [c.name for c in bad], "usage": res.usage,
+                             "parsed": res.parsed if json_schema is not None else None,
+                             "retrieved_ids": list(asm.retrieved_ids), "pinned_fact_ids": list(asm.pinned_fact_ids)})
             all_checks = [c for c in all_checks if c.name not in {x.name for x in rchecks}] + rchecks
             if not bad:
                 break
@@ -410,6 +432,7 @@ class Gateway:
         if not live:
             raise GatewayError(503, "live_disabled", f"Live inference disabled: {why}")
         with self.lock(tenant, sid):
+            self.preflight_budget()
             prior = self.idempotent(tenant, scope, req.request_id, body)
             if prior is not None:
                 return prior
@@ -476,6 +499,7 @@ class Gateway:
         if not live:
             raise GatewayError(503, "live_disabled", f"Live inference disabled: {why}")
         with self.lock(tenant, sid):
+            self.preflight_budget()
             prior = self.idempotent(tenant, scope, req.request_id, body)
             if prior is not None:
                 return prior

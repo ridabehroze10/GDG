@@ -18,8 +18,11 @@ class PricingError(Exception):
 
 class PriceTable:
     def __init__(self, data: dict[str, Any] | None, path: str | None = None) -> None:
+        import hashlib
         self.data = data or {}
         self.path = path
+        digest = hashlib.sha256(json.dumps(self.data, sort_keys=True).encode()).hexdigest()[:12]
+        self.version = f"{self.data.get('retrieved_at', 'none')}#{digest}" if self.data else None
 
     @classmethod
     def load(cls, path: str) -> "PriceTable":
@@ -40,6 +43,7 @@ class PriceTable:
             "currency": self.data.get("currency"),
             "source": self.data.get("source"),
             "retrieved_at": self.data.get("retrieved_at"),
+            "version": self.version,
             "models": sorted((self.data.get("models") or {}).keys()),
             "valid_until": {m: e.get("valid_until") for m, e in (self.data.get("models") or {}).items() if e.get("valid_until")},
         }
@@ -135,6 +139,15 @@ def upper_bound_tokens(text: str) -> int:
 
 def summarize_receipts(receipts: list[dict]) -> dict:
     """Aggregate receipts into comparable units. Missing usage stays missing."""
+    seen: set = set()
+    deduped = []
+    for r in receipts:  # a duplicated receipt (same id) is counted once
+        rid = r.get("id")
+        if rid is not None and rid in seen:
+            continue
+        seen.add(rid)
+        deduped.append(r)
+    receipts = deduped
     gen_purposes = {"generation", "fallback_generation", "recall_generation", "shadow_generation"}
     overhead_gen_purposes = {"fact_extraction", "probe", "judge"}
     out = {
@@ -168,3 +181,23 @@ def net_savings(baseline_tokens: int | None, optimized_tokens: int | None) -> di
         return {"net_saved": None, "net_savings_pct": None}
     saved = baseline_tokens - optimized_tokens
     return {"net_saved": saved, "net_savings_pct": round(100 * saved / baseline_tokens, 2)}
+
+
+def aggregate_savings(pairs: list[tuple[int | None, int | None]]) -> dict:
+    """Weighted aggregate (sum(B)-sum(O))/sum(B) plus per-case distribution. Any unknown -> aggregate unavailable."""
+    import statistics
+
+    if not pairs:
+        return {"cases": 0, "weighted_pct": None, "reason": "no cases"}
+    if any(b is None or o is None for b, o in pairs):
+        return {"cases": len(pairs), "weighted_pct": None, "reason": "usage unknown for at least one case",
+                "unknown_cases": sum(1 for b, o in pairs if b is None or o is None)}
+    sb, so = sum(b for b, _ in pairs), sum(o for _, o in pairs)
+    per = [round(100 * (b - o) / b, 2) for b, o in pairs if b > 0]
+    return {
+        "cases": len(pairs), "sum_baseline": sb, "sum_optimized": so, "net_saved": sb - so,
+        "weighted_pct": round(100 * (sb - so) / sb, 2) if sb > 0 else None,
+        "per_case_pct": per, "median_pct": statistics.median(per) if per else None,
+        "min_pct": min(per) if per else None, "max_pct": max(per) if per else None,
+        "negative_cases": sum(1 for p in per if p < 0), "zero_baseline_cases": sum(1 for b, _ in pairs if b <= 0),
+    }

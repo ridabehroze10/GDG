@@ -13,7 +13,7 @@ WORKDIR /app/backend
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
-COPY backend/tests/fixtures/benchmark.json backend/tests/fixtures/demo.json ./tests/fixtures/
+COPY benchmarks/fixtures/benchmark.json benchmarks/fixtures/demo.json /app/benchmarks/fixtures/
 COPY backend/pricing.json ./pricing.json
 COPY --from=web /web/dist /app/static
 RUN useradd -r -u 10001 app && chown -R app /app

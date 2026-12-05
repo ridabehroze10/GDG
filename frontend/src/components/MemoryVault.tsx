@@ -11,10 +11,11 @@ export default function MemoryVault({ sid, turns, onDeleted }: { sid: string; tu
   const [err, setErr] = useState<string | null>(null);
   const turnsById = useMemo(() => Object.fromEntries(turns.map((t) => [t.id, t])), [turns]);
 
+  const turnCount = turns.length;
   useEffect(() => {
-    if (!sid) return;
+    if (!sid || turnCount < 0) return;  // turnCount: refetch facts whenever turns are added
     api.facts(sid).then(setFacts).catch((e) => setErr(e instanceof ApiError ? `${e.code}: ${e.message}` : String(e)));
-  }, [sid, turns.length]);
+  }, [sid, turnCount]);
   useEffect(() => { if (focus) document.getElementById(`turn-${focus}`)?.scrollIntoView({ block: "center" }); }, [focus]);
 
   if (!sid) return <div className="panel muted">Select a session.</div>;

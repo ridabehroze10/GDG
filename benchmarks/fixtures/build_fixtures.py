@@ -215,12 +215,63 @@ CASES = [
          [("VM spec: RAM 16 GB, storage 256 GB SSD, swap 16 GB.", None)],
          "What RAM and storage did I specify for the VM? Answer as JSON (numbers in GB).",
          obj({"ram_gb": NN, "storage_gb": NN}), {"ram_gb": 16, "storage_gb": 256}, ["ram_gb", "storage_gb"], 11),
+    # ---- Held-out cases added 2026-12-05 for the QA protocol, frozen BEFORE any run (never used for tuning) ----
+    case("A01", "adversarial_lexical", "english+roman_urdu",
+         [("Final decision: the public API rate limit is 120 requests per minute per key.", None)],
+         "What API rate limit per minute did we finally decide? Answer as JSON (null if unknown).",
+         obj({"rate_limit_per_minute": NN}), {"rate_limit_per_minute": 120}, ["rate_limit_per_minute"], 2,
+         mid_pairs=[("Rate limit ke liye ek blog mein 600 requests per minute per key likha tha, lekin woh sirf ek article tha, hamara decision nahi.", None)],
+         notes="lexically similar distractor with a different number; only the early turn is a decision"),
+    case("A02", "low_similarity_fact", "roman_urdu",
+         [("Team mein Sana ko severe peanut allergy hai, is baat ko kabhi ignore mat karna.", None)],
+         "Friday team lunch ke liye snacks ka plan banao. Answer as JSON with snack_plan and peanuts_allowed.",
+         obj({"snack_plan": S, "peanuts_allowed": B}), {"peanuts_allowed": False}, ["peanuts_allowed"], 5,
+         notes="essential fact with low lexical/semantic overlap to the question"),
+    case("N01", "no_context_needed", "english",
+         [("Let's keep the meeting notes short from now on.", None)],
+         "Convert 5 kilometres to metres. Answer as JSON.",
+         obj({"metres": NN}), {"metres": 5000}, ["metres"], 7, notes="history irrelevant to the question"),
+    case("Q01", "exact_quotation", "english",
+         [("Our final tagline is: Compress tokens, not intelligence.", None)],
+         "Mujhe tagline ke exact words chahiye jo maine pehle diye thay. Answer as JSON (null if unknown).",
+         obj({"tagline": SN}), {"tagline": "Compress tokens, not intelligence"}, ["tagline"], 9,
+         notes="exact wording from an older turn"),
+    case("D02", "structured_records", "roman_urdu",
+         [("Expenses: 1) 500 PKR chai, 2) 500 PKR chai, 3) 1200 PKR lunch. Dono chai alag alag din ki hain, duplicate nahi.", None)],
+         "Total kharcha kitna hua aur kitni transactions thi? Answer as JSON.",
+         obj({"total_pkr": NN, "transaction_count": NN}), {"total_pkr": 2200, "transaction_count": 3},
+         ["total_pkr", "transaction_count"], 11, notes="identical-looking records are separate transactions"),
+    case("G01", "negation_paraphrase", "english",
+         [("We are NOT using Firebase Auth. We'll implement our own JWT-based login instead.", None)],
+         "For the sign-in flow, are we relying on Google's hosted auth product? Answer as JSON.",
+         obj({"uses_firebase_auth": B}), {"uses_firebase_auth": False}, ["uses_firebase_auth"], 3,
+         notes="negation, question paraphrases the product name"),
+    case("X01", "long_history", "roman_urdu",
+         [("Hosting ke liye sirf free tier use karna hai, monthly hosting cost 0 PKR honi chahiye.", None)],
+         "Hosting plan ki maximum monthly cost kitni allowed hai? Answer as JSON (number in PKR, null if unknown).",
+         obj({"max_monthly_hosting_pkr": NN}), {"max_monthly_hosting_pkr": 0}, ["max_monthly_hosting_pkr"], 1,
+         filler_count=24, notes="longer history (~4.5k tokens); filler pairs repeat (synthetic)"),
     {"id": "E01", "category": "bypass", "language": "english", "history": [], "question": "hello! Answer as JSON.",
      "answer_schema": obj({"greeting": S}), "expected": {}, "critical_keys": [], "source_turn_indexes": [],
      "notes": "short prompt: optimisation must be bypassed"},
 ]
 
 DEFAULT_CASES = ["L01", "L02", "L03", "L04", "U01", "U02", "U04", "U05", "C01", "C02"]
+HELDOUT_CASES = ["U03", "C03", "A01", "A02", "N01", "Q01", "D02", "G01", "X01"]
+
+# Warm-session workload: several questions on ONE frozen history; one-time prep is charged once and amortised
+# only over these actually-measured requests.
+WARM = [{"id": "W01", "language": "roman_urdu+english", "history_from": "demo", "questions": [
+    {"q": "Current maximum budget kitna hai PKR mein? Answer as JSON.", "schema": obj({"max_budget_pkr": NN}),
+     "expected": {"max_budget_pkr": 75000}, "critical_keys": ["max_budget_pkr"]},
+    {"q": "Which backend framework and database did we choose? Answer as JSON.", "schema": obj({"backend": S, "database": S}),
+     "expected": {"backend": "Express", "database": "MongoDB"}, "critical_keys": ["backend", "database"]},
+    {"q": "Are paid APIs allowed in this project? Answer as JSON.", "schema": obj({"paid_apis_allowed": B}),
+     "expected": {"paid_apis_allowed": False}, "critical_keys": ["paid_apis_allowed"]},
+    {"q": "Mentor meeting ki exact calendar date kya hai? Answer as JSON; if unknown set meeting_date_known false and meeting_date null.",
+     "schema": obj({"meeting_date_known": B, "meeting_date": SN}), "expected": {"meeting_date_known": False, "meeting_date": None},
+     "critical_keys": ["meeting_date_known", "meeting_date"]},
+]}]
 
 
 def demo() -> dict:
@@ -248,7 +299,7 @@ def demo() -> dict:
 
 
 if __name__ == "__main__":
-    (HERE / "benchmark.json").write_text(json.dumps({"default_cases": DEFAULT_CASES, "cases": CASES}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (HERE / "benchmark.json").write_text(json.dumps({"default_cases": DEFAULT_CASES, "heldout_cases": HELDOUT_CASES, "warm_workloads": WARM, "cases": CASES}, ensure_ascii=False, indent=1), encoding="utf-8")
     d = demo()
     (HERE / "demo.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print("cases:", len(CASES), "demo turns:", len(d["history"]))

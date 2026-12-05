@@ -67,7 +67,7 @@ class SessionOut(BaseModel):
 
 class ChatRequest(BaseModel):
     session_id: str
-    message: str = Field(min_length=1)
+    message: str = Field(min_length=1, max_length=20_000)
     mode: Mode = "balanced"
     request_id: str = Field(min_length=8, max_length=100)
     inject_fault: Literal["retrieval_miss"] | None = None  # deliberate, labeled fault injection for demos
@@ -76,13 +76,13 @@ class ChatRequest(BaseModel):
 class AppendRequest(BaseModel):
     """Append a scripted history without generation (fixture loading). No billable calls."""
     session_id: str
-    turns: list[dict[str, str]]
+    turns: list[dict[str, str]] = Field(min_length=1, max_length=200)
     request_id: str = Field(min_length=8, max_length=100)
 
 
 class CompareRequest(BaseModel):
     session_id: str
-    message: str = Field(min_length=1)
+    message: str = Field(min_length=1, max_length=20_000)
     mode: Mode = "balanced"
     request_id: str = Field(min_length=8, max_length=100)
     inject_fault: Literal["retrieval_miss"] | None = None
@@ -96,7 +96,7 @@ class SearchRequest(BaseModel):
 
 class RecallRequest(BaseModel):
     session_id: str
-    turn_ids: list[str] = Field(max_length=5)
+    turn_ids: list[str] = Field(min_length=1, max_length=5)
 
 
 class BenchmarkRequest(BaseModel):

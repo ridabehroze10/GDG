@@ -1,0 +1,11 @@
+{
+  "plugins": ["react", "typescript", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-no-target-blank": "error",
+    "react/no-danger": "error",
+    "no-eval": "error"
+  },
+  "ignorePatterns": ["dist", "node_modules"]
+}

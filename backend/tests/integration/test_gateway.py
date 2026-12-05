@@ -9,7 +9,7 @@ from app.db import MemoryRepository
 from app.main import build_app_state, create_app
 from tests.conftest import TEST_PRICES, FakeBackend, make_settings, simple_facts
 
-DEMO = json.load(open(__import__("pathlib").Path(__file__).parent / "fixtures" / "demo.json", encoding="utf-8"))
+DEMO = json.load(open(__import__("pathlib").Path(__file__).resolve().parents[3] / "benchmarks" / "fixtures" / "demo.json", encoding="utf-8"))
 
 
 def rid():

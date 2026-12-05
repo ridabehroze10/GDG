@@ -143,7 +143,7 @@ class MemoryRepository(Repository):
     def delete_session(self, tenant, sid):
         with self._lock:
             existed = self._sessions(tenant).pop(sid, None) is not None
-            for k in [k for k in self.requests if k[0] == tenant and k[1] == sid]:
+            for k in [k for k in self.requests if k[0] == tenant and k[1].split(":", 1)[-1] == sid]:
                 del self.requests[k]
             return existed
 
@@ -307,7 +307,7 @@ class FirestoreRepository(Repository):
             data = dict(r)
             data["vector"] = np.asarray(r["vector"], dtype=np.float32).tobytes()  # bytes: not array-indexed
             data["dims"] = len(r["vector"])
-            batch.set(col.document(f"{r['turn_id']}__{hashlib.sha1(r['model'].encode()).hexdigest()[:10]}"), data)
+            batch.set(col.document(f"{r['turn_id']}__{hashlib.sha1(r['model'].encode(), usedforsecurity=False).hexdigest()[:10]}"), data)
         batch.commit()
 
     def list_embeddings(self, tenant, sid, model):
@@ -334,8 +334,9 @@ class FirestoreRepository(Repository):
                       key=lambda r: r["created_at"])
 
     def _request_ref(self, tenant, scope, request_id):
-        if scope.startswith("session:"):
-            return self._session(tenant, scope.split(":", 1)[1]).collection("requests").document(request_id)
+        if ":" in scope:  # session-bound scopes (session:<sid>, compare:<sid>) live under the session -> deleted with it
+            kind, sid = scope.split(":", 1)
+            return self._session(tenant, sid).collection("requests").document(f"{kind}__{request_id}")
         return self._tenant(tenant).collection("requests").document(f"{scope}__{request_id}")
 
     def get_request(self, tenant, scope, request_id):

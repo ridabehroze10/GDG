@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { api, ApiError } from "../api";
 import type { Receipt } from "../types";
 
@@ -32,14 +32,15 @@ export default function UsageReceipts({ sid }: { sid: string }) {
   const [budget, setBudget] = useState<any>(null);
   const [stats, setStats] = useState<any>(null);
   const [err, setErr] = useState<string | null>(null);
-  const load = async () => {
+  const load = useCallback(async () => {
     setErr(null);
     try {
       setBudget(await api.budget());
       setStats(sid ? await api.stats(sid) : null);
     } catch (e) { setErr(e instanceof ApiError ? `${e.code}: ${e.message}` : String(e)); }
-  };
-  useEffect(() => { load(); }, [sid]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sid]);
+  // oxlint-disable-next-line react/set-state-in-effect -- async data load on mount/selection change (standard fetch pattern)
+  useEffect(() => { load(); }, [load]);
   return (
     <>
       <section className="panel">

@@ -25,9 +25,11 @@ def main() -> int:
     text = "Smoke ✓ — بجٹ ۵۰ ہزار — mjhy used GPU nhi chahiye"
     st.repo.append_turns("smoke", sess["session_id"], [{"role": "user", "content": text, "content_hash": "-", "metadata": {}}])
     back = st.repo.list_turns("smoke", sess["session_id"])
-    assert back and back[0]["content"] == text, "Unicode round trip failed"
+    if not back or back[0]["content"] != text:
+        raise SystemExit("Unicode round trip failed")
     st.repo.delete_session("smoke", sess["session_id"])
-    assert st.repo.get_session("smoke", sess["session_id"]) is None
+    if st.repo.get_session("smoke", sess["session_id"]) is not None:
+        raise SystemExit("recursive delete failed")
     print("firestore: write/read/recursive-delete OK; budget doc:", json.dumps(st.repo.budget_get(), default=str))
     if not args.live:
         return 0

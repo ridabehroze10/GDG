@@ -24,6 +24,10 @@ class Vault:
             raise ValidationError(f"Unsupported role '{role}'. Only user/assistant turns are stored; others must pass through.")
         if not isinstance(content, str) or not content.strip():
             raise ValidationError("Message content must be non-empty text.")
+        try:
+            content.encode("utf-8")
+        except UnicodeEncodeError:
+            raise ValidationError("Message contains malformed Unicode (e.g. unpaired surrogates).")
         if len(content) > self.max_chars:
             raise ValidationError(f"Message exceeds {self.max_chars} characters; refused before any external call.")
 

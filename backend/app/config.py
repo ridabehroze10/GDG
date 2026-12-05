@@ -61,6 +61,7 @@ class Settings(BaseModel):
     thinking_reserve_tokens: int = 2048
 
     api_keys: dict[str, str] = Field(default_factory=dict)  # key -> tenant
+    operator_tenants: set[str] = Field(default_factory=set)  # tenants allowed to run paid comparison/admin ops
     allowed_origins: list[str] = Field(default_factory=list)
 
     recent_messages: int = 6
@@ -78,6 +79,11 @@ class Settings(BaseModel):
     max_concurrent_provider_calls: int = 2
     static_dir: str | None = None
 
+    def is_operator(self, tenant: str) -> bool:
+        if self.auth_disabled:
+            return tenant == "local"
+        return tenant in self.operator_tenants
+
     @property
     def auth_disabled(self) -> bool:
         return not self.api_keys and self.app_env == "local"
@@ -85,9 +91,11 @@ class Settings(BaseModel):
 
 def load_settings() -> Settings:
     keys: dict[str, str] = {}
+    operators: set[str] = set()
     single = _opt("APP_API_KEY")
     if single:
         keys[single] = _opt("APP_TENANT") or "demo"
+        operators.add(keys[single])  # the primary key is the single operator of this MVP
     # Optional extra keys "key1:tenantA,key2:tenantB" (used to demonstrate tenant isolation).
     for pair in (os.getenv("APP_TENANT_KEYS") or "").split(","):
         if ":" in pair:
@@ -116,6 +124,7 @@ def load_settings() -> Settings:
         reservation_safety_margin=_float("RESERVATION_SAFETY_MARGIN", 1.5),
         thinking_reserve_tokens=_int("THINKING_RESERVE_TOKENS", 2048),
         api_keys=keys,
+        operator_tenants=operators,
         allowed_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()],
         recent_messages=_int("RECENT_MESSAGES", 6),
         retrieval_top_k=_int("RETRIEVAL_TOP_K", 5),

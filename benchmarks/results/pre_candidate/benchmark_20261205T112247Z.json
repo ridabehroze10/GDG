@@ -1,0 +1,3710 @@
+{
+ "request_id": "cli-269d1fe4dc99",
+ "created_at": "2026-12-05T11:22:47.756526+00:00",
+ "model": "gemini-3.8-flash",
+ "embed_model": "gemini-embedding-2",
+ "location": "global",
+ "max_output_tokens": 1024,
+ "cases_requested": [
+  "L01",
+  "L02",
+  "L04",
+  "U01",
+  "U04",
+  "C01",
+  "U03",
+  "C03"
+ ],
+ "cases_completed": 8,
+ "stopped_early": null,
+ "results": [
+  {
+   "id": "L01",
+   "category": "long_context",
+   "language": "english+roman_urdu",
+   "arms": {
+    "full": {
+     "answer": "{\"backend\":\"Express on Node\",\"database\":\"MongoDB\"}",
+     "parsed": {
+      "backend": "Express on Node",
+      "database": "MongoDB"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2182,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.0019005,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2094,
+      "output_tokens": 11
+     },
+     "latency_ms": 7731,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "9502c287c1c240968de3044b75591e49",
+       "7c6d5b74c4e244a0a23397db3b0b41ac",
+       "9dbeba3092824de0822d611b0d0acf10",
+       "0e47e9aa87614760b92433c295b84173",
+       "53ad513f2c154a97bcca1e3141b5c663",
+       "bdc23a9dd98645a3852cb69446ea1dd3",
+       "795673aa67884515ba857f79953e9c27",
+       "41f2f574b649487da0aed3738a761559",
+       "4e71818ae9e74986a758dafe31853dd9",
+       "5f5e2fc93f0a43f0aa324d68c124dc3a",
+       "6231184d65a64629899f6786c1f9eec6",
+       "fee85bf0916c418e9c56d8856cd2704c",
+       "9369d5bcdfa648ad8505b2d24368f43d",
+       "b84962d3573849d28377be981eef0fea",
+       "ea1bfa8ab42d48b085cac9b284ab0fc8",
+       "2dcf04b037ba408288c4926746def049",
+       "44f8a067e6eb46a5add8c1ca99d843b1",
+       "0a5eb5823b74483f9a195589bf7322c0",
+       "20541b6a38814f9091f7b58047c533f3",
+       "856a7734830741a180445203b343745b",
+       "0702937d20f54c9fbcbc1ba89f04121d",
+       "be181858458e407888e456f71e08ad4b"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2576
+     },
+     "receipts": [
+      {
+       "id": "8e5eff3878644fadab5a58b6ddae49a0",
+       "request_id": "cli-269d1fe4dc99:L01",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2094,
+       "output_tokens": 11,
+       "thinking_tokens": 77,
+       "cached_tokens": null,
+       "total_tokens": 2182,
+       "billable_characters": null,
+       "latency_ms": 4320,
+       "estimated_cost_usd": 0.0019005,
+       "reserved_usd": 0.02905312,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:12:40.943101+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 2,
+      "critical_total": 2,
+      "fields": {
+       "backend": {
+        "expected": "Express",
+        "actual": "Express on Node",
+        "correct": true,
+        "critical": true
+       },
+       "database": {
+        "expected": "MongoDB",
+        "actual": "MongoDB",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"backend\":\"Information conversation mein maujood nahi hai\",\"database\":\"Information conversation mein maujood nahi hai\"}",
+     "parsed": {
+      "backend": "Information conversation mein maujood nahi hai",
+      "database": "Information conversation mein maujood nahi hai"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 1293,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00264975,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 733,
+      "output_tokens": 23
+     },
+     "latency_ms": 9164,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "44f8a067e6eb46a5add8c1ca99d843b1",
+       "0a5eb5823b74483f9a195589bf7322c0",
+       "20541b6a38814f9091f7b58047c533f3",
+       "856a7734830741a180445203b343745b",
+       "0702937d20f54c9fbcbc1ba89f04121d",
+       "be181858458e407888e456f71e08ad4b"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "9502c287c1c240968de3044b75591e49",
+       "7c6d5b74c4e244a0a23397db3b0b41ac",
+       "9dbeba3092824de0822d611b0d0acf10",
+       "0e47e9aa87614760b92433c295b84173",
+       "53ad513f2c154a97bcca1e3141b5c663",
+       "bdc23a9dd98645a3852cb69446ea1dd3",
+       "795673aa67884515ba857f79953e9c27",
+       "41f2f574b649487da0aed3738a761559",
+       "4e71818ae9e74986a758dafe31853dd9",
+       "5f5e2fc93f0a43f0aa324d68c124dc3a",
+       "6231184d65a64629899f6786c1f9eec6",
+       "fee85bf0916c418e9c56d8856cd2704c",
+       "9369d5bcdfa648ad8505b2d24368f43d",
+       "b84962d3573849d28377be981eef0fea",
+       "ea1bfa8ab42d48b085cac9b284ab0fc8",
+       "2dcf04b037ba408288c4926746def049"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 898
+     },
+     "receipts": [
+      {
+       "id": "460d0bcb4f5f477f951c2c48eed72371",
+       "request_id": "cli-269d1fe4dc99:L01",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 733,
+       "output_tokens": 23,
+       "thinking_tokens": 537,
+       "cached_tokens": null,
+       "total_tokens": 1293,
+       "billable_characters": null,
+       "latency_ms": 5500,
+       "estimated_cost_usd": 0.00264975,
+       "reserved_usd": 0.02152912,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:12:50.109258+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 2,
+      "fields": {
+       "backend": {
+        "expected": "Express",
+        "actual": "Information conversation mein maujood nahi hai",
+        "correct": false,
+        "critical": true
+       },
+       "database": {
+        "expected": "MongoDB",
+        "actual": "Information conversation mein maujood nahi hai",
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"backend\":\"Express on Node\",\"database\":\"MongoDB\"}",
+     "parsed": {
+      "backend": "Express on Node",
+      "database": "MongoDB"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 942,
+      "overhead_tokens": 0,
+      "embedding_tokens": 30,
+      "estimated_cost_usd": 0.0007455,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 931,
+      "output_tokens": 11
+     },
+     "latency_ms": 35479,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.7356467247009277,
+        "top_lexical": 7.405
+       },
+       "assembled_estimate": 1085
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 931,
+        "output_tokens": 11,
+        "thinking_tokens": null,
+        "cached_tokens": null,
+        "total_tokens": 942
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "44f8a067e6eb46a5add8c1ca99d843b1",
+       "0a5eb5823b74483f9a195589bf7322c0",
+       "20541b6a38814f9091f7b58047c533f3",
+       "856a7734830741a180445203b343745b",
+       "0702937d20f54c9fbcbc1ba89f04121d",
+       "be181858458e407888e456f71e08ad4b"
+      ],
+      "retrieved_ids": [
+       "9502c287c1c240968de3044b75591e49"
+      ],
+      "pinned_fact_ids": [
+       "16a4451a906a4646af22a458c14f1ca2",
+       "76a2095043e942dda62fbeb906af7518"
+      ],
+      "paged_out_ids": [
+       "7c6d5b74c4e244a0a23397db3b0b41ac",
+       "9dbeba3092824de0822d611b0d0acf10",
+       "0e47e9aa87614760b92433c295b84173",
+       "53ad513f2c154a97bcca1e3141b5c663",
+       "bdc23a9dd98645a3852cb69446ea1dd3",
+       "795673aa67884515ba857f79953e9c27",
+       "41f2f574b649487da0aed3738a761559",
+       "4e71818ae9e74986a758dafe31853dd9",
+       "5f5e2fc93f0a43f0aa324d68c124dc3a",
+       "6231184d65a64629899f6786c1f9eec6",
+       "fee85bf0916c418e9c56d8856cd2704c",
+       "9369d5bcdfa648ad8505b2d24368f43d",
+       "b84962d3573849d28377be981eef0fea",
+       "ea1bfa8ab42d48b085cac9b284ab0fc8",
+       "2dcf04b037ba408288c4926746def049"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1085
+     },
+     "receipts": [
+      {
+       "id": "e81c0ad7555b454bac54994e7fdf5f6f",
+       "request_id": "cli-269d1fe4dc99:L01",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 30,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 30,
+       "billable_characters": null,
+       "latency_ms": 1066,
+       "estimated_cost_usd": 6e-06,
+       "reserved_usd": 4.11e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:13:17.693025+00:00"
+      },
+      {
+       "id": "a37829cd1947410aa7d75f33c9bd5ea6",
+       "request_id": "cli-269d1fe4dc99:L01",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 931,
+       "output_tokens": 11,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 942,
+       "billable_characters": null,
+       "latency_ms": 2663,
+       "estimated_cost_usd": 0.0007395,
+       "reserved_usd": 0.0223695,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:13:25.587908+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 2,
+      "critical_total": 2,
+      "fields": {
+       "backend": {
+        "expected": "Express",
+        "actual": "Express on Node",
+        "correct": true,
+        "critical": true
+       },
+       "database": {
+        "expected": "MongoDB",
+        "actual": "MongoDB",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2182,
+    "optimized_generation_tokens": 942,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 1014,
+    "session_prep_overhead_tokens_total": 1014,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 1014.0,
+    "gross_input_reduction": {
+     "net_saved": 1163,
+     "net_savings_pct": 55.54
+    },
+    "net_excluding_prep": {
+     "net_saved": 1240,
+     "net_savings_pct": 56.83
+    },
+    "net_with_amortized_prep": {
+     "net_saved": 226,
+     "net_savings_pct": 10.36
+    },
+    "net_with_all_session_prep": {
+     "net_saved": 226,
+     "net_savings_pct": 10.36
+    },
+    "embedding_tokens": {
+     "optimized_request": 30,
+     "prep_this_request": 1910,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.0019005,
+     "optimized_request": 0.0007455,
+     "prep_this_request": 0.0017695,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 1014,
+    "embedding_tokens": 1910,
+    "estimated_cost_usd": 0.0017695,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "586e11e5-dc84-4ff0-9be9-542ace175e84",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "6b6a73c8f9e1452b82059299143e7363",
+     "request_id": "cli-269d1fe4dc99:L01",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1910,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1910,
+     "billable_characters": null,
+     "latency_ms": 3139,
+     "estimated_cost_usd": 0.000382,
+     "reserved_usd": 0.0027585,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:12:57.599338+00:00"
+    },
+    {
+     "id": "537a0931fb9841598b35092abbf8cfa0",
+     "request_id": "cli-269d1fe4dc99:L01",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 805,
+     "output_tokens": 209,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1014,
+     "billable_characters": null,
+     "latency_ms": 3905,
+     "estimated_cost_usd": 0.0013875,
+     "reserved_usd": 0.0200475,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:13:10.583420+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "backend_framework",
+     "value": {
+      "polarity": "required",
+      "text": "Express on Node",
+      "operator": null,
+      "amount": null,
+      "unit": null
+     },
+     "status": "active",
+     "source_quote": "For the backend we'll go with Express on Node"
+    },
+    {
+     "key": "database",
+     "value": {
+      "polarity": "required",
+      "text": "MongoDB",
+      "operator": null,
+      "amount": null,
+      "unit": null
+     },
+     "status": "active",
+     "source_quote": "the database will be MongoDB"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "category": "long_context",
+   "language": "roman_urdu",
+   "arms": {
+    "full": {
+     "answer": "{\"max_budget_pkr\":50000}",
+     "parsed": {
+      "max_budget_pkr": 50000
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2074,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.0015975,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2060,
+      "output_tokens": 14
+     },
+     "latency_ms": 7429,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "722424d20a3b4d0b91c1b29e0113ded2",
+       "389f71d860584a00826b2e5b7e8d143c",
+       "e23db8ef242d4e918b070cd996a67ff0",
+       "18d0aa710f4141d5807fcb1c83562669",
+       "75f4431c1b2b47a1a61c50c415a1de20",
+       "816f3dfc39e646f88bc62409df1449e3",
+       "8a5cc035e85849b3910dd3e7e890168d",
+       "e468effb5df447d084dec6450dce89ae",
+       "839ff23af63f441bbc4c6d247076ad51",
+       "2247782b41604e2ea8fedde193a0e757",
+       "317fd30f87564065a04bc226f5a26e9d",
+       "c79420b0d8684d27bf4aea681484b709",
+       "d67fd148a9ff493ba67b51aa54c4eac1",
+       "f36d284efd034040a5de9aea8a3f1f63",
+       "bd20bc63fb05463dbc2358bcde1782e5",
+       "de55f27646564c9a95346da77e802b50",
+       "f0e63cf899554defa84b0f98793bbf86",
+       "c679fcaa293c42b1ab0e86dc642e60bc",
+       "834a0fd5846e46df803636d88c7c68b1",
+       "771e5d874b2c4bc3927e44d6f3a4c202",
+       "915645b6c21b4b52ab868fa4b5f16f0d",
+       "8c34e20a573b4c66a0f4fbfa5c8ca434"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2544
+     },
+     "receipts": [
+      {
+       "id": "066bbe81af3744d488b9c19acd8d1011",
+       "request_id": "cli-269d1fe4dc99:L02",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2060,
+       "output_tokens": 14,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2074,
+       "billable_characters": null,
+       "latency_ms": 4045,
+       "estimated_cost_usd": 0.0015975,
+       "reserved_usd": 0.02887987,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:13:45.374632+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "max_budget_pkr": {
+        "expected": 50000,
+        "actual": 50000,
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"max_budget_pkr\":null}",
+     "parsed": {
+      "max_budget_pkr": null
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 893,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00117975,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 723,
+      "output_tokens": 10
+     },
+     "latency_ms": 5962,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "f0e63cf899554defa84b0f98793bbf86",
+       "c679fcaa293c42b1ab0e86dc642e60bc",
+       "834a0fd5846e46df803636d88c7c68b1",
+       "771e5d874b2c4bc3927e44d6f3a4c202",
+       "915645b6c21b4b52ab868fa4b5f16f0d",
+       "8c34e20a573b4c66a0f4fbfa5c8ca434"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "722424d20a3b4d0b91c1b29e0113ded2",
+       "389f71d860584a00826b2e5b7e8d143c",
+       "e23db8ef242d4e918b070cd996a67ff0",
+       "18d0aa710f4141d5807fcb1c83562669",
+       "75f4431c1b2b47a1a61c50c415a1de20",
+       "816f3dfc39e646f88bc62409df1449e3",
+       "8a5cc035e85849b3910dd3e7e890168d",
+       "e468effb5df447d084dec6450dce89ae",
+       "839ff23af63f441bbc4c6d247076ad51",
+       "2247782b41604e2ea8fedde193a0e757",
+       "317fd30f87564065a04bc226f5a26e9d",
+       "c79420b0d8684d27bf4aea681484b709",
+       "d67fd148a9ff493ba67b51aa54c4eac1",
+       "f36d284efd034040a5de9aea8a3f1f63",
+       "bd20bc63fb05463dbc2358bcde1782e5",
+       "de55f27646564c9a95346da77e802b50"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 855
+     },
+     "receipts": [
+      {
+       "id": "c299a59cdf1d4504bd9a0c64748e6639",
+       "request_id": "cli-269d1fe4dc99:L02",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 723,
+       "output_tokens": 10,
+       "thinking_tokens": 160,
+       "cached_tokens": null,
+       "total_tokens": 893,
+       "billable_characters": null,
+       "latency_ms": 2693,
+       "estimated_cost_usd": 0.00117975,
+       "reserved_usd": 0.02131312,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:13:51.338634+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 1,
+      "fields": {
+       "max_budget_pkr": {
+        "expected": 50000,
+        "actual": null,
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"max_budget_pkr\":50000}",
+     "parsed": {
+      "max_budget_pkr": 50000
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 909,
+      "overhead_tokens": 0,
+      "embedding_tokens": 46,
+      "estimated_cost_usd": 0.00073295,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 895,
+      "output_tokens": 14
+     },
+     "latency_ms": 30228,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.7441394329071045,
+        "top_lexical": 11.917
+       },
+       "assembled_estimate": 1016
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 895,
+        "output_tokens": 14,
+        "thinking_tokens": null,
+        "cached_tokens": null,
+        "total_tokens": 909
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "f0e63cf899554defa84b0f98793bbf86",
+       "c679fcaa293c42b1ab0e86dc642e60bc",
+       "834a0fd5846e46df803636d88c7c68b1",
+       "771e5d874b2c4bc3927e44d6f3a4c202",
+       "915645b6c21b4b52ab868fa4b5f16f0d",
+       "8c34e20a573b4c66a0f4fbfa5c8ca434"
+      ],
+      "retrieved_ids": [
+       "722424d20a3b4d0b91c1b29e0113ded2"
+      ],
+      "pinned_fact_ids": [
+       "7011623d1f024511ad816c959d17a043"
+      ],
+      "paged_out_ids": [
+       "389f71d860584a00826b2e5b7e8d143c",
+       "e23db8ef242d4e918b070cd996a67ff0",
+       "18d0aa710f4141d5807fcb1c83562669",
+       "75f4431c1b2b47a1a61c50c415a1de20",
+       "816f3dfc39e646f88bc62409df1449e3",
+       "8a5cc035e85849b3910dd3e7e890168d",
+       "e468effb5df447d084dec6450dce89ae",
+       "839ff23af63f441bbc4c6d247076ad51",
+       "2247782b41604e2ea8fedde193a0e757",
+       "317fd30f87564065a04bc226f5a26e9d",
+       "c79420b0d8684d27bf4aea681484b709",
+       "d67fd148a9ff493ba67b51aa54c4eac1",
+       "f36d284efd034040a5de9aea8a3f1f63",
+       "bd20bc63fb05463dbc2358bcde1782e5",
+       "de55f27646564c9a95346da77e802b50"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1016
+     },
+     "receipts": [
+      {
+       "id": "2963a7e4833540dbab63f857b7ff1187",
+       "request_id": "cli-269d1fe4dc99:L02",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 46,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 46,
+       "billable_characters": null,
+       "latency_ms": 1654,
+       "estimated_cost_usd": 9.2e-06,
+       "reserved_usd": 6.12e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:14:16.305704+00:00"
+      },
+      {
+       "id": "f9e07ebf31294d6ca4cdb65ce00d5838",
+       "request_id": "cli-269d1fe4dc99:L02",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 895,
+       "output_tokens": 14,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 909,
+       "billable_characters": null,
+       "latency_ms": 1749,
+       "estimated_cost_usd": 0.00072375,
+       "reserved_usd": 0.0220365,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:14:21.566703+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "max_budget_pkr": {
+        "expected": 50000,
+        "actual": 50000,
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2074,
+    "optimized_generation_tokens": 909,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 991,
+    "session_prep_overhead_tokens_total": 991,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 991.0,
+    "gross_input_reduction": {
+     "net_saved": 1165,
+     "net_savings_pct": 56.55
+    },
+    "net_excluding_prep": {
+     "net_saved": 1165,
+     "net_savings_pct": 56.17
+    },
+    "net_with_amortized_prep": {
+     "net_saved": 174,
+     "net_savings_pct": 8.39
+    },
+    "net_with_all_session_prep": {
+     "net_saved": 174,
+     "net_savings_pct": 8.39
+    },
+    "embedding_tokens": {
+     "optimized_request": 46,
+     "prep_this_request": 1871,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.0015975,
+     "optimized_request": 0.00073295,
+     "prep_this_request": 0.00149845,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 991,
+    "embedding_tokens": 1871,
+    "estimated_cost_usd": 0.00149845,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "814bfaff-7904-4dfa-98f9-e41b6fca9fca",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "823f355ffefd4b95936b19e26dae743c",
+     "request_id": "cli-269d1fe4dc99:L02",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1871,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1871,
+     "billable_characters": null,
+     "latency_ms": 2065,
+     "estimated_cost_usd": 0.0003742,
+     "reserved_usd": 0.0026982,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:13:57.550862+00:00"
+    },
+    {
+     "id": "e42f255aa5954e37a01b9ef2e0ee1daf",
+     "request_id": "cli-269d1fe4dc99:L02",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 864,
+     "output_tokens": 127,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 991,
+     "billable_characters": null,
+     "latency_ms": 2903,
+     "estimated_cost_usd": 0.00112425,
+     "reserved_usd": 0.0201555,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:14:08.584217+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "project_budget",
+     "value": {
+      "polarity": "required",
+      "text": "50k PKR se zyada nahi hona chahiye",
+      "operator": "max",
+      "amount": 50000,
+      "unit": "PKR"
+     },
+     "status": "active",
+     "source_quote": "budget 50k PKR se zyada nahi hona chahiye"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "category": "long_context",
+   "language": "english",
+   "arms": {
+    "full": {
+     "answer": "{\"project_identifier\":\"TE-4471-KHI\"}",
+     "parsed": {
+      "project_identifier": "TE-4471-KHI"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2081,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00160575,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2066,
+      "output_tokens": 15
+     },
+     "latency_ms": 5778,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "bd68c63262c34a088027025c20e9d73a",
+       "12534e8c4d734faebeafb756dd4dc068",
+       "45163684fcb041e39009197973817963",
+       "df6d7e35289f4d70ab627e740b8144cc",
+       "598683f1316d4dbcb67bc0ba99b929e9",
+       "12ba0c6fbe51463492a122fa59ef9f01",
+       "2a7a763aeab94397b5cff62e993f79ae",
+       "ae1b0ef1af0049b1b9a43db7963eab84",
+       "7b7963042df64cd88007c3787cbcf28a",
+       "fa8bf3e9e5c2441db00aecb64a3ecd28",
+       "8246871cf8ed48a18822cf4561324f3c",
+       "220b87df0cf24e14ba0f9eff8bcd0bad",
+       "ebb541e709da42ef811393fc8f275976",
+       "e0191a313b834ad3b135e655d7848200",
+       "80d6c82052584bdb9c6bc245b226458f",
+       "25aeebfc569b4fdcba578596ff7e1222",
+       "c3302baac63d419d9116fa41c0c7cf39",
+       "f4e706c2935e42948443d491a9bfd602",
+       "755170c10ad5426992ae1fe16f4c9d00",
+       "c3f45557fa424f6ea243049a92a2a34b",
+       "fe563c5cc5cd463390617fa09c292dc1",
+       "ddf8635e4a0947b58a24b06fd2eeb550"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2536
+     },
+     "receipts": [
+      {
+       "id": "7e4e43916c5c443aa0e6fe75b49cfde8",
+       "request_id": "cli-269d1fe4dc99:L04",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2066,
+       "output_tokens": 15,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2081,
+       "billable_characters": null,
+       "latency_ms": 2419,
+       "estimated_cost_usd": 0.00160575,
+       "reserved_usd": 0.02885962,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:14:39.358234+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "project_identifier": {
+        "expected": "TE-4471-KHI",
+        "actual": "TE-4471-KHI",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"project_identifier\":null}",
+     "parsed": {
+      "project_identifier": null
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 967,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00130125,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 775,
+      "output_tokens": 7
+     },
+     "latency_ms": 6382,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "c3302baac63d419d9116fa41c0c7cf39",
+       "f4e706c2935e42948443d491a9bfd602",
+       "755170c10ad5426992ae1fe16f4c9d00",
+       "c3f45557fa424f6ea243049a92a2a34b",
+       "fe563c5cc5cd463390617fa09c292dc1",
+       "ddf8635e4a0947b58a24b06fd2eeb550"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "bd68c63262c34a088027025c20e9d73a",
+       "12534e8c4d734faebeafb756dd4dc068",
+       "45163684fcb041e39009197973817963",
+       "df6d7e35289f4d70ab627e740b8144cc",
+       "598683f1316d4dbcb67bc0ba99b929e9",
+       "12ba0c6fbe51463492a122fa59ef9f01",
+       "2a7a763aeab94397b5cff62e993f79ae",
+       "ae1b0ef1af0049b1b9a43db7963eab84",
+       "7b7963042df64cd88007c3787cbcf28a",
+       "fa8bf3e9e5c2441db00aecb64a3ecd28",
+       "8246871cf8ed48a18822cf4561324f3c",
+       "220b87df0cf24e14ba0f9eff8bcd0bad",
+       "ebb541e709da42ef811393fc8f275976",
+       "e0191a313b834ad3b135e655d7848200",
+       "80d6c82052584bdb9c6bc245b226458f",
+       "25aeebfc569b4fdcba578596ff7e1222"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 887
+     },
+     "receipts": [
+      {
+       "id": "b71cead5cc8e46be9451d960ebf1cc46",
+       "request_id": "cli-269d1fe4dc99:L04",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 775,
+       "output_tokens": 7,
+       "thinking_tokens": 185,
+       "cached_tokens": null,
+       "total_tokens": 967,
+       "billable_characters": null,
+       "latency_ms": 2884,
+       "estimated_cost_usd": 0.00130125,
+       "reserved_usd": 0.02146725,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:14:45.741157+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 1,
+      "fields": {
+       "project_identifier": {
+        "expected": "TE-4471-KHI",
+        "actual": null,
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"project_identifier\":\"TE-4471-KHI\"}",
+     "parsed": {
+      "project_identifier": "TE-4471-KHI"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 1089,
+      "overhead_tokens": 0,
+      "embedding_tokens": 40,
+      "estimated_cost_usd": 0.00113075,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 987,
+      "output_tokens": 15
+     },
+     "latency_ms": 32188,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.7446427941322327,
+        "top_lexical": 14.674
+       },
+       "assembled_estimate": 1084
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 987,
+        "output_tokens": 15,
+        "thinking_tokens": 87,
+        "cached_tokens": null,
+        "total_tokens": 1089
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "c3302baac63d419d9116fa41c0c7cf39",
+       "f4e706c2935e42948443d491a9bfd602",
+       "755170c10ad5426992ae1fe16f4c9d00",
+       "c3f45557fa424f6ea243049a92a2a34b",
+       "fe563c5cc5cd463390617fa09c292dc1",
+       "ddf8635e4a0947b58a24b06fd2eeb550"
+      ],
+      "retrieved_ids": [
+       "bd68c63262c34a088027025c20e9d73a"
+      ],
+      "pinned_fact_ids": [
+       "f47b2493bb7d4b30a5704265b59766ac",
+       "c2ab18d7ded74e6cba9be8ea8ee8db25"
+      ],
+      "paged_out_ids": [
+       "12534e8c4d734faebeafb756dd4dc068",
+       "45163684fcb041e39009197973817963",
+       "df6d7e35289f4d70ab627e740b8144cc",
+       "598683f1316d4dbcb67bc0ba99b929e9",
+       "12ba0c6fbe51463492a122fa59ef9f01",
+       "2a7a763aeab94397b5cff62e993f79ae",
+       "ae1b0ef1af0049b1b9a43db7963eab84",
+       "7b7963042df64cd88007c3787cbcf28a",
+       "fa8bf3e9e5c2441db00aecb64a3ecd28",
+       "8246871cf8ed48a18822cf4561324f3c",
+       "220b87df0cf24e14ba0f9eff8bcd0bad",
+       "ebb541e709da42ef811393fc8f275976",
+       "e0191a313b834ad3b135e655d7848200",
+       "80d6c82052584bdb9c6bc245b226458f",
+       "25aeebfc569b4fdcba578596ff7e1222"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1084
+     },
+     "receipts": [
+      {
+       "id": "be2e81da0e6046f19ae8389aa32f09f7",
+       "request_id": "cli-269d1fe4dc99:L04",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 40,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 40,
+       "billable_characters": null,
+       "latency_ms": 1321,
+       "estimated_cost_usd": 8e-06,
+       "reserved_usd": 5.43e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:15:11.484921+00:00"
+      },
+      {
+       "id": "d4640e3715684566bc512bc280f8e711",
+       "request_id": "cli-269d1fe4dc99:L04",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 987,
+       "output_tokens": 15,
+       "thinking_tokens": 87,
+       "cached_tokens": null,
+       "total_tokens": 1089,
+       "billable_characters": null,
+       "latency_ms": 2292,
+       "estimated_cost_usd": 0.00112275,
+       "reserved_usd": 0.02234925,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:15:17.929465+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "project_identifier": {
+        "expected": "TE-4471-KHI",
+        "actual": "TE-4471-KHI",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2081,
+    "optimized_generation_tokens": 1089,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 1160,
+    "session_prep_overhead_tokens_total": 1160,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 1160.0,
+    "gross_input_reduction": {
+     "net_saved": 1079,
+     "net_savings_pct": 52.23
+    },
+    "net_excluding_prep": {
+     "net_saved": 992,
+     "net_savings_pct": 47.67
+    },
+    "net_with_amortized_prep": {
+     "net_saved": -168,
+     "net_savings_pct": -8.07
+    },
+    "net_with_all_session_prep": {
+     "net_saved": -168,
+     "net_savings_pct": -8.07
+    },
+    "embedding_tokens": {
+     "optimized_request": 40,
+     "prep_this_request": 1884,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.00160575,
+     "optimized_request": 0.00113075,
+     "prep_this_request": 0.0021258,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 1160,
+    "embedding_tokens": 1884,
+    "estimated_cost_usd": 0.0021258,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "b14ffe41-0372-4b07-aab3-c042e70fc259",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "698a03690db34d829ad4a5e7bc8a6f3e",
+     "request_id": "cli-269d1fe4dc99:L04",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1884,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1884,
+     "billable_characters": null,
+     "latency_ms": 1742,
+     "estimated_cost_usd": 0.0003768,
+     "reserved_usd": 0.0026973,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:14:51.404984+00:00"
+    },
+    {
+     "id": "5104dae0664a43e88fcab0851cff9936",
+     "request_id": "cli-269d1fe4dc99:L04",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 867,
+     "output_tokens": 293,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1160,
+     "billable_characters": null,
+     "latency_ms": 3604,
+     "estimated_cost_usd": 0.001749,
+     "reserved_usd": 0.02016337,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:15:04.004272+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "project_identifier",
+     "value": {
+      "polarity": "required",
+      "text": "TE-4471-KHI",
+      "operator": null,
+      "amount": null,
+      "unit": null
+     },
+     "status": "active",
+     "source_quote": "Our project identifier for the grant is TE-4471-KHI"
+    },
+    {
+     "key": "report_project_identifier_requirement",
+     "value": {
+      "polarity": "required",
+      "text": "Put it on every report we generate",
+      "operator": null,
+      "amount": null,
+      "unit": null
+     },
+     "status": "active",
+     "source_quote": "Put it on every report we generate"
+    }
+   ]
+  },
+  {
+   "id": "U01",
+   "category": "multilingual",
+   "language": "urdu_script",
+   "arms": {
+    "full": {
+     "answer": "{\"budget_amount\":50000,\"currency\":\"روپے\"}",
+     "parsed": {
+      "budget_amount": 50000,
+      "currency": "روپے"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2106,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.0016275,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2090,
+      "output_tokens": 16
+     },
+     "latency_ms": 6129,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "7924e7713dd64b289dc9081be0104e41",
+       "3631f8d2b2d049ae8cacc055b675c50b",
+       "ecd17567a07145f0b6c51e7bfaa18a76",
+       "1c406e27dea14995b2592576d8b6d958",
+       "41fd19badcfa4931bba5b41a9ad7eae8",
+       "d89ef6b5f24e4e5385f4f9c48f0967ee",
+       "7d0839f17abb454fac634c83b19573de",
+       "fe6b9ce71a4345338ee470d117ff266b",
+       "d3e7d5d3606e45cbb4c134bec975a882",
+       "2495925bacbd4194acb1a9b45ba7d246",
+       "2738efcdc5644441b6544364dd72f989",
+       "9853480d2490446eaf7ce79fd516078d",
+       "b071f66346c046c5be1d2628a093275c",
+       "1e9ebd789d9847ac9dc3bc9b24fe59c8",
+       "69e93a21f83e4a319121d035a95aa40f",
+       "6f92dae952064b48bf490572ef8750eb",
+       "d2857947d50f4891b498cdf243ef01e9",
+       "5a69f515b82d4416a76903182d1c2b89",
+       "36587fe5e76641fb83e997f2d10d3462",
+       "d79a0f901b37401c831e6e89aa58850f",
+       "6ac2452c68f34f4dabe6af71458e46c9",
+       "f1db5f97ca5b457fb1ad66ec87784e86"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2545
+     },
+     "receipts": [
+      {
+       "id": "1da35af4863f43a989561b6e627466c9",
+       "request_id": "cli-269d1fe4dc99:U01",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2090,
+       "output_tokens": 16,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2106,
+       "billable_characters": null,
+       "latency_ms": 2581,
+       "estimated_cost_usd": 0.0016275,
+       "reserved_usd": 0.02880675,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:15:35.305830+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "budget_amount": {
+        "expected": 50000,
+        "actual": 50000,
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"budget_amount\": null, \"currency\": null}",
+     "parsed": {
+      "budget_amount": null,
+      "currency": null
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 953,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00120075,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 791,
+      "output_tokens": 12
+     },
+     "latency_ms": 6347,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "d2857947d50f4891b498cdf243ef01e9",
+       "5a69f515b82d4416a76903182d1c2b89",
+       "36587fe5e76641fb83e997f2d10d3462",
+       "d79a0f901b37401c831e6e89aa58850f",
+       "6ac2452c68f34f4dabe6af71458e46c9",
+       "f1db5f97ca5b457fb1ad66ec87784e86"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "7924e7713dd64b289dc9081be0104e41",
+       "3631f8d2b2d049ae8cacc055b675c50b",
+       "ecd17567a07145f0b6c51e7bfaa18a76",
+       "1c406e27dea14995b2592576d8b6d958",
+       "41fd19badcfa4931bba5b41a9ad7eae8",
+       "d89ef6b5f24e4e5385f4f9c48f0967ee",
+       "7d0839f17abb454fac634c83b19573de",
+       "fe6b9ce71a4345338ee470d117ff266b",
+       "d3e7d5d3606e45cbb4c134bec975a882",
+       "2495925bacbd4194acb1a9b45ba7d246",
+       "2738efcdc5644441b6544364dd72f989",
+       "9853480d2490446eaf7ce79fd516078d",
+       "b071f66346c046c5be1d2628a093275c",
+       "1e9ebd789d9847ac9dc3bc9b24fe59c8",
+       "69e93a21f83e4a319121d035a95aa40f",
+       "6f92dae952064b48bf490572ef8750eb"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 898
+     },
+     "receipts": [
+      {
+       "id": "3e369316df62408ebdf89baa504c52c0",
+       "request_id": "cli-269d1fe4dc99:U01",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 791,
+       "output_tokens": 12,
+       "thinking_tokens": 150,
+       "cached_tokens": null,
+       "total_tokens": 953,
+       "billable_characters": null,
+       "latency_ms": 2960,
+       "estimated_cost_usd": 0.00120075,
+       "reserved_usd": 0.02148525,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:15:41.654808+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 1,
+      "fields": {
+       "budget_amount": {
+        "expected": 50000,
+        "actual": null,
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"budget_amount\": 50000, \"currency\": \"روپے\"}",
+     "parsed": {
+      "budget_amount": 50000,
+      "currency": "روپے"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 1968,
+      "overhead_tokens": 0,
+      "embedding_tokens": 55,
+      "estimated_cost_usd": 0.004484,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 969,
+      "output_tokens": 19
+     },
+     "latency_ms": 34831,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.7286557555198669,
+        "top_lexical": 15.396
+       },
+       "assembled_estimate": 1088
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 969,
+        "output_tokens": 19,
+        "thinking_tokens": 980,
+        "cached_tokens": null,
+        "total_tokens": 1968
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "d2857947d50f4891b498cdf243ef01e9",
+       "5a69f515b82d4416a76903182d1c2b89",
+       "36587fe5e76641fb83e997f2d10d3462",
+       "d79a0f901b37401c831e6e89aa58850f",
+       "6ac2452c68f34f4dabe6af71458e46c9",
+       "f1db5f97ca5b457fb1ad66ec87784e86"
+      ],
+      "retrieved_ids": [
+       "7924e7713dd64b289dc9081be0104e41"
+      ],
+      "pinned_fact_ids": [
+       "c9ae131b195e4488bd900140275c509c"
+      ],
+      "paged_out_ids": [
+       "3631f8d2b2d049ae8cacc055b675c50b",
+       "ecd17567a07145f0b6c51e7bfaa18a76",
+       "1c406e27dea14995b2592576d8b6d958",
+       "41fd19badcfa4931bba5b41a9ad7eae8",
+       "d89ef6b5f24e4e5385f4f9c48f0967ee",
+       "7d0839f17abb454fac634c83b19573de",
+       "fe6b9ce71a4345338ee470d117ff266b",
+       "d3e7d5d3606e45cbb4c134bec975a882",
+       "2495925bacbd4194acb1a9b45ba7d246",
+       "2738efcdc5644441b6544364dd72f989",
+       "9853480d2490446eaf7ce79fd516078d",
+       "b071f66346c046c5be1d2628a093275c",
+       "1e9ebd789d9847ac9dc3bc9b24fe59c8",
+       "69e93a21f83e4a319121d035a95aa40f",
+       "6f92dae952064b48bf490572ef8750eb"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1088
+     },
+     "receipts": [
+      {
+       "id": "896dffa5a4af41329aef835d1cd178df",
+       "request_id": "cli-269d1fe4dc99:U01",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 55,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 55,
+       "billable_characters": null,
+       "latency_ms": 1502,
+       "estimated_cost_usd": 1.1e-05,
+       "reserved_usd": 5.49e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:16:05.872899+00:00"
+      },
+      {
+       "id": "cd24decc5dab499488f8dc22a564a259",
+       "request_id": "cli-269d1fe4dc99:U01",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 969,
+       "output_tokens": 19,
+       "thinking_tokens": 980,
+       "cached_tokens": null,
+       "total_tokens": 1968,
+       "billable_characters": null,
+       "latency_ms": 7241,
+       "estimated_cost_usd": 0.004473,
+       "reserved_usd": 0.022203,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:16:16.485835+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "budget_amount": {
+        "expected": 50000,
+        "actual": 50000,
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2106,
+    "optimized_generation_tokens": 1968,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 968,
+    "session_prep_overhead_tokens_total": 968,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 968.0,
+    "gross_input_reduction": {
+     "net_saved": 1121,
+     "net_savings_pct": 53.64
+    },
+    "net_excluding_prep": {
+     "net_saved": 138,
+     "net_savings_pct": 6.55
+    },
+    "net_with_amortized_prep": {
+     "net_saved": -830,
+     "net_savings_pct": -39.41
+    },
+    "net_with_all_session_prep": {
+     "net_saved": -830,
+     "net_savings_pct": -39.41
+    },
+    "embedding_tokens": {
+     "optimized_request": 55,
+     "prep_this_request": 1885,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.0016275,
+     "optimized_request": 0.004484,
+     "prep_this_request": 0.001619,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 968,
+    "embedding_tokens": 1885,
+    "estimated_cost_usd": 0.001619,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "a1be0217-5f6e-4d01-9061-8ff1902ffa27",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "0e1dcd5ab5674f799e99a1670f366523",
+     "request_id": "cli-269d1fe4dc99:U01",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1885,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1885,
+     "billable_characters": null,
+     "latency_ms": 1986,
+     "estimated_cost_usd": 0.000377,
+     "reserved_usd": 0.0026694,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:15:47.442584+00:00"
+    },
+    {
+     "id": "4e9b4b9a56784064835e1176d5ce28ad",
+     "request_id": "cli-269d1fe4dc99:U01",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 796,
+     "output_tokens": 172,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 968,
+     "billable_characters": null,
+     "latency_ms": 3443,
+     "estimated_cost_usd": 0.001242,
+     "reserved_usd": 0.01996763,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:15:58.882531+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "project_budget",
+     "value": {
+      "polarity": "required",
+      "text": "۵۰ ہزار روپے ہے، اس سے زیادہ خرچ نہیں کر سکتے",
+      "operator": "max",
+      "amount": 50000.0,
+      "unit": "روپے"
+     },
+     "status": "active",
+     "source_quote": "بجٹ ۵۰ ہزار روپے ہے، اس سے زیادہ خرچ نہیں کر سکتے۔"
+    }
+   ]
+  },
+  {
+   "id": "U04",
+   "category": "multilingual",
+   "language": "mixed",
+   "arms": {
+    "full": {
+     "answer": "{\"product\":\"SQL Server\",\"error_code\":\"18456\"}",
+     "parsed": {
+      "product": "SQL Server",
+      "error_code": "18456"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2104,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.001626,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2088,
+      "output_tokens": 16
+     },
+     "latency_ms": 7689,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "5542b79e502a4342b619e460556230a9",
+       "33b586294b914500aae35daf317331ea",
+       "b86decb3c049448388f34ca5ec9b9160",
+       "627257b394464b09a0808df44d52effe",
+       "a9717e35c9ac4d2fa80edcb13060c9bf",
+       "a2173ca4059e4b068cfa46e96b73835c",
+       "56d61759947746e6a2443f96c946948b",
+       "2f8d1b7c91294455aa156d62bc683996",
+       "30c33f8024c14529856e38c738ba35f5",
+       "7e5c711b9cb4435dabad8fd85e66d51f",
+       "1fd4a844c5384345be7f80dedf4be29b",
+       "721ea521fb844504b0bab831310aa2a3",
+       "01a0d497170b425991b633d7de22b0fa",
+       "09b564b9b7b649c8bd469bc7beb8d21c",
+       "8a4b87cc3c41480290e0fbd20500283c",
+       "5f8990ffad0b47dcb17e67acedeb8906",
+       "8c0057c62df6400f90c7fe67c25dea6c",
+       "a04fdf251f714c789417fee34b5738f0",
+       "66d023df740c4d75abc8897d3983b2a9",
+       "05e7b4d009c542639e0bf57ec5524b2e",
+       "808509c6caae4b9b8905ec2ed1468c66",
+       "fa9ab0c6fec04436bd825fcfec5b31a2"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2553
+     },
+     "receipts": [
+      {
+       "id": "b6a3ca4520ce4e538c2b1a90a0ea1b14",
+       "request_id": "cli-269d1fe4dc99:U04",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2088,
+       "output_tokens": 16,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2104,
+       "billable_characters": null,
+       "latency_ms": 4246,
+       "estimated_cost_usd": 0.001626,
+       "reserved_usd": 0.02897888,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:16:35.705538+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 2,
+      "critical_total": 2,
+      "fields": {
+       "product": {
+        "expected": "SQL Server",
+        "actual": "SQL Server",
+        "correct": true,
+        "critical": true
+       },
+       "error_code": {
+        "expected": "18456",
+        "actual": "18456",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"product\": null, \"error_code\": null}",
+     "parsed": {
+      "product": null,
+      "error_code": null
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 888,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.001161,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 723,
+      "output_tokens": 12
+     },
+     "latency_ms": 23514,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "8c0057c62df6400f90c7fe67c25dea6c",
+       "a04fdf251f714c789417fee34b5738f0",
+       "66d023df740c4d75abc8897d3983b2a9",
+       "05e7b4d009c542639e0bf57ec5524b2e",
+       "808509c6caae4b9b8905ec2ed1468c66",
+       "fa9ab0c6fec04436bd825fcfec5b31a2"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "5542b79e502a4342b619e460556230a9",
+       "33b586294b914500aae35daf317331ea",
+       "b86decb3c049448388f34ca5ec9b9160",
+       "627257b394464b09a0808df44d52effe",
+       "a9717e35c9ac4d2fa80edcb13060c9bf",
+       "a2173ca4059e4b068cfa46e96b73835c",
+       "56d61759947746e6a2443f96c946948b",
+       "2f8d1b7c91294455aa156d62bc683996",
+       "30c33f8024c14529856e38c738ba35f5",
+       "7e5c711b9cb4435dabad8fd85e66d51f",
+       "1fd4a844c5384345be7f80dedf4be29b",
+       "721ea521fb844504b0bab831310aa2a3",
+       "01a0d497170b425991b633d7de22b0fa",
+       "09b564b9b7b649c8bd469bc7beb8d21c",
+       "8a4b87cc3c41480290e0fbd20500283c",
+       "5f8990ffad0b47dcb17e67acedeb8906"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 864
+     },
+     "receipts": [
+      {
+       "id": "6e802e52e3a4498397722f4250591a7e",
+       "request_id": "cli-269d1fe4dc99:U04",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 723,
+       "output_tokens": 12,
+       "thinking_tokens": 153,
+       "cached_tokens": null,
+       "total_tokens": 888,
+       "billable_characters": null,
+       "latency_ms": 19932,
+       "estimated_cost_usd": 0.001161,
+       "reserved_usd": 0.0214065,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:16:59.221330+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 2,
+      "fields": {
+       "product": {
+        "expected": "SQL Server",
+        "actual": null,
+        "correct": false,
+        "critical": true
+       },
+       "error_code": {
+        "expected": "18456",
+        "actual": null,
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"product\":\"SQL Server\",\"error_code\":\"18456\"}",
+     "parsed": {
+      "product": "SQL Server",
+      "error_code": "18456"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 925,
+      "overhead_tokens": 0,
+      "embedding_tokens": 40,
+      "estimated_cost_usd": 0.00074975,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 909,
+      "output_tokens": 16
+     },
+     "latency_ms": 35848,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.6288934350013733,
+        "top_lexical": 7.45
+       },
+       "assembled_estimate": 1031
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 909,
+        "output_tokens": 16,
+        "thinking_tokens": null,
+        "cached_tokens": null,
+        "total_tokens": 925
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "8c0057c62df6400f90c7fe67c25dea6c",
+       "a04fdf251f714c789417fee34b5738f0",
+       "66d023df740c4d75abc8897d3983b2a9",
+       "05e7b4d009c542639e0bf57ec5524b2e",
+       "808509c6caae4b9b8905ec2ed1468c66",
+       "fa9ab0c6fec04436bd825fcfec5b31a2"
+      ],
+      "retrieved_ids": [
+       "5542b79e502a4342b619e460556230a9",
+       "33b586294b914500aae35daf317331ea"
+      ],
+      "pinned_fact_ids": [
+       "533d3a1f34d5424c84ddedcb20df7579"
+      ],
+      "paged_out_ids": [
+       "b86decb3c049448388f34ca5ec9b9160",
+       "627257b394464b09a0808df44d52effe",
+       "a9717e35c9ac4d2fa80edcb13060c9bf",
+       "a2173ca4059e4b068cfa46e96b73835c",
+       "56d61759947746e6a2443f96c946948b",
+       "2f8d1b7c91294455aa156d62bc683996",
+       "30c33f8024c14529856e38c738ba35f5",
+       "7e5c711b9cb4435dabad8fd85e66d51f",
+       "1fd4a844c5384345be7f80dedf4be29b",
+       "721ea521fb844504b0bab831310aa2a3",
+       "01a0d497170b425991b633d7de22b0fa",
+       "09b564b9b7b649c8bd469bc7beb8d21c",
+       "8a4b87cc3c41480290e0fbd20500283c",
+       "5f8990ffad0b47dcb17e67acedeb8906"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1031
+     },
+     "receipts": [
+      {
+       "id": "8bd3a6d2758d4847aff9a82d027f3e03",
+       "request_id": "cli-269d1fe4dc99:U04",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 40,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 40,
+       "billable_characters": null,
+       "latency_ms": 1418,
+       "estimated_cost_usd": 8e-06,
+       "reserved_usd": 5.4e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:17:29.824977+00:00"
+      },
+      {
+       "id": "f9d90a2c087645ab96a96ee00334358f",
+       "request_id": "cli-269d1fe4dc99:U04",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 909,
+       "output_tokens": 16,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 925,
+       "billable_characters": null,
+       "latency_ms": 1646,
+       "estimated_cost_usd": 0.00074175,
+       "reserved_usd": 0.02215575,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:17:35.069474+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 2,
+      "critical_total": 2,
+      "fields": {
+       "product": {
+        "expected": "SQL Server",
+        "actual": "SQL Server",
+        "correct": true,
+        "critical": true
+       },
+       "error_code": {
+        "expected": "18456",
+        "actual": "18456",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2104,
+    "optimized_generation_tokens": 925,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 969,
+    "session_prep_overhead_tokens_total": 969,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 969.0,
+    "gross_input_reduction": {
+     "net_saved": 1179,
+     "net_savings_pct": 56.47
+    },
+    "net_excluding_prep": {
+     "net_saved": 1179,
+     "net_savings_pct": 56.04
+    },
+    "net_with_amortized_prep": {
+     "net_saved": 210,
+     "net_savings_pct": 9.98
+    },
+    "net_with_all_session_prep": {
+     "net_saved": 210,
+     "net_savings_pct": 9.98
+    },
+    "embedding_tokens": {
+     "optimized_request": 40,
+     "prep_this_request": 1888,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.001626,
+     "optimized_request": 0.00074975,
+     "prep_this_request": 0.00140435,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 969,
+    "embedding_tokens": 1888,
+    "estimated_cost_usd": 0.00140435,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "87f3f948-7b89-41ba-a08f-a2a9abaf14c8",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "7556a664cba245b18c9a722f84bed66c",
+     "request_id": "cli-269d1fe4dc99:U04",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1888,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1888,
+     "billable_characters": null,
+     "latency_ms": 2752,
+     "estimated_cost_usd": 0.0003776,
+     "reserved_usd": 0.0027186,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:17:06.163405+00:00"
+    },
+    {
+     "id": "2e8306d8e30b4726af92dfd095e608b7",
+     "request_id": "cli-269d1fe4dc99:U04",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 869,
+     "output_tokens": 100,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 969,
+     "billable_characters": null,
+     "latency_ms": 8709,
+     "estimated_cost_usd": 0.00102675,
+     "reserved_usd": 0.02018137,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:17:23.274572+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "database",
+     "value": {
+      "polarity": "stated",
+      "text": "SQL Server",
+      "operator": null,
+      "amount": null,
+      "unit": null
+     },
+     "status": "active",
+     "source_quote": "SQL Server"
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "category": "correction",
+   "language": "roman_urdu",
+   "arms": {
+    "full": {
+     "answer": "{\"active_budget_pkr\":75000,\"previous_budget_pkr\":50000}",
+     "parsed": {
+      "active_budget_pkr": 75000,
+      "previous_budget_pkr": 50000
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2144,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.001689,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2117,
+      "output_tokens": 27
+     },
+     "latency_ms": 9002,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "3bf7cd089d5b4451918df0f3c2fb8b6e",
+       "51393d9bb7554c859205f0c359d4b664",
+       "6194fb8f51f14e77893c41273eab44d4",
+       "cc590c4e0a0e46999a25020b3264db00",
+       "6906487e13bd48e9bde725f6ec28bb66",
+       "533af9aa05c54d52bc145f189677448d",
+       "8795077c560b4f3ea605f9647d853562",
+       "e32a2ceca68a488e94cae5eb4ab1170d",
+       "3cd0e1005ed046d0be70644c83f3e8c3",
+       "354b7d06bed4406583b5562b6ab9e9f0",
+       "51ab3be8378a4103b0801d78ed67d1df",
+       "6ca3531880e74003ac830d133ccfa7fc",
+       "8203f9ae1a7549eb8a049625d39878e1",
+       "776bba69514a42c9b2769ed490f6bd34",
+       "9c0b69221ca74cbfb564e636e14745d1",
+       "8570ac46c8c542e19d560486ff8ba637",
+       "699800ad287147e8a6200ffc1bad697e",
+       "85cfc3e8369a4a43b700bcdb244a3d20",
+       "f419664ef7894913bda6a7a529875a81",
+       "516ec121ac6242298edc19027098501f",
+       "1496e94b6bc341d9b583bfdbde0cfcc5",
+       "fbdc00409a7f412fb8ab8ca3bc836146",
+       "3bd0965317a2487b8195c76340b8cbd0",
+       "78ac76d3103942d5bd07b60fb5d4d4c8"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2574
+     },
+     "receipts": [
+      {
+       "id": "a467513a6b684d5cb40a9ddfc65582c8",
+       "request_id": "cli-269d1fe4dc99:C01",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2117,
+       "output_tokens": 27,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2144,
+       "billable_characters": null,
+       "latency_ms": 4996,
+       "estimated_cost_usd": 0.001689,
+       "reserved_usd": 0.02910937,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:17:55.738914+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "active_budget_pkr": {
+        "expected": 75000,
+        "actual": 75000,
+        "correct": true,
+        "critical": true
+       },
+       "previous_budget_pkr": {
+        "expected": 50000,
+        "actual": 50000,
+        "correct": true,
+        "critical": false
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"active_budget_pkr\": null, \"previous_budget_pkr\": null}",
+     "parsed": {
+      "active_budget_pkr": null,
+      "previous_budget_pkr": null
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 1075,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00162225,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 803,
+      "output_tokens": 20
+     },
+     "latency_ms": 13193,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "f419664ef7894913bda6a7a529875a81",
+       "516ec121ac6242298edc19027098501f",
+       "1496e94b6bc341d9b583bfdbde0cfcc5",
+       "fbdc00409a7f412fb8ab8ca3bc836146",
+       "3bd0965317a2487b8195c76340b8cbd0",
+       "78ac76d3103942d5bd07b60fb5d4d4c8"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "3bf7cd089d5b4451918df0f3c2fb8b6e",
+       "51393d9bb7554c859205f0c359d4b664",
+       "6194fb8f51f14e77893c41273eab44d4",
+       "cc590c4e0a0e46999a25020b3264db00",
+       "6906487e13bd48e9bde725f6ec28bb66",
+       "533af9aa05c54d52bc145f189677448d",
+       "8795077c560b4f3ea605f9647d853562",
+       "e32a2ceca68a488e94cae5eb4ab1170d",
+       "3cd0e1005ed046d0be70644c83f3e8c3",
+       "354b7d06bed4406583b5562b6ab9e9f0",
+       "51ab3be8378a4103b0801d78ed67d1df",
+       "6ca3531880e74003ac830d133ccfa7fc",
+       "8203f9ae1a7549eb8a049625d39878e1",
+       "776bba69514a42c9b2769ed490f6bd34",
+       "9c0b69221ca74cbfb564e636e14745d1",
+       "8570ac46c8c542e19d560486ff8ba637",
+       "699800ad287147e8a6200ffc1bad697e",
+       "85cfc3e8369a4a43b700bcdb244a3d20"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 894
+     },
+     "receipts": [
+      {
+       "id": "60a6d4df9a0b4ecb8eff85922ba5fc94",
+       "request_id": "cli-269d1fe4dc99:C01",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 803,
+       "output_tokens": 20,
+       "thinking_tokens": 252,
+       "cached_tokens": null,
+       "total_tokens": 1075,
+       "billable_characters": null,
+       "latency_ms": 9540,
+       "estimated_cost_usd": 0.00162225,
+       "reserved_usd": 0.02158762,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:18:08.933923+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 1,
+      "fields": {
+       "active_budget_pkr": {
+        "expected": 75000,
+        "actual": null,
+        "correct": false,
+        "critical": true
+       },
+       "previous_budget_pkr": {
+        "expected": 50000,
+        "actual": null,
+        "correct": false,
+        "critical": false
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"active_budget_pkr\":75000,\"previous_budget_pkr\":50000}",
+     "parsed": {
+      "active_budget_pkr": 75000,
+      "previous_budget_pkr": 50000
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 1239,
+      "overhead_tokens": 0,
+      "embedding_tokens": 35,
+      "estimated_cost_usd": 0.00152425,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 1043,
+      "output_tokens": 27
+     },
+     "latency_ms": 50392,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.7705432176589966,
+        "top_lexical": 10.06
+       },
+       "assembled_estimate": 1093
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 1043,
+        "output_tokens": 27,
+        "thinking_tokens": 169,
+        "cached_tokens": null,
+        "total_tokens": 1239
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "f419664ef7894913bda6a7a529875a81",
+       "516ec121ac6242298edc19027098501f",
+       "1496e94b6bc341d9b583bfdbde0cfcc5",
+       "fbdc00409a7f412fb8ab8ca3bc836146",
+       "3bd0965317a2487b8195c76340b8cbd0",
+       "78ac76d3103942d5bd07b60fb5d4d4c8"
+      ],
+      "retrieved_ids": [
+       "8203f9ae1a7549eb8a049625d39878e1",
+       "3bf7cd089d5b4451918df0f3c2fb8b6e",
+       "776bba69514a42c9b2769ed490f6bd34"
+      ],
+      "pinned_fact_ids": [
+       "2a59bf1802e141fcb7e811224fa356a7"
+      ],
+      "paged_out_ids": [
+       "51393d9bb7554c859205f0c359d4b664",
+       "6194fb8f51f14e77893c41273eab44d4",
+       "cc590c4e0a0e46999a25020b3264db00",
+       "6906487e13bd48e9bde725f6ec28bb66",
+       "533af9aa05c54d52bc145f189677448d",
+       "8795077c560b4f3ea605f9647d853562",
+       "e32a2ceca68a488e94cae5eb4ab1170d",
+       "3cd0e1005ed046d0be70644c83f3e8c3",
+       "354b7d06bed4406583b5562b6ab9e9f0",
+       "51ab3be8378a4103b0801d78ed67d1df",
+       "6ca3531880e74003ac830d133ccfa7fc",
+       "9c0b69221ca74cbfb564e636e14745d1",
+       "8570ac46c8c542e19d560486ff8ba637",
+       "699800ad287147e8a6200ffc1bad697e",
+       "85cfc3e8369a4a43b700bcdb244a3d20"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1093
+     },
+     "receipts": [
+      {
+       "id": "063d7cdb3c034697961608ba7d8de61a",
+       "request_id": "cli-269d1fe4dc99:C01",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 35,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 35,
+       "billable_characters": null,
+       "latency_ms": 3496,
+       "estimated_cost_usd": 7e-06,
+       "reserved_usd": 4.74e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:18:50.366481+00:00"
+      },
+      {
+       "id": "c6be9e8623564e778634531bb2489f56",
+       "request_id": "cli-269d1fe4dc99:C01",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 1043,
+       "output_tokens": 27,
+       "thinking_tokens": 169,
+       "cached_tokens": null,
+       "total_tokens": 1239,
+       "billable_characters": null,
+       "latency_ms": 4142,
+       "estimated_cost_usd": 0.00151725,
+       "reserved_usd": 0.02247975,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:18:59.378289+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "active_budget_pkr": {
+        "expected": 75000,
+        "actual": 75000,
+        "correct": true,
+        "critical": true
+       },
+       "previous_budget_pkr": {
+        "expected": 50000,
+        "actual": 50000,
+        "correct": true,
+        "critical": false
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 2,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2144,
+    "optimized_generation_tokens": 1239,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 1047,
+    "session_prep_overhead_tokens_total": 1047,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 1047.0,
+    "gross_input_reduction": {
+     "net_saved": 1074,
+     "net_savings_pct": 50.73
+    },
+    "net_excluding_prep": {
+     "net_saved": 905,
+     "net_savings_pct": 42.21
+    },
+    "net_with_amortized_prep": {
+     "net_saved": -142,
+     "net_savings_pct": -6.62
+    },
+    "net_with_all_session_prep": {
+     "net_saved": -142,
+     "net_savings_pct": -6.62
+    },
+    "embedding_tokens": {
+     "optimized_request": 35,
+     "prep_this_request": 1908,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.001689,
+     "optimized_request": 0.00152425,
+     "prep_this_request": 0.00154185,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 1047,
+    "embedding_tokens": 1908,
+    "estimated_cost_usd": 0.00154185,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "75a03dfa-f9c3-44c0-9447-2334f9a544f5",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "e6836e2f89af4783b8c79ab7b29e314e",
+     "request_id": "cli-269d1fe4dc99:C01",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1908,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1908,
+     "billable_characters": null,
+     "latency_ms": 1914,
+     "estimated_cost_usd": 0.0003816,
+     "reserved_usd": 0.002739,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:18:15.100753+00:00"
+    },
+    {
+     "id": "1249c9c116e046e0ac32b8e336cf6ef9",
+     "request_id": "cli-269d1fe4dc99:C01",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 922,
+     "output_tokens": 125,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1047,
+     "billable_characters": null,
+     "latency_ms": 17358,
+     "estimated_cost_usd": 0.00116025,
+     "reserved_usd": 0.02028825,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:18:41.635482+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "project_budget",
+     "value": {
+      "polarity": "required",
+      "text": "ab 75k PKR tak ja sakte hain",
+      "operator": "max",
+      "amount": 75000,
+      "unit": "PKR"
+     },
+     "status": "active",
+     "source_quote": "ab 75k PKR tak ja sakte hain"
+    }
+   ]
+  },
+  {
+   "id": "U03",
+   "category": "multilingual",
+   "language": "roman_urdu",
+   "arms": {
+    "full": {
+     "answer": "{\n  \"ui_theme\": \"dark\"\n}",
+     "parsed": {
+      "ui_theme": "dark"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2053,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00157875,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2040,
+      "output_tokens": 13
+     },
+     "latency_ms": 13462,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "52519e49c4854274931981bdaed4a30e",
+       "f9e0712c17b2499298597f0edbb64bcf",
+       "dd190c83c51f4d3e9122e01a2422b7ce",
+       "6a84dba31ffd474bab54e18bf61d43c9",
+       "2a04262123a647de897fd380d530f596",
+       "59f296d84af94f7fa4226092c523a24c",
+       "c77ee479e59447fd981070036fbb5297",
+       "48c2bcd8e75147bd86927f8cf38fc3c5",
+       "a690302eca61475185fdaccda2f3246e",
+       "7f518c290f644659857160dd158ba9e4",
+       "5f7b92c9484143d8b4aca68d3e249e49",
+       "5901e1e1b7284e78b528157c81b61dca",
+       "b9422d3c00184d09b0af9a96ba7c1f73",
+       "7c55f1e3a4f648ffa640aacb12d0d671",
+       "81061dca32a34650b9a4d50d8836b406",
+       "e0c3d89d265a400e8da6083f12ebd1b0",
+       "3fadd4c1333e45128a7c5ee650d145d6",
+       "1a352dd861e54f79818f33c3e0efd66b",
+       "e6e69f84973d494396a8333caea400fd",
+       "fefc8bd225834f8aa96f3419d87719d8",
+       "17593bde980343a18e2233fccc75aea3",
+       "4db19d0c0a9d45b8b0441d3b7d724b3f"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2496
+     },
+     "receipts": [
+      {
+       "id": "3078870f55df45a08cb1b7c03342704a",
+       "request_id": "cli-269d1fe4dc99:U03",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2040,
+       "output_tokens": 13,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2053,
+       "billable_characters": null,
+       "latency_ms": 6638,
+       "estimated_cost_usd": 0.00157875,
+       "reserved_usd": 0.0286425,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:19:30.687847+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "ui_theme": {
+        "expected": "dark",
+        "actual": "dark",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"ui_theme\":\"Conversation mein UI theme specify nahi ki gayi.\"}",
+     "parsed": {
+      "ui_theme": "Conversation mein UI theme specify nahi ki gayi."
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 1006,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.0015735,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 733,
+      "output_tokens": 15
+     },
+     "latency_ms": 21758,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "3fadd4c1333e45128a7c5ee650d145d6",
+       "1a352dd861e54f79818f33c3e0efd66b",
+       "e6e69f84973d494396a8333caea400fd",
+       "fefc8bd225834f8aa96f3419d87719d8",
+       "17593bde980343a18e2233fccc75aea3",
+       "4db19d0c0a9d45b8b0441d3b7d724b3f"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "52519e49c4854274931981bdaed4a30e",
+       "f9e0712c17b2499298597f0edbb64bcf",
+       "dd190c83c51f4d3e9122e01a2422b7ce",
+       "6a84dba31ffd474bab54e18bf61d43c9",
+       "2a04262123a647de897fd380d530f596",
+       "59f296d84af94f7fa4226092c523a24c",
+       "c77ee479e59447fd981070036fbb5297",
+       "48c2bcd8e75147bd86927f8cf38fc3c5",
+       "a690302eca61475185fdaccda2f3246e",
+       "7f518c290f644659857160dd158ba9e4",
+       "5f7b92c9484143d8b4aca68d3e249e49",
+       "5901e1e1b7284e78b528157c81b61dca",
+       "b9422d3c00184d09b0af9a96ba7c1f73",
+       "7c55f1e3a4f648ffa640aacb12d0d671",
+       "81061dca32a34650b9a4d50d8836b406",
+       "e0c3d89d265a400e8da6083f12ebd1b0"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 883
+     },
+     "receipts": [
+      {
+       "id": "fbb316da7046424fa6cd5e7ffec8b655",
+       "request_id": "cli-269d1fe4dc99:U03",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 733,
+       "output_tokens": 15,
+       "thinking_tokens": 258,
+       "cached_tokens": null,
+       "total_tokens": 1006,
+       "billable_characters": null,
+       "latency_ms": 13794,
+       "estimated_cost_usd": 0.0015735,
+       "reserved_usd": 0.02141437,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:19:52.446557+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 1,
+      "fields": {
+       "ui_theme": {
+        "expected": "dark",
+        "actual": "Conversation mein UI theme specify nahi ki gayi.",
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"ui_theme\": \"dark mode\"}",
+     "parsed": {
+      "ui_theme": "dark mode"
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 913,
+      "overhead_tokens": 0,
+      "embedding_tokens": 28,
+      "estimated_cost_usd": 0.00093035,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 833,
+      "output_tokens": 9
+     },
+     "latency_ms": 83760,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.8296046257019043,
+        "top_lexical": 14.376
+       },
+       "assembled_estimate": 987
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 833,
+        "output_tokens": 9,
+        "thinking_tokens": 71,
+        "cached_tokens": null,
+        "total_tokens": 913
+       }
+      }
+     ],
+     "warnings": [
+      "Fact extraction failed (Generation failed: ServerError 504: Deadline expired before operation could complete.); raw evidence only, ledger incomplete."
+     ],
+     "context": {
+      "recent_ids": [
+       "3fadd4c1333e45128a7c5ee650d145d6",
+       "1a352dd861e54f79818f33c3e0efd66b",
+       "e6e69f84973d494396a8333caea400fd",
+       "fefc8bd225834f8aa96f3419d87719d8",
+       "17593bde980343a18e2233fccc75aea3",
+       "4db19d0c0a9d45b8b0441d3b7d724b3f"
+      ],
+      "retrieved_ids": [
+       "52519e49c4854274931981bdaed4a30e"
+      ],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "f9e0712c17b2499298597f0edbb64bcf",
+       "dd190c83c51f4d3e9122e01a2422b7ce",
+       "6a84dba31ffd474bab54e18bf61d43c9",
+       "2a04262123a647de897fd380d530f596",
+       "59f296d84af94f7fa4226092c523a24c",
+       "c77ee479e59447fd981070036fbb5297",
+       "48c2bcd8e75147bd86927f8cf38fc3c5",
+       "a690302eca61475185fdaccda2f3246e",
+       "7f518c290f644659857160dd158ba9e4",
+       "5f7b92c9484143d8b4aca68d3e249e49",
+       "5901e1e1b7284e78b528157c81b61dca",
+       "b9422d3c00184d09b0af9a96ba7c1f73",
+       "7c55f1e3a4f648ffa640aacb12d0d671",
+       "81061dca32a34650b9a4d50d8836b406",
+       "e0c3d89d265a400e8da6083f12ebd1b0"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 987
+     },
+     "receipts": [
+      {
+       "id": "fb9186c4822445c2bccfb861a5f121f2",
+       "request_id": "cli-269d1fe4dc99:U03",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 28,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 28,
+       "billable_characters": null,
+       "latency_ms": 1252,
+       "estimated_cost_usd": 5.6e-06,
+       "reserved_usd": 3.33e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:21:07.960976+00:00"
+      },
+      {
+       "id": "203033a4f5ce4558b96f075d78afed8d",
+       "request_id": "cli-269d1fe4dc99:U03",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 833,
+       "output_tokens": 9,
+       "thinking_tokens": 71,
+       "cached_tokens": null,
+       "total_tokens": 913,
+       "billable_characters": null,
+       "latency_ms": 3462,
+       "estimated_cost_usd": 0.00092475,
+       "reserved_usd": 0.02188013,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:21:16.206678+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 1,
+      "critical_total": 1,
+      "fields": {
+       "ui_theme": {
+        "expected": "dark",
+        "actual": "dark mode",
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2053,
+    "optimized_generation_tokens": 913,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 0,
+    "session_prep_overhead_tokens_total": 0,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 0.0,
+    "gross_input_reduction": {
+     "net_saved": 1207,
+     "net_savings_pct": 59.17
+    },
+    "net_excluding_prep": {
+     "net_saved": 1140,
+     "net_savings_pct": 55.53
+    },
+    "net_with_amortized_prep": {
+     "net_saved": 1140,
+     "net_savings_pct": 55.53
+    },
+    "net_with_all_session_prep": {
+     "net_saved": 1140,
+     "net_savings_pct": 55.53
+    },
+    "embedding_tokens": {
+     "optimized_request": 28,
+     "prep_this_request": 1876,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.00157875,
+     "optimized_request": 0.00093035,
+     "prep_this_request": 0.0003752,
+     "unknown_cost_calls": 1
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 0,
+    "embedding_tokens": 1876,
+    "estimated_cost_usd": 0.0003752,
+    "calls": 2,
+    "unknown_usage_calls": 1,
+    "cost_unknown_calls": 1
+   },
+   "session_id": "b92916ab-5cb2-4d65-b92a-6a0702a91f17",
+   "prep_warnings": [
+    "Fact extraction failed (Generation failed: ServerError 504: Deadline expired before operation could complete.); raw evidence only, ledger incomplete."
+   ],
+   "prep_receipts": [
+    {
+     "id": "4ed2d1619f5f447ab6c7b29b37894003",
+     "request_id": "cli-269d1fe4dc99:U03",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1876,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1876,
+     "billable_characters": null,
+     "latency_ms": 4349,
+     "estimated_cost_usd": 0.0003752,
+     "reserved_usd": 0.0026694,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:20:03.187293+00:00"
+    },
+    {
+     "id": "a8bde8b5f7044c99a3c350bea2035a69",
+     "request_id": "cli-269d1fe4dc99:U03",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": null,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": null,
+     "billable_characters": null,
+     "latency_ms": 49271,
+     "estimated_cost_usd": null,
+     "reserved_usd": 0.02012962,
+     "status": "error",
+     "error": "ServerError 504: Deadline expired before operation could complete.",
+     "created_at": "2026-12-05T11:21:01.527282+00:00"
+    }
+   ],
+   "facts": []
+  },
+  {
+   "id": "C03",
+   "category": "correction",
+   "language": "english",
+   "arms": {
+    "full": {
+     "answer": "{\"ram_gb\":16,\"storage_gb\":256}",
+     "parsed": {
+      "ram_gb": 16,
+      "storage_gb": 256
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 2140,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.001653,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2124,
+      "output_tokens": 16
+     },
+     "latency_ms": 7131,
+     "mode_used": "full",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "97739688d8f64a0e81d0081379e08c32",
+       "9414afe31a8d4c9cbf6a31c17dab64ed",
+       "28310de62cb84f19987ad77ecfed76cd",
+       "c4abfb7aae82418087eded534ab01de7",
+       "30799632c5ab44198659185f97271ae9",
+       "b440ae0cffee46c981de8f109f8f1d2a",
+       "590472b2c0e9446c999c44167d9d0384",
+       "0792aaaf723349229b64765e0d24ae77",
+       "7a7ff70add084a5abf709b28ece896b6",
+       "b1f8fe3ce2b44210bb58585302e22e39",
+       "df6255f8c5694796acc6257cde15f942",
+       "8ee0eb32195142abbb133e85d668a2b4",
+       "93c3911252c449368575e8d6e357994e",
+       "216792db7add460d8b0e0c872a9de97f",
+       "1eb4307ba4644263be341c4c9e74deeb",
+       "8641fe57b78843879851875532e54e53",
+       "4da7356335a647a0be72394917875e31",
+       "f5cb481a4630432b8955cc51768cb9a7",
+       "226a7d7cb4da46808acc434a91f223c2",
+       "e7a1fc57f2ee41639c0bd5c811c9adc2",
+       "e456c46f53e64267a73b100b13090366",
+       "e6457df0a7134b53ad01a645c28cdf9a"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 2553
+     },
+     "receipts": [
+      {
+       "id": "32cba55df3b0412bb4b7f41ee08a1872",
+       "request_id": "cli-269d1fe4dc99:C03",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2124,
+       "output_tokens": 16,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2140,
+       "billable_characters": null,
+       "latency_ms": 3324,
+       "estimated_cost_usd": 0.001653,
+       "reserved_usd": 0.02897212,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:21:37.782847+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 2,
+      "critical_total": 2,
+      "fields": {
+       "ram_gb": {
+        "expected": 16,
+        "actual": 16,
+        "correct": true,
+        "critical": true
+       },
+       "storage_gb": {
+        "expected": 256,
+        "actual": 256,
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "truncated": {
+     "answer": "{\"ram_gb\":null,\"storage_gb\":null}",
+     "parsed": {
+      "ram_gb": null,
+      "storage_gb": null
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 779,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00062325,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 766,
+      "output_tokens": 13
+     },
+     "latency_ms": 5736,
+     "mode_used": "last-6",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "4da7356335a647a0be72394917875e31",
+       "f5cb481a4630432b8955cc51768cb9a7",
+       "226a7d7cb4da46808acc434a91f223c2",
+       "e7a1fc57f2ee41639c0bd5c811c9adc2",
+       "e456c46f53e64267a73b100b13090366",
+       "e6457df0a7134b53ad01a645c28cdf9a"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "97739688d8f64a0e81d0081379e08c32",
+       "9414afe31a8d4c9cbf6a31c17dab64ed",
+       "28310de62cb84f19987ad77ecfed76cd",
+       "c4abfb7aae82418087eded534ab01de7",
+       "30799632c5ab44198659185f97271ae9",
+       "b440ae0cffee46c981de8f109f8f1d2a",
+       "590472b2c0e9446c999c44167d9d0384",
+       "0792aaaf723349229b64765e0d24ae77",
+       "7a7ff70add084a5abf709b28ece896b6",
+       "b1f8fe3ce2b44210bb58585302e22e39",
+       "df6255f8c5694796acc6257cde15f942",
+       "8ee0eb32195142abbb133e85d668a2b4",
+       "93c3911252c449368575e8d6e357994e",
+       "216792db7add460d8b0e0c872a9de97f",
+       "1eb4307ba4644263be341c4c9e74deeb",
+       "8641fe57b78843879851875532e54e53"
+      ],
+      "retrieval_mode": "none",
+      "bypassed": false,
+      "assembled_input_estimate": 906
+     },
+     "receipts": [
+      {
+       "id": "7b2c37dc0c924e839535733353b57836",
+       "request_id": "cli-269d1fe4dc99:C03",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 766,
+       "output_tokens": 13,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 779,
+       "billable_characters": null,
+       "latency_ms": 2158,
+       "estimated_cost_usd": 0.00062325,
+       "reserved_usd": 0.021591,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:21:43.520213+00:00"
+      }
+     ],
+     "score": {
+      "passed": false,
+      "critical_correct": 0,
+      "critical_total": 2,
+      "fields": {
+       "ram_gb": {
+        "expected": 16,
+        "actual": null,
+        "correct": false,
+        "critical": true
+       },
+       "storage_gb": {
+        "expected": 256,
+        "actual": null,
+        "correct": false,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": null
+    },
+    "optimized": {
+     "answer": "{\"ram_gb\":16,\"storage_gb\":256}",
+     "parsed": {
+      "ram_gb": 16,
+      "storage_gb": 256
+     },
+     "error": null,
+     "usage": {
+      "generation_tokens": 999,
+      "overhead_tokens": 0,
+      "embedding_tokens": 31,
+      "estimated_cost_usd": 0.00080345,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 983,
+      "output_tokens": 16
+     },
+     "latency_ms": 55045,
+     "mode_used": "balanced",
+     "fallback_used": false,
+     "quality_status": "not_evaluated",
+     "attempts": [
+      {
+       "stage": "pre_check",
+       "mode": "balanced",
+       "fault_injected": null,
+       "failed_checks": [],
+       "scores": {
+        "top_cosine": 0.7553865313529968,
+        "top_lexical": 26.445
+       },
+       "assembled_estimate": 1068
+      },
+      {
+       "stage": "generation",
+       "purpose": "generation",
+       "mode": "balanced",
+       "failed_checks": [],
+       "usage": {
+        "input_tokens": 983,
+        "output_tokens": 16,
+        "thinking_tokens": null,
+        "cached_tokens": null,
+        "total_tokens": 999
+       }
+      }
+     ],
+     "warnings": [],
+     "context": {
+      "recent_ids": [
+       "4da7356335a647a0be72394917875e31",
+       "f5cb481a4630432b8955cc51768cb9a7",
+       "226a7d7cb4da46808acc434a91f223c2",
+       "e7a1fc57f2ee41639c0bd5c811c9adc2",
+       "e456c46f53e64267a73b100b13090366",
+       "e6457df0a7134b53ad01a645c28cdf9a"
+      ],
+      "retrieved_ids": [
+       "97739688d8f64a0e81d0081379e08c32"
+      ],
+      "pinned_fact_ids": [
+       "c77334aab8434dd3af6eec9ccc63df8f",
+       "3b17fcd0ad8c428faee386c172eaa494",
+       "ca5664e2e369402789bce9f87c989889"
+      ],
+      "paged_out_ids": [
+       "9414afe31a8d4c9cbf6a31c17dab64ed",
+       "28310de62cb84f19987ad77ecfed76cd",
+       "c4abfb7aae82418087eded534ab01de7",
+       "30799632c5ab44198659185f97271ae9",
+       "b440ae0cffee46c981de8f109f8f1d2a",
+       "590472b2c0e9446c999c44167d9d0384",
+       "0792aaaf723349229b64765e0d24ae77",
+       "7a7ff70add084a5abf709b28ece896b6",
+       "b1f8fe3ce2b44210bb58585302e22e39",
+       "df6255f8c5694796acc6257cde15f942",
+       "8ee0eb32195142abbb133e85d668a2b4",
+       "93c3911252c449368575e8d6e357994e",
+       "216792db7add460d8b0e0c872a9de97f",
+       "1eb4307ba4644263be341c4c9e74deeb",
+       "8641fe57b78843879851875532e54e53"
+      ],
+      "retrieval_mode": "hybrid",
+      "bypassed": false,
+      "assembled_input_estimate": 1068
+     },
+     "receipts": [
+      {
+       "id": "4d89ee0c80a144c19220bcfe64f019b5",
+       "request_id": "cli-269d1fe4dc99:C03",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 31,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 31,
+       "billable_characters": null,
+       "latency_ms": 1543,
+       "estimated_cost_usd": 6.2e-06,
+       "reserved_usd": 4.23e-05,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:22:11.306779+00:00"
+      },
+      {
+       "id": "5f120a05704b43bfa5ace2c4b8a4544e",
+       "request_id": "cli-269d1fe4dc99:C03",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 983,
+       "output_tokens": 16,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 999,
+       "billable_characters": null,
+       "latency_ms": 23924,
+       "estimated_cost_usd": 0.00079725,
+       "reserved_usd": 0.02231888,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T11:22:38.564740+00:00"
+      }
+     ],
+     "score": {
+      "passed": true,
+      "critical_correct": 2,
+      "critical_total": 2,
+      "fields": {
+       "ram_gb": {
+        "expected": 16,
+        "actual": 16,
+        "correct": true,
+        "critical": true
+       },
+       "storage_gb": {
+        "expected": 256,
+        "actual": 256,
+        "correct": true,
+        "critical": true
+       }
+      }
+     },
+     "retrieval": {
+      "source_turns": 1,
+      "raw_turn_recall": 1.0,
+      "evidence_recall": 1.0
+     }
+    }
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 2140,
+    "optimized_generation_tokens": 999,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 1225,
+    "session_prep_overhead_tokens_total": 1225,
+    "measured_optimized_requests_in_session": 1,
+    "amortized_prep_overhead_tokens": 1225.0,
+    "gross_input_reduction": {
+     "net_saved": 1141,
+     "net_savings_pct": 53.72
+    },
+    "net_excluding_prep": {
+     "net_saved": 1141,
+     "net_savings_pct": 53.32
+    },
+    "net_with_amortized_prep": {
+     "net_saved": -84,
+     "net_savings_pct": -3.93
+    },
+    "net_with_all_session_prep": {
+     "net_saved": -84,
+     "net_savings_pct": -3.93
+    },
+    "embedding_tokens": {
+     "optimized_request": 31,
+     "prep_this_request": 1922,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.001653,
+     "optimized_request": 0.00080345,
+     "prep_this_request": 0.00256915,
+     "unknown_cost_calls": 0
+    }
+   },
+   "prep": {
+    "generation_tokens": 0,
+    "overhead_tokens": 1225,
+    "embedding_tokens": 1922,
+    "estimated_cost_usd": 0.00256915,
+    "calls": 2,
+    "unknown_usage_calls": 0,
+    "cost_unknown_calls": 0
+   },
+   "session_id": "0326f60e-583e-4627-a26c-2e8eaf79ad54",
+   "prep_warnings": [],
+   "prep_receipts": [
+    {
+     "id": "9b1087b131a64e61a473935fcf7ede49",
+     "request_id": "cli-269d1fe4dc99:C03",
+     "arm": "ingest",
+     "purpose": "embedding",
+     "model": "gemini-embedding-2",
+     "input_tokens": 1922,
+     "output_tokens": null,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1922,
+     "billable_characters": null,
+     "latency_ms": 2115,
+     "estimated_cost_usd": 0.0003844,
+     "reserved_usd": 0.0027291,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:21:50.528196+00:00"
+    },
+    {
+     "id": "c7bb302818984d3ebc704b401437b066",
+     "request_id": "cli-269d1fe4dc99:C03",
+     "arm": "ingest",
+     "purpose": "fact_extraction",
+     "model": "gemini-3.8-flash",
+     "input_tokens": 803,
+     "output_tokens": 422,
+     "thinking_tokens": null,
+     "cached_tokens": null,
+     "total_tokens": 1225,
+     "billable_characters": null,
+     "latency_ms": 4148,
+     "estimated_cost_usd": 0.00218475,
+     "reserved_usd": 0.01997437,
+     "status": "ok",
+     "error": null,
+     "created_at": "2026-12-05T11:22:03.335637+00:00"
+    }
+   ],
+   "facts": [
+    {
+     "key": "vm_ram",
+     "value": {
+      "polarity": "stated",
+      "text": "16 GB",
+      "operator": "eq",
+      "amount": 16.0,
+      "unit": "GB"
+     },
+     "status": "active",
+     "source_quote": "RAM 16 GB"
+    },
+    {
+     "key": "vm_storage",
+     "value": {
+      "polarity": "stated",
+      "text": "256 GB SSD",
+      "operator": "eq",
+      "amount": 256.0,
+      "unit": "GB"
+     },
+     "status": "active",
+     "source_quote": "storage 256 GB SSD"
+    },
+    {
+     "key": "vm_swap",
+     "value": {
+      "polarity": "stated",
+      "text": "16 GB",
+      "operator": "eq",
+      "amount": 16.0,
+      "unit": "GB"
+     },
+     "status": "active",
+     "source_quote": "swap 16 GB"
+    }
+   ]
+  }
+ ],
+ "report": {
+  "per_arm": {
+   "full": {
+    "cases": 8,
+    "errors": 0,
+    "task_pass": 8,
+    "critical_correct": 11,
+    "critical_total": 11,
+    "generation_tokens": 16884,
+    "overhead_tokens": 0,
+    "embedding_tokens": 0,
+    "unknown_usage_calls": 0,
+    "input_tokens": 16679,
+    "estimated_cost_usd": 0.013278,
+    "mean_latency_ms": 8044,
+    "fallbacks": 0
+   },
+   "truncated": {
+    "cases": 8,
+    "errors": 0,
+    "task_pass": 0,
+    "critical_correct": 0,
+    "critical_total": 11,
+    "generation_tokens": 7854,
+    "overhead_tokens": 0,
+    "embedding_tokens": 0,
+    "unknown_usage_calls": 0,
+    "input_tokens": 6047,
+    "estimated_cost_usd": 0.011312,
+    "mean_latency_ms": 11507,
+    "fallbacks": 0
+   },
+   "optimized": {
+    "cases": 8,
+    "errors": 0,
+    "task_pass": 8,
+    "critical_correct": 11,
+    "critical_total": 11,
+    "generation_tokens": 8984,
+    "overhead_tokens": 0,
+    "embedding_tokens": 305,
+    "unknown_usage_calls": 0,
+    "input_tokens": 7550,
+    "estimated_cost_usd": 0.011101,
+    "mean_latency_ms": 44721,
+    "fallbacks": 0
+   }
+  },
+  "workload": {
+   "comparable_cases": 8,
+   "baseline_generation_tokens_B": 16884,
+   "optimized_tokens_O_including_prep": 16358,
+   "optimized_tokens_excluding_prep": 8984,
+   "gross_input_reduction": {
+    "net_saved": 9129,
+    "net_savings_pct": 54.73
+   },
+   "net_savings_including_prep": {
+    "net_saved": null,
+    "net_savings_pct": null
+   },
+   "net_savings_excluding_prep": {
+    "net_saved": null,
+    "net_savings_pct": null
+   },
+   "embedding_tokens_prep_and_query": 15449,
+   "mean_raw_turn_recall": 1.0,
+   "mean_evidence_recall": 1.0,
+   "unknown_usage_calls": 1
+  },
+  "actual_experiment_spend_usd": 0.048594
+ },
+ "wall_clock_ms": 623455,
+ "note": "Controlled replay of frozen synthetic histories. Small curated set; does not prove universal quality parity."
+}

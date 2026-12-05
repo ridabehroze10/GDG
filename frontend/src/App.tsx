@@ -31,11 +31,11 @@ export default function App() {
       const s = await api.sessions();
       setSessions(s.sessions);
       setErr(null);
-      if (!sid && s.sessions.length) setSid(s.sessions[0].session_id);
+      if (s.sessions.length) setSid((cur) => cur || s.sessions[0].session_id);
     } catch (e) {
       setErr(e instanceof ApiError ? `${e.code}: ${e.message}` : String(e));
     }
-  }, [sid]);
+  }, []);
 
   const refreshTurns = useCallback(async () => {
     if (!sid) { setTurns([]); return; }
@@ -43,9 +43,12 @@ export default function App() {
   }, [sid]);
 
   useEffect(() => { refreshHealth(); }, [refreshHealth]);
-  useEffect(() => { refreshSessions(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/set-state-in-effect -- async data load on mount/selection change (standard fetch pattern)
+  useEffect(() => { refreshSessions(); }, [refreshSessions]);
+  // oxlint-disable-next-line react/set-state-in-effect -- async data load on mount/selection change (standard fetch pattern)
   useEffect(() => { refreshTurns(); }, [refreshTurns]);
-  useEffect(() => { api.fixtures().then(setFixtures).catch(() => undefined); }, [sessions.length]);
+  const sessionCount = sessions.length;
+  useEffect(() => { if (sessionCount >= 0) api.fixtures().then(setFixtures).catch(() => undefined); }, [sessionCount]);
 
   const turnsById = useMemo(() => Object.fromEntries(turns.map((t) => [t.id, t])), [turns]);
 

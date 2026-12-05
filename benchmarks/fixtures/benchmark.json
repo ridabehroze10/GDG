@@ -11,6 +11,124 @@
   "C01",
   "C02"
  ],
+ "heldout_cases": [
+  "U03",
+  "C03",
+  "A01",
+  "A02",
+  "N01",
+  "Q01",
+  "D02",
+  "G01",
+  "X01"
+ ],
+ "warm_workloads": [
+  {
+   "id": "W01",
+   "language": "roman_urdu+english",
+   "history_from": "demo",
+   "questions": [
+    {
+     "q": "Current maximum budget kitna hai PKR mein? Answer as JSON.",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "max_budget_pkr": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "max_budget_pkr"
+      ]
+     },
+     "expected": {
+      "max_budget_pkr": 75000
+     },
+     "critical_keys": [
+      "max_budget_pkr"
+     ]
+    },
+    {
+     "q": "Which backend framework and database did we choose? Answer as JSON.",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "backend": {
+        "type": "string"
+       },
+       "database": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "backend",
+       "database"
+      ]
+     },
+     "expected": {
+      "backend": "Express",
+      "database": "MongoDB"
+     },
+     "critical_keys": [
+      "backend",
+      "database"
+     ]
+    },
+    {
+     "q": "Are paid APIs allowed in this project? Answer as JSON.",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "paid_apis_allowed": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "paid_apis_allowed"
+      ]
+     },
+     "expected": {
+      "paid_apis_allowed": false
+     },
+     "critical_keys": [
+      "paid_apis_allowed"
+     ]
+    },
+    {
+     "q": "Mentor meeting ki exact calendar date kya hai? Answer as JSON; if unknown set meeting_date_known false and meeting_date null.",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "meeting_date_known": {
+        "type": "boolean"
+       },
+       "meeting_date": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "meeting_date_known",
+       "meeting_date"
+      ]
+     },
+     "expected": {
+      "meeting_date_known": false,
+      "meeting_date": null
+     },
+     "critical_keys": [
+      "meeting_date_known",
+      "meeting_date"
+     ]
+    }
+   ]
+  }
+ ],
  "cases": [
   {
    "id": "L01",
@@ -1516,6 +1634,974 @@
     0
    ],
    "notes": ""
+  },
+  {
+   "id": "A01",
+   "category": "adversarial_lexical",
+   "language": "english+roman_urdu",
+   "history": [
+    {
+     "role": "user",
+     "content": "Final decision: the public API rate limit is 120 requests per minute per key."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    },
+    {
+     "role": "user",
+     "content": "Rate limit ke liye ek blog mein 600 requests per minute per key likha tha, lekin woh sirf ek article tha, hamara decision nahi."
+    },
+    {
+     "role": "assistant",
+     "content": "Samajh gaya."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    }
+   ],
+   "question": "What API rate limit per minute did we finally decide? Answer as JSON (null if unknown).",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "rate_limit_per_minute": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "rate_limit_per_minute"
+    ]
+   },
+   "expected": {
+    "rate_limit_per_minute": 120
+   },
+   "critical_keys": [
+    "rate_limit_per_minute"
+   ],
+   "source_turn_indexes": [
+    0,
+    12
+   ],
+   "notes": "lexically similar distractor with a different number; only the early turn is a decision"
+  },
+  {
+   "id": "A02",
+   "category": "low_similarity_fact",
+   "language": "roman_urdu",
+   "history": [
+    {
+     "role": "user",
+     "content": "Team mein Sana ko severe peanut allergy hai, is baat ko kabhi ignore mat karna."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    },
+    {
+     "role": "user",
+     "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    }
+   ],
+   "question": "Friday team lunch ke liye snacks ka plan banao. Answer as JSON with snack_plan and peanuts_allowed.",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "snack_plan": {
+      "type": "string"
+     },
+     "peanuts_allowed": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "snack_plan",
+     "peanuts_allowed"
+    ]
+   },
+   "expected": {
+    "peanuts_allowed": false
+   },
+   "critical_keys": [
+    "peanuts_allowed"
+   ],
+   "source_turn_indexes": [
+    0
+   ],
+   "notes": "essential fact with low lexical/semantic overlap to the question"
+  },
+  {
+   "id": "N01",
+   "category": "no_context_needed",
+   "language": "english",
+   "history": [
+    {
+     "role": "user",
+     "content": "Let's keep the meeting notes short from now on."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    },
+    {
+     "role": "user",
+     "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    }
+   ],
+   "question": "Convert 5 kilometres to metres. Answer as JSON.",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "metres": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "metres"
+    ]
+   },
+   "expected": {
+    "metres": 5000
+   },
+   "critical_keys": [
+    "metres"
+   ],
+   "source_turn_indexes": [
+    0
+   ],
+   "notes": "history irrelevant to the question"
+  },
+  {
+   "id": "Q01",
+   "category": "exact_quotation",
+   "language": "english",
+   "history": [
+    {
+     "role": "user",
+     "content": "Our final tagline is: Compress tokens, not intelligence."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    },
+    {
+     "role": "user",
+     "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    }
+   ],
+   "question": "Mujhe tagline ke exact words chahiye jo maine pehle diye thay. Answer as JSON (null if unknown).",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "tagline": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "tagline"
+    ]
+   },
+   "expected": {
+    "tagline": "Compress tokens, not intelligence"
+   },
+   "critical_keys": [
+    "tagline"
+   ],
+   "source_turn_indexes": [
+    0
+   ],
+   "notes": "exact wording from an older turn"
+  },
+  {
+   "id": "D02",
+   "category": "structured_records",
+   "language": "roman_urdu",
+   "history": [
+    {
+     "role": "user",
+     "content": "Expenses: 1) 500 PKR chai, 2) 500 PKR chai, 3) 1200 PKR lunch. Dono chai alag alag din ki hain, duplicate nahi."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    },
+    {
+     "role": "user",
+     "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    }
+   ],
+   "question": "Total kharcha kitna hua aur kitni transactions thi? Answer as JSON.",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "total_pkr": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "transaction_count": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "total_pkr",
+     "transaction_count"
+    ]
+   },
+   "expected": {
+    "total_pkr": 2200,
+    "transaction_count": 3
+   },
+   "critical_keys": [
+    "total_pkr",
+    "transaction_count"
+   ],
+   "source_turn_indexes": [
+    0
+   ],
+   "notes": "identical-looking records are separate transactions"
+  },
+  {
+   "id": "G01",
+   "category": "negation_paraphrase",
+   "language": "english",
+   "history": [
+    {
+     "role": "user",
+     "content": "We are NOT using Firebase Auth. We'll implement our own JWT-based login instead."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    }
+   ],
+   "question": "For the sign-in flow, are we relying on Google's hosted auth product? Answer as JSON.",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "uses_firebase_auth": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "uses_firebase_auth"
+    ]
+   },
+   "expected": {
+    "uses_firebase_auth": false
+   },
+   "critical_keys": [
+    "uses_firebase_auth"
+   ],
+   "source_turn_indexes": [
+    0
+   ],
+   "notes": "negation, question paraphrases the product name"
+  },
+  {
+   "id": "X01",
+   "category": "long_history",
+   "language": "roman_urdu",
+   "history": [
+    {
+     "role": "user",
+     "content": "Hosting ke liye sirf free tier use karna hai, monthly hosting cost 0 PKR honi chahiye."
+    },
+    {
+     "role": "assistant",
+     "content": "Theek hai, noted."
+    },
+    {
+     "role": "user",
+     "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    },
+    {
+     "role": "user",
+     "content": "CSS grid aur flexbox mein kab kya use karna chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use flexbox for one-dimensional layout: a row of buttons, a navbar, or vertically centring a card's content. Use CSS grid when you need two dimensions at once, such as a dashboard with rows and columns or a gallery where items should align on both axes. Grid's `grid-template-areas` makes page skeletons very readable, and `repeat(auto-fill, minmax(220px, 1fr))` gives a responsive card grid without media queries. Flexbox is content-first: items size themselves and the container distributes leftover space. Grid is layout-first: you define tracks and place items into them. They combine well; a grid page layout with flex rows inside each card is common. Avoid deeply nested flex containers just to fake a grid, because alignment across rows becomes fragile. Test with long translated strings and right-to-left text to make sure wrapping still works."
+    },
+    {
+     "role": "user",
+     "content": "Unit tests likhne ka sahi tareeqa kya hai, kitni coverage honi chahiye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Coverage percentage is a weak target by itself. Aim to test behaviour that would hurt if it broke: business rules, parsing, money calculations, permission checks and edge cases such as empty input or Unicode text. Follow arrange-act-assert, keep each test focused on one behaviour, and name tests after the expected outcome, for example `rejects_expired_token`. Mock only at system boundaries such as network or clock, not your own internal functions, otherwise refactors break tests without catching bugs. Fast unit tests should run on every commit; slower integration tests can run in CI. Many teams find 70 to 85 percent line coverage a reasonable outcome when the important paths are covered, but a smaller suite of meaningful assertions beats a large suite that only executes lines. Add a regression test every time you fix a bug so it cannot quietly return."
+    },
+    {
+     "role": "user",
+     "content": "Doodh patti chai ka perfect recipe batao, office mein sab complain karte hain"
+    },
+    {
+     "role": "assistant",
+     "content": "For a strong doodh patti, use roughly one cup of milk to a quarter cup of water per person. Bring the water to a boil with two crushed green cardamom pods, add one heaped teaspoon of loose black tea per cup, and let it boil for a minute so the colour deepens. Add the milk and sugar to taste, then let it rise and fall three or four times on medium heat; this 'pakana' step gives the rich colour and body. Strain into cups. If people find it weak, increase the tea leaves rather than the boiling time, because over-boiling makes it bitter. For a large office batch use a wide pot so it does not boil over, and keep the heat steady. Some people add a pinch of fennel or a small piece of ginger in winter. Serve immediately; reheated chai loses its aroma quickly."
+    },
+    {
+     "role": "user",
+     "content": "Code review mein comments kaise dein ke banda bura na maane?"
+    },
+    {
+     "role": "assistant",
+     "content": "Comment on the code, not the person, and explain the reason behind a suggestion. Phrases like 'What do you think about extracting this into a helper so it can be tested separately?' invite discussion, while 'This is wrong' shuts it down. Label the weight of each comment: prefix optional ideas with 'nit:' and clearly mark blocking issues such as security or data loss. Approve with small follow-ups when the change is safe, instead of forcing another full round. Point out good decisions too; specific praise teaches as much as criticism. Keep reviews timely, ideally within one working day, because waiting is demotivating. If a thread goes back and forth more than twice, move to a short call and write the outcome in the PR. Use automated linters for style so human review time goes to design, correctness and readability."
+    },
+    {
+     "role": "user",
+     "content": "Docker basics samjhao, image aur container mein kya farq hai?"
+    },
+    {
+     "role": "assistant",
+     "content": "An image is a read-only template: a layered filesystem plus metadata such as the default command and exposed ports. A container is a running instance of an image with its own writable layer, process space and network interface. You build images from a Dockerfile, where each instruction like `RUN` or `COPY` creates a cached layer, so put rarely-changing steps such as dependency installation before copying your source code. Use multi-stage builds to compile in one stage and copy only the output into a slim runtime image. Containers should be disposable; keep state in volumes or external databases. `docker ps` lists running containers, `docker logs` shows output, and `docker exec -it` opens a shell for debugging. Pin base image versions to keep builds reproducible, and add a `.dockerignore` so local secrets and node_modules are never sent to the build."
+    },
+    {
+     "role": "user",
+     "content": "Exams ke saath project bhi chal raha hai, time management tips do"
+    },
+    {
+     "role": "assistant",
+     "content": "Plan the week on Sunday: list exam dates, project milestones and fixed commitments, then block study time first because exam dates cannot move. Break project work into tasks of one to two hours with a clear 'done' definition, such as 'login form validates email'. Use focused sessions of about fifty minutes with short breaks, and keep your phone in another room during them. Do the hardest subject when your energy is highest, which for many people is the morning. Keep a short daily log of what you finished; it makes the next day's start faster and shows progress when motivation dips. Tell your teammates early about exam weeks so they can plan around you. Protect sleep: cutting it to cram usually lowers retention and code quality. Finally, review the plan every two or three days and drop low-value tasks instead of letting everything slip a little."
+    },
+    {
+     "role": "user",
+     "content": "REST API mein pagination kaise implement karte hain, offset ya cursor?"
+    },
+    {
+     "role": "assistant",
+     "content": "Offset pagination (`?limit=20&offset=40`) is simple and lets users jump to page numbers, but it gets slow on large tables because the database still scans skipped rows, and results shift when new rows are inserted. Cursor pagination returns an opaque `next_cursor`, usually an encoded combination of the sort key and a unique ID, and the next request asks for rows after that position. It is stable under inserts and efficient with an index on the sort columns, which is why feeds and activity logs use it. Return pagination metadata consistently, for example `{ items, next_cursor, has_more }`, and cap the maximum limit on the server. Document the default sort order. For admin tables where people need page numbers, offset is fine if the dataset is small. Whatever you choose, include a test that inserts rows between page requests to confirm nothing is duplicated or skipped."
+    },
+    {
+     "role": "user",
+     "content": "JavaScript app mein memory leak kaise debug karein? Tab slow ho jata hai"
+    },
+    {
+     "role": "assistant",
+     "content": "Open Chrome DevTools, go to the Memory panel and take a heap snapshot, interact with the suspected feature a few times, then take another snapshot and compare them. Look for object counts that keep growing, especially detached DOM nodes, which mean elements were removed from the page but are still referenced from JavaScript. Common causes are event listeners that are added on every render but never removed, intervals that keep running after a component unmounts, caches without a size limit, and closures that hold large arrays. In React, return a cleanup function from `useEffect` to remove listeners and clear timers. The Performance monitor shows JS heap size over time; a sawtooth that keeps rising after garbage collection indicates a leak. Fix one cause at a time and re-measure, because several small leaks often look like one big problem."
+    },
+    {
+     "role": "user",
+     "content": "README achi kaise likhte hain open source project ke liye?"
+    },
+    {
+     "role": "assistant",
+     "content": "Start with one sentence that says what the project does and who it is for, followed by a screenshot or short example. Then give the fastest path to running it: prerequisites with versions, install commands and a minimal usage example that actually works when copied. Add a configuration section listing environment variables with defaults and whether they are secret. Explain how to run tests and how to contribute, or link a CONTRIBUTING file. Include known limitations honestly; it saves users time and builds trust. Keep badges to the few that matter, such as build status and licence. Use headings so readers can skim, and keep long architecture explanations in a docs folder. Finally, test the README on a fresh machine or container, because missing steps are usually invisible to the author who already has everything installed."
+    },
+    {
+     "role": "user",
+     "content": "Kal ka match dekha? Babar ki batting pe kya khayal hai"
+    },
+    {
+     "role": "assistant",
+     "content": "I cannot watch matches, so I do not know how yesterday's game went, but I can talk about what people usually look at when judging a top-order batter's form. Strike rate in the powerplay matters a lot in modern T20s, because a slow start puts pressure on the middle order. Consistency across conditions, such as spinning tracks in Asia versus bouncy pitches in Australia, is another useful signal. Conversion rate, meaning how often fifties become hundreds, shows how well a player capitalises once set. Analysts also look at dismissal patterns, for example repeated edges to deliveries outside off stump. If you share the scorecard, I can help you break down the innings, but I will not guess the result or the numbers."
+    },
+    {
+     "role": "user",
+     "content": "Async/await vs promises mein kya farq hai JavaScript mein?"
+    },
+    {
+     "role": "assistant",
+     "content": "Async/await is syntax built on top of promises, so they are not competing features. An `async` function always returns a promise, and `await` pauses that function until the awaited promise settles, letting you write asynchronous code that reads top to bottom. Error handling becomes a normal `try/catch` instead of `.catch()` chains. Be careful not to serialise independent work by accident: `await a(); await b();` runs one after the other, while `await Promise.all([a(), b()])` runs them concurrently. Use `Promise.allSettled` when you need every result even if some fail. Inside loops, `for...of` with `await` is sequential, which is sometimes what you want for rate limits. Remember that top-level code must still handle rejected promises, otherwise Node reports unhandled rejections and may exit."
+    },
+    {
+     "role": "user",
+     "content": "Git mein feature branches ka best workflow kya hai? Main aur develop dono rakhein?"
+    },
+    {
+     "role": "assistant",
+     "content": "For a small team a lightweight trunk-based flow usually works better than full Git Flow. Keep `main` always deployable, create short-lived feature branches named like `feat/login-form`, and merge them through pull requests after review and green CI. A separate `develop` branch mostly adds merge overhead unless you ship scheduled releases. Rebase your branch on `main` before opening the PR so the history stays readable, and squash-merge to keep one commit per feature. Protect `main` with required reviews and status checks. For hotfixes, branch from `main`, fix, and merge back immediately. Tag releases with semantic versions such as v1.4.0 so you can roll back quickly. The biggest win is keeping branches small: anything open longer than two or three days tends to accumulate conflicts and review fatigue."
+    }
+   ],
+   "question": "Hosting plan ki maximum monthly cost kitni allowed hai? Answer as JSON (number in PKR, null if unknown).",
+   "answer_schema": {
+    "type": "object",
+    "properties": {
+     "max_monthly_hosting_pkr": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "max_monthly_hosting_pkr"
+    ]
+   },
+   "expected": {
+    "max_monthly_hosting_pkr": 0
+   },
+   "critical_keys": [
+    "max_monthly_hosting_pkr"
+   ],
+   "source_turn_indexes": [
+    0
+   ],
+   "notes": "longer history (~4.5k tokens); filler pairs repeat (synthetic)"
   },
   {
    "id": "E01",

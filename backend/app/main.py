@@ -10,8 +10,9 @@ from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -84,6 +85,12 @@ def create_app(state: AppState | None = None) -> FastAPI:
         return JSONResponse({"error": {"code": e.code, "message": e.message}, "receipts": e.receipts},
                             status_code=e.status)
 
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_: Request, e: RequestValidationError):
+        # Never echo request input back (it may contain private text or malformed Unicode).
+        msgs = ["/".join(str(x) for x in err.get("loc", ())) + ": " + str(err.get("msg", "")) for err in e.errors()]
+        return JSONResponse({"error": {"code": "validation_error", "message": "; ".join(msgs)[:500]}}, status_code=422)
+
     @app.exception_handler(StarletteHTTPException)
     async def http_error(_: Request, e: StarletteHTTPException):
         code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 429: "rate_limited"}.get(e.status_code, "http_error")
@@ -123,6 +130,11 @@ def create_app(state: AppState | None = None) -> FastAPI:
             q.append(now)
         return t
 
+    def operator(t: str = Depends(tenant)) -> str:
+        if not s.is_operator(t):
+            raise HTTPException(403, "Operator-only endpoint.")
+        return t
+
     gw = st.gateway
 
     # ------------------------------------------------------------------ health / config
@@ -156,18 +168,18 @@ def create_app(state: AppState | None = None) -> FastAPI:
                            "max_embed_calls": s.max_embed_calls, "max_benchmark_cases": s.max_benchmark_cases}}
 
     @app.get("/api/budget")
-    def budget(t: str = Depends(tenant)):
+    def budget(t: str = Depends(operator)):
         b = st.repo.budget_get()
         return {**b, "cap_usd": s.ai_budget_usd, "max_generation_calls": s.max_generation_calls,
                 "max_embed_calls": s.max_embed_calls, "live_enabled_env": s.live_enabled,
                 "note": "Application-level guard only; not an account-wide hard cap. Cloud Billing data can lag."}
 
     @app.post("/api/admin/kill")
-    def kill(t: str = Depends(tenant)):
+    def kill(t: str = Depends(operator)):
         return st.repo.budget_set_enabled(False)
 
     @app.post("/api/admin/resume")
-    def resume(t: str = Depends(tenant)):
+    def resume(t: str = Depends(operator)):
         if s.app_env != "local":
             raise HTTPException(403, "Resume is operator-only: set budget/current.enabled=true in Firestore after review.")
         return st.repo.budget_set_enabled(True)
@@ -197,12 +209,12 @@ def create_app(state: AppState | None = None) -> FastAPI:
         return gw.chat(t, body)
 
     @app.post("/api/compare")
-    def compare(body: CompareRequest, t: str = Depends(tenant)):
+    def compare(body: CompareRequest, t: str = Depends(operator)):
         return gw.compare(t, body)
 
     # ------------------------------------------------------------------ memory
     @app.get("/api/memory/{session_id}")
-    def memory(session_id: str, offset: int = 0, limit: int = 50, t: str = Depends(tenant)):
+    def memory(session_id: str, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200), t: str = Depends(tenant)):
         gw.session_or_404(t, session_id)
         turns = st.repo.list_turns(t, session_id)
         limit = max(1, min(limit, 200))
@@ -243,7 +255,7 @@ def create_app(state: AppState | None = None) -> FastAPI:
                 "demo": load_demo()}
 
     @app.post("/api/benchmark")
-    def benchmark(body: BenchmarkRequest, t: str = Depends(tenant)):
+    def benchmark(body: BenchmarkRequest, t: str = Depends(operator)):
         live, why = st.provider.live_status()
         if not live:
             raise GatewayError(503, "live_disabled", f"Live inference disabled: {why}")

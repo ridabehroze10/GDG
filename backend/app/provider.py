@@ -7,13 +7,19 @@ Every call, including failures, yields a receipt. No silent retries, no silent m
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
+import contextvars
 from dataclasses import dataclass, field
 from typing import Any
 
 from .accounting import PriceTable, PricingError, upper_bound_tokens
 from .db import BudgetRejected, Repository, new_id, now_iso
+
+
+# Per-request accounting context (run/case IDs) attached to every receipt without threading it through callers.
+CALL_CONTEXT: contextvars.ContextVar[dict] = contextvars.ContextVar("te_call_context", default={})
 
 
 class ProviderError(Exception):
@@ -83,6 +89,7 @@ class GeminiBackend:
         resp = self.client.models.generate_content(model=model, contents=self._contents(messages),
                                                    config=t.GenerateContentConfig(**cfg))
         u = resp.usage_metadata
+        raw_usage = u.model_dump(mode="json", exclude_none=True) if u is not None else None
         usage = {
             "input_tokens": getattr(u, "prompt_token_count", None) if u else None,
             "output_tokens": getattr(u, "candidates_token_count", None) if u else None,
@@ -97,7 +104,7 @@ class GeminiBackend:
             finish = str(resp.candidates[0].finish_reason) if resp.candidates else None
         except Exception:
             pass
-        return {"text": resp.text or "", "usage": usage, "finish_reason": finish}
+        return {"text": resp.text or "", "usage": usage, "finish_reason": finish, "raw_usage": raw_usage}
 
     def embed(self, model: str, texts: list[str], task_type: str, dims: int | None) -> dict:
         t = self.types
@@ -120,7 +127,9 @@ class GeminiBackend:
         if not tokens_known and um is not None and getattr(um, "prompt_token_count", None) is not None:
             tokens, tokens_known = int(um.prompt_token_count), True
         billable = getattr(getattr(resp, "metadata", None), "billable_character_count", None)
-        return {"vectors": vectors, "input_tokens": tokens if tokens_known else None, "billable_characters": billable}
+        raw_usage = um.model_dump(mode="json", exclude_none=True) if um is not None else None
+        return {"vectors": vectors, "input_tokens": tokens if tokens_known else None, "billable_characters": billable,
+                "raw_usage": raw_usage}
 
 
 # --------------------------------------------------------------------------- metered wrapper
@@ -158,8 +167,13 @@ class MeteredProvider:
             return False, str(e)
         return True, None
 
-    def _receipt(self, request_id, arm, purpose, model, usage, latency_ms, cost, reserved, status="ok", error=None):
+    def _receipt(self, request_id, arm, purpose, model, usage, latency_ms, cost, reserved, status="ok", error=None,
+                 parent_call_id=None, raw_usage=None):
+        ctx = CALL_CONTEXT.get()
+        missing = usage.get("total_tokens") is None and usage.get("input_tokens") is None and usage.get("billable_characters") is None
         return {
+            "run_id": ctx.get("run_id", request_id), "case_id": ctx.get("case_id"), "parent_call_id": parent_call_id,
+            "price_version": self.prices.version, "usage_missing": missing, "raw_usage": raw_usage,
             "id": new_id(), "request_id": request_id, "arm": arm, "purpose": purpose, "model": model,
             "input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
             "thinking_tokens": usage.get("thinking_tokens"), "cached_tokens": usage.get("cached_tokens"),
@@ -171,7 +185,7 @@ class MeteredProvider:
     # ----- generation
     def generate(self, *, system: str, messages: list[dict], request_id: str, arm: str, purpose: str = "generation",
                  max_output: int | None = None, json_schema: dict | None = None,
-                 thinking_level: str | None = None) -> GenResult:
+                 thinking_level: str | None = None, parent_call_id: str | None = None) -> GenResult:
         """thinking_level overrides the configured level for this call only (used for overhead calls such as
         fact extraction; compared arms always use the configured settings)."""
         ok, why = self.live_status()
@@ -198,14 +212,15 @@ class MeteredProvider:
                 latency = int((time.perf_counter() - t0) * 1000)
                 self.repo.budget_settle(upper, None)
                 rec = self._receipt(request_id, arm, purpose, model, {}, latency, None, upper, "error",
-                                    _safe_error(e))
+                                    _safe_error(e), parent_call_id=parent_call_id)
                 raise ProviderError(f"Generation failed: {_safe_error(e)}", rec, kind=_error_kind(e)) from e
         latency = int((time.perf_counter() - t0) * 1000)
         usage = raw["usage"]
         cost = self.prices.generation_cost(model, usage)
         self.repo.budget_settle(upper, cost)
         status = "ok" if usage.get("total_tokens") is not None else "unknown_usage"
-        rec = self._receipt(request_id, arm, purpose, model, usage, latency, cost, upper, status)
+        rec = self._receipt(request_id, arm, purpose, model, usage, latency, cost, upper, status,
+                            parent_call_id=parent_call_id, raw_usage=raw.get("raw_usage"))
         parsed = None
         if json_schema is not None:
             try:
@@ -262,7 +277,8 @@ class MeteredProvider:
             usage = {"input_tokens": raw.get("input_tokens"), "total_tokens": raw.get("input_tokens"),
                      "billable_characters": raw.get("billable_characters")}
             status = "ok" if raw.get("input_tokens") is not None or raw.get("billable_characters") is not None else "unknown_usage"
-            result.receipts.append(self._receipt(request_id, arm, "embedding", model, usage, latency, cost, upper, status))
+            result.receipts.append(self._receipt(request_id, arm, "embedding", model, usage, latency, cost, upper, status,
+                                                 raw_usage=raw.get("raw_usage")))
             result.vectors.extend(raw["vectors"])
         return result
 
@@ -272,6 +288,7 @@ def _safe_error(e: Exception) -> str:
     name = type(e).__name__
     code = getattr(e, "code", None) or getattr(e, "status_code", None)
     msg = str(getattr(e, "message", "") or "")[:200]
+    msg = re.sub(r"projects/[^/\s`'\"]+", "projects/<redacted>", msg)
     return f"{name}{f' {code}' if code else ''}{': ' + msg if msg else ''}"
 
 
