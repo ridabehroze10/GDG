@@ -1238,5 +1238,543 @@
   "stopped": null,
   "_run": "cli-d948b57ada06",
   "_path": "benchmarks/results/run_20261205T114306Z/case_results.json"
+ },
+ {
+  "id": "L03+fault",
+  "kind": "cold_start",
+  "category": "fault_injection",
+  "language": "english",
+  "history_turns": 22,
+  "arms": {
+   "full": {
+    "answer": "{\"paid_apis_allowed\":false,\"suggestions\":[\"Maps: OpenStreetMap tiles via Leaflet or MapLibre GL, or free tiers like Mapbox/Stadia Maps\",\"Transactional Email: Resend or Brevo free tier, or self-hosted Postal\",\"Authentication: Supabase Auth, Firebase Auth free tier, or open-source solutions like Lucia, NextAuth.js, or Keycloak\"]}",
+    "parsed": {
+     "paid_apis_allowed": false,
+     "suggestions": [
+      "Maps: OpenStreetMap tiles via Leaflet or MapLibre GL, or free tiers like Mapbox/Stadia Maps",
+      "Transactional Email: Resend or Brevo free tier, or self-hosted Postal",
+      "Authentication: Supabase Auth, Firebase Auth free tier, or open-source solutions like Lucia, NextAuth.js, or Keycloak"
+     ]
+    },
+    "error": null,
+    "usage": {
+     "generation_tokens": 2176,
+     "overhead_tokens": 0,
+     "embedding_tokens": 0,
+     "estimated_cost_usd": 0.001875,
+     "calls": 1,
+     "unknown_usage_calls": 0,
+     "cost_unknown_calls": 0,
+     "input_tokens": 2095,
+     "output_tokens": 81
+    },
+    "latency_ms": 7862,
+    "mode_used": "full",
+    "fallback_used": false,
+    "quality_status": "not_evaluated",
+    "warnings": [],
+    "attempts": [],
+    "context": {
+     "recent_ids": [
+      "d2087666cf244201935a0170b655d7d3",
+      "93b9b4b681964a20b42b798add88dc53",
+      "19d355b976404d49864fea1902277586",
+      "71344e719c7c42d3afe7214de4e6f405",
+      "405fca94b9c14d06818ef9e81416d01e",
+      "f30ad9ca6d19448582b8930ea593e695",
+      "97aaa4d7c2fa44ea956dec33635f73ba",
+      "2f8daafb34a44f9bad6800db3ae7725e",
+      "8d3d64dd905842b89456118a40d169fe",
+      "e0e531df8e8c45ccb4e8f78759e9f3fe",
+      "9d06a26918ec43a9b6700d194c451a48",
+      "2556c2f57ffc4cb4af52448e1be7abe5",
+      "2718cfd0e06e48619f199820c57ab5d9",
+      "9478858efa444d0989f5940865c86fb0",
+      "1bc8f6e723b34e168b12191f2312ff05",
+      "0c8d12c1b8fe4e01b0caf90244c0cc02",
+      "9a3bab526e744b219718c45a37783737",
+      "6b89fad674b64a508507a7be2a77d3ca",
+      "f819abb94c3a4e6da13271184530cfbb",
+      "cc5259c2cc7b4b0f82f5e1fce31ee621",
+      "88402b9b9d354bafa7218e845ca5333f",
+      "9fe191a32ded43069b99b27e46f1da9e"
+     ],
+     "retrieved_ids": [],
+     "pinned_fact_ids": [],
+     "paged_out_ids": [],
+     "retrieval_mode": "none",
+     "bypassed": false,
+     "assembled_input_estimate": 2555
+    },
+    "receipts": [
+     {
+      "run_id": "fault-d636cd4190",
+      "case_id": "L03+fault",
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 81,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 81
+        }
+       ],
+       "prompt_token_count": 2095,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 2095
+        }
+       ],
+       "total_token_count": 2176,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "a4f97e234da64425a0f39a243663cb2f",
+      "request_id": "fault-d636cd4190:L03+fault",
+      "arm": "full",
+      "purpose": "generation",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 2095,
+      "output_tokens": 81,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 2176,
+      "billable_characters": null,
+      "latency_ms": 4590,
+      "estimated_cost_usd": 0.001875,
+      "reserved_usd": 0.02901825,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T11:51:39.761994+00:00"
+     }
+    ],
+    "generation_attempts": 1,
+    "score": {
+     "passed": true,
+     "critical_correct": 1,
+     "critical_total": 1,
+     "fields": {
+      "paid_apis_allowed": {
+       "expected": false,
+       "actual": false,
+       "correct": true,
+       "critical": true
+      }
+     }
+    },
+    "first_pass_score": {
+     "passed": true,
+     "critical_correct": 1,
+     "critical_total": 1,
+     "fields": {
+      "paid_apis_allowed": {
+       "expected": false,
+       "actual": false,
+       "correct": true,
+       "critical": true
+      }
+     }
+    }
+   },
+   "optimized": {
+    "answer": "{\"paid_apis_allowed\":false,\"suggestions\":[\"OpenStreetMap / Leaflet or MapLibre GL for maps (open-source, self-hostable or community tiles)\",\"Brevo or SendGrid free tier, or self-hosted Nodemailer with SMTP for transactional email\",\"Supabase Auth, Firebase Authentication free tier, or self-hosted Keycloak/Lucia Auth for authentication\"]}",
+    "parsed": {
+     "paid_apis_allowed": false,
+     "suggestions": [
+      "OpenStreetMap / Leaflet or MapLibre GL for maps (open-source, self-hostable or community tiles)",
+      "Brevo or SendGrid free tier, or self-hosted Nodemailer with SMTP for transactional email",
+      "Supabase Auth, Firebase Authentication free tier, or self-hosted Keycloak/Lucia Auth for authentication"
+     ]
+    },
+    "error": null,
+    "usage": {
+     "generation_tokens": 2609,
+     "overhead_tokens": 0,
+     "embedding_tokens": 40,
+     "estimated_cost_usd": 0.00220175,
+     "calls": 2,
+     "unknown_usage_calls": 0,
+     "cost_unknown_calls": 0,
+     "input_tokens": 2530,
+     "output_tokens": 79
+    },
+    "latency_ms": 31611,
+    "mode_used": "strict",
+    "fallback_used": true,
+    "quality_status": "not_evaluated",
+    "warnings": [
+     "DELIBERATE FAULT INJECTION on the optimized arm (first selection dropped retrieved turns and facts)."
+    ],
+    "attempts": [
+     {
+      "stage": "pre_check",
+      "mode": "balanced",
+      "fault_injected": "retrieval_miss",
+      "failed_checks": [
+       "critical_facts_included"
+      ],
+      "scores": {
+       "top_cosine": 0.7018669843673706,
+       "top_lexical": 6.965
+      },
+      "assembled_estimate": 887
+     },
+     {
+      "stage": "pre_check",
+      "mode": "strict",
+      "fault_injected": null,
+      "failed_checks": [],
+      "scores": {
+       "top_cosine": 0.7018669843673706,
+       "top_lexical": 6.799
+      },
+      "assembled_estimate": 2798
+     },
+     {
+      "stage": "generation",
+      "purpose": "generation",
+      "mode": "strict",
+      "receipt_id": "0870dc7492e34e109d8c19b68f516c0d",
+      "failed_checks": [],
+      "usage": {
+       "input_tokens": 2530,
+       "output_tokens": 79,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2609
+      },
+      "parsed": {
+       "paid_apis_allowed": false,
+       "suggestions": [
+        "OpenStreetMap / Leaflet or MapLibre GL for maps (open-source, self-hostable or community tiles)",
+        "Brevo or SendGrid free tier, or self-hosted Nodemailer with SMTP for transactional email",
+        "Supabase Auth, Firebase Authentication free tier, or self-hosted Keycloak/Lucia Auth for authentication"
+       ]
+      },
+      "retrieved_ids": [
+       "405fca94b9c14d06818ef9e81416d01e",
+       "f30ad9ca6d19448582b8930ea593e695",
+       "d2087666cf244201935a0170b655d7d3",
+       "8d3d64dd905842b89456118a40d169fe",
+       "e0e531df8e8c45ccb4e8f78759e9f3fe",
+       "97aaa4d7c2fa44ea956dec33635f73ba",
+       "2f8daafb34a44f9bad6800db3ae7725e",
+       "19d355b976404d49864fea1902277586",
+       "71344e719c7c42d3afe7214de4e6f405",
+       "9d06a26918ec43a9b6700d194c451a48",
+       "2556c2f57ffc4cb4af52448e1be7abe5"
+      ],
+      "pinned_fact_ids": [
+       "966f6c83627046a887e39c5c30c4b1b5",
+       "a93fc355092640998fc6eac481d6b711"
+      ]
+     }
+    ],
+    "context": {
+     "recent_ids": [
+      "2718cfd0e06e48619f199820c57ab5d9",
+      "9478858efa444d0989f5940865c86fb0",
+      "1bc8f6e723b34e168b12191f2312ff05",
+      "0c8d12c1b8fe4e01b0caf90244c0cc02",
+      "9a3bab526e744b219718c45a37783737",
+      "6b89fad674b64a508507a7be2a77d3ca",
+      "f819abb94c3a4e6da13271184530cfbb",
+      "cc5259c2cc7b4b0f82f5e1fce31ee621",
+      "88402b9b9d354bafa7218e845ca5333f",
+      "9fe191a32ded43069b99b27e46f1da9e"
+     ],
+     "retrieved_ids": [
+      "405fca94b9c14d06818ef9e81416d01e",
+      "f30ad9ca6d19448582b8930ea593e695",
+      "d2087666cf244201935a0170b655d7d3",
+      "8d3d64dd905842b89456118a40d169fe",
+      "e0e531df8e8c45ccb4e8f78759e9f3fe",
+      "97aaa4d7c2fa44ea956dec33635f73ba",
+      "2f8daafb34a44f9bad6800db3ae7725e",
+      "19d355b976404d49864fea1902277586",
+      "71344e719c7c42d3afe7214de4e6f405",
+      "9d06a26918ec43a9b6700d194c451a48",
+      "2556c2f57ffc4cb4af52448e1be7abe5"
+     ],
+     "pinned_fact_ids": [
+      "966f6c83627046a887e39c5c30c4b1b5",
+      "a93fc355092640998fc6eac481d6b711"
+     ],
+     "paged_out_ids": [
+      "93b9b4b681964a20b42b798add88dc53"
+     ],
+     "retrieval_mode": "hybrid",
+     "bypassed": false,
+     "assembled_input_estimate": 2798
+    },
+    "receipts": [
+     {
+      "run_id": "fault-d636cd4190",
+      "case_id": "L03+fault",
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 40,
+       "total_token_count": 40,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 40
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "23a07d6ba9bf40bdaa80c5aa11330d52",
+      "request_id": "fault-d636cd4190:L03+fault",
+      "arm": "optimized",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 40,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 40,
+      "billable_characters": null,
+      "latency_ms": 1271,
+      "estimated_cost_usd": 8e-06,
+      "reserved_usd": 6.06e-05,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T11:52:05.597034+00:00"
+     },
+     {
+      "run_id": "fault-d636cd4190",
+      "case_id": "L03+fault",
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 79,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 79
+        }
+       ],
+       "prompt_token_count": 2530,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 2530
+        }
+       ],
+       "total_token_count": 2609,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "0870dc7492e34e109d8c19b68f516c0d",
+      "request_id": "fault-d636cd4190:L03+fault",
+      "arm": "optimized",
+      "purpose": "generation",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 2530,
+      "output_tokens": 79,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 2609,
+      "billable_characters": null,
+      "latency_ms": 2368,
+      "estimated_cost_usd": 0.00219375,
+      "reserved_usd": 0.030132,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T11:52:11.372845+00:00"
+     }
+    ],
+    "generation_attempts": 1,
+    "score": {
+     "passed": true,
+     "critical_correct": 1,
+     "critical_total": 1,
+     "fields": {
+      "paid_apis_allowed": {
+       "expected": false,
+       "actual": false,
+       "correct": true,
+       "critical": true
+      }
+     }
+    },
+    "first_pass_score": {
+     "passed": true,
+     "critical_correct": 1,
+     "critical_total": 1,
+     "fields": {
+      "paid_apis_allowed": {
+       "expected": false,
+       "actual": false,
+       "correct": true,
+       "critical": true
+      }
+     }
+    },
+    "retrieval": {
+     "source_turns": 1,
+     "raw_turn_recall": 1.0,
+     "evidence_recall": 1.0
+    }
+   }
+  },
+  "savings": {
+   "available": true,
+   "baseline_generation_tokens": 2176,
+   "optimized_generation_tokens": 2609,
+   "optimized_request_overhead_tokens": 0,
+   "prep_overhead_tokens_this_request": 1142,
+   "session_prep_overhead_tokens_total": 1142,
+   "measured_optimized_requests_in_session": 1,
+   "amortized_prep_overhead_tokens": 1142.0,
+   "gross_input_reduction": {
+    "net_saved": -435,
+    "net_savings_pct": -20.76
+   },
+   "net_excluding_prep": {
+    "net_saved": -433,
+    "net_savings_pct": -19.9
+   },
+   "net_with_amortized_prep": {
+    "net_saved": -1575,
+    "net_savings_pct": -72.38
+   },
+   "net_with_all_session_prep": {
+    "net_saved": -1575,
+    "net_savings_pct": -72.38
+   },
+   "embedding_tokens": {
+    "optimized_request": 40,
+    "prep_this_request": 1874,
+    "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+   },
+   "cost_usd": {
+    "full": 0.001875,
+    "optimized_request": 0.00220175,
+    "prep_this_request": 0.0020743,
+    "unknown_cost_calls": 0
+   }
+  },
+  "prep": {
+   "generation_tokens": 0,
+   "overhead_tokens": 1142,
+   "embedding_tokens": 1874,
+   "estimated_cost_usd": 0.0020743,
+   "calls": 2,
+   "unknown_usage_calls": 0,
+   "cost_unknown_calls": 0
+  },
+  "prep_receipts": [
+   {
+    "run_id": "fault-d636cd4190",
+    "case_id": "L03+fault",
+    "parent_call_id": null,
+    "price_version": "2026-12-05#5571698837c5",
+    "usage_missing": false,
+    "raw_usage": {
+     "prompt_token_count": 1874,
+     "total_token_count": 1874,
+     "prompt_tokens_details": [
+      {
+       "modality": "TEXT",
+       "token_count": 1874
+      }
+     ],
+     "traffic_type": "ON_DEMAND"
+    },
+    "id": "62772e4c43fc44c39694b9c278eebdab",
+    "request_id": "fault-d636cd4190:L03+fault",
+    "arm": "ingest",
+    "purpose": "embedding",
+    "model": "gemini-embedding-2",
+    "input_tokens": 1874,
+    "output_tokens": null,
+    "thinking_tokens": null,
+    "cached_tokens": null,
+    "total_tokens": 1874,
+    "billable_characters": null,
+    "latency_ms": 1974,
+    "estimated_cost_usd": 0.0003748,
+    "reserved_usd": 0.0027132,
+    "status": "ok",
+    "error": null,
+    "created_at": "2026-12-05T11:51:45.584479+00:00"
+   },
+   {
+    "run_id": "fault-d636cd4190",
+    "case_id": "L03+fault",
+    "parent_call_id": null,
+    "price_version": "2026-12-05#5571698837c5",
+    "usage_missing": false,
+    "raw_usage": {
+     "candidates_token_count": 281,
+     "candidates_tokens_details": [
+      {
+       "modality": "TEXT",
+       "token_count": 281
+      }
+     ],
+     "prompt_token_count": 861,
+     "prompt_tokens_details": [
+      {
+       "modality": "TEXT",
+       "token_count": 861
+      }
+     ],
+     "total_token_count": 1142,
+     "traffic_type": "ON_DEMAND"
+    },
+    "id": "d0e79cfbafab4604aba53023f250d5d1",
+    "request_id": "fault-d636cd4190:L03+fault",
+    "arm": "ingest",
+    "purpose": "fact_extraction",
+    "model": "gemini-3.8-flash",
+    "input_tokens": 861,
+    "output_tokens": 281,
+    "thinking_tokens": null,
+    "cached_tokens": null,
+    "total_tokens": 1142,
+    "billable_characters": null,
+    "latency_ms": 2869,
+    "estimated_cost_usd": 0.0016995,
+    "reserved_usd": 0.0201825,
+    "status": "ok",
+    "error": null,
+    "created_at": "2026-12-05T11:51:58.598551+00:00"
+   }
+  ],
+  "prep_warnings": [],
+  "facts": [
+   {
+    "key": "paid_apis",
+    "value": {
+     "amount": null,
+     "operator": null,
+     "unit": null,
+     "text": "no paid APIs at all",
+     "polarity": "prohibited"
+    },
+    "status": "active"
+   },
+   {
+    "key": "tools_tier",
+    "value": {
+     "amount": null,
+     "operator": null,
+     "unit": null,
+     "text": "Everything must use free tiers or open-source tools",
+     "polarity": "required"
+    },
+    "status": "active"
+   }
+  ],
+  "fault": "retrieval_miss (first assembly drops retrieved turns and pinned facts)",
+  "stopped": null,
+  "_run": "fault-d636cd4190",
+  "_path": "benchmarks/results/run_20261205T115220Z/case_results.json"
  }
 ]

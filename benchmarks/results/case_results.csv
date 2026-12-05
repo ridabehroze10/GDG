@@ -5,3 +5,5 @@ A01,cli-d948b57ada06,adversarial_lexical,english+roman_urdu,optimized,True,True,
 A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,full,True,True,1,1,2078,2137,0,0,0.00177975,14702,False,,{}
 A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,truncated,True,True,1,1,790,816,0,0,0.00069,11320,False,,{}
 A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,optimized,True,True,1,1,968,1032,0,987,0.0009732,31101,False,,{}
+L03+fault,fault-d636cd4190,fault_injection,english,full,True,True,1,1,2095,2176,0,0,0.001875,7862,False,,{}
+L03+fault,fault-d636cd4190,fault_injection,english,optimized,True,True,1,1,2530,2609,0,1142,0.00220175,31611,True,,{}
