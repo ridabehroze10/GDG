@@ -33,6 +33,9 @@ MANIFEST = REPORTS / "evidence_manifest.json"
 # Any change under these paths invalidates evidence produced on an earlier commit.
 CODE_PATHS = ["backend/app", "backend/requirements.txt", "backend/pricing.json", "benchmarks/fixtures", "frontend/src",
               "frontend/package.json", "frontend/package-lock.json", "Dockerfile"]
+# Live benchmark runs execute backend/app locally (not the container), so they depend only on these paths.
+LIVE_PATHS = ["backend/app", "backend/requirements.txt", "backend/pricing.json", "benchmarks/fixtures"]
+NOT_EFFICIENCY = ("fault_injection",)  # deliberately degraded runs: recovery/quality evidence only
 SEC_IDS = [f"sec{i:02d}" for i in range(1, 17)]
 REQUIRED_LANGS = {"english": ("english",), "urdu_script": ("urdu",), "roman_urdu": ("roman_urdu",),
                   "code_mixing": ("+", "mixed", "code")}
@@ -62,10 +65,11 @@ def code_dirty() -> bool:
     return bool(capture(["git", "status", "--porcelain", "--", *CODE_PATHS]))
 
 
-def same_code(commit: str | None) -> bool:
+def same_code(commit: str | None, paths: list[str] | None = None) -> bool:
     if not commit or commit == "unknown":
         return False
-    return subprocess.run(["git", "diff", "--quiet", commit, "HEAD", "--", *CODE_PATHS], cwd=ROOT, check=False).returncode == 0  # nosec
+    return subprocess.run(["git", "diff", "--quiet", commit, "HEAD", "--", *(paths or CODE_PATHS)], cwd=ROOT,  # nosec
+                          check=False).returncode == 0
 
 
 def tool(name: str) -> str | None:
@@ -156,7 +160,7 @@ def fresh_runs() -> tuple[list[dict], list[dict]]:
             continue
         d["_path"] = str(Path(f).relative_to(ROOT))
         g = d.get("git") or {}
-        (fresh if (g.get("dirty") is False and same_code(g.get("commit"))) else stale).append(d)
+        (fresh if (g.get("dirty") is False and same_code(g.get("commit"), LIVE_PATHS)) else stale).append(d)
     for f in sorted(glob.glob(str(RESULTS / "pre_candidate" / "*.json"))):
         d = load_json(Path(f))
         if d:
@@ -203,15 +207,27 @@ def gate_security(m, ju) -> tuple[str, str, dict]:
     det["npm_audit"] = (na or {}).get("metadata", {}).get("vulnerabilities")
     gh, gw = load_json(REPORTS / "gitleaks-history.json"), load_json(REPORTS / "gitleaks-worktree.json")
     det["gitleaks"] = {"history": None if gh is None else len(gh), "worktree": None if gw is None else len(gw)}
-    ti = load_json(REPORTS / "trivy-image.json") if m["steps"].get("trivy_image", {}).get("exit") is not None else None
-    if ti:
+    img_commit = (REPORTS / "candidate-image-commit.txt").read_text().strip() if (REPORTS / "candidate-image-commit.txt").exists() else None
+    ti = load_json(REPORTS / "trivy-image.json")
+    det["trivy_image_commit"] = img_commit
+    accept = load_json(REPORTS / "risk_acceptance.json") or {}  # written ONLY by a human reviewer
+    accepted = set(accept.get("accepted_vulnerability_ids", []))
+    if ti and same_code(img_commit):
         sev: dict = {}
+        fixable_hc, unfixable_hc = set(), set()
         for r in ti.get("Results", []):
             for v in r.get("Vulnerabilities") or []:
                 sev[v["Severity"]] = sev.get(v["Severity"], 0) + 1
+                if v["Severity"] in ("CRITICAL", "HIGH"):
+                    (fixable_hc if v.get("FixedVersion") else unfixable_hc).add(f"{v['VulnerabilityID']}:{v['PkgName']}")
         det["trivy_image"] = sev
+        det["trivy_fixable_high_critical"] = sorted(fixable_hc)
+        det["trivy_unfixable_high_critical"] = sorted(unfixable_hc)
+        det["trivy_unaccepted_unfixable"] = sorted(x for x in unfixable_hc if x.split(":")[0] not in accepted)
+        det["trivy_secrets"] = sum(len(r.get("Secrets") or []) for r in ti.get("Results", []))
+        det["image_id"] = (REPORTS / "candidate-image-id.txt").read_text().strip() if (REPORTS / "candidate-image-id.txt").exists() else None
     else:
-        det["trivy_image"] = NOTRUN
+        det["trivy_image"] = NOTRUN if not ti else f"STALE (scanned {str(img_commit)[:8]})"
     tc = load_json(REPORTS / "trivy-config.json")
     det["trivy_config_failures"] = [(x["Severity"], x["ID"]) for r in (tc or {}).get("Results", []) for x in r.get("Misconfigurations") or []] if tc else None
     problems = []
@@ -225,10 +241,16 @@ def gate_security(m, ju) -> tuple[str, str, dict]:
         problems.append(f"npm audit {det['npm_audit']}")
     if None in det["gitleaks"].values() or any(det["gitleaks"].values()):
         problems.append(f"gitleaks {det['gitleaks']}")
-    if det["trivy_image"] == NOTRUN:
-        problems.append("container image vulnerability scan NOT RUN (mandatory before deploy)")
-    elif det["trivy_image"].get("CRITICAL") or det["trivy_image"].get("HIGH"):
-        problems.append(f"trivy image {det['trivy_image']} (review applicability)")
+    if not isinstance(det["trivy_image"], dict):
+        problems.append(f"container image vulnerability scan {det['trivy_image']} (mandatory before deploy)")
+    else:
+        if det["trivy_fixable_high_critical"]:
+            problems.append(f"{len(det['trivy_fixable_high_critical'])} fixable HIGH/CRITICAL image findings")
+        if det["trivy_unaccepted_unfixable"]:
+            problems.append(f"{len(det['trivy_unaccepted_unfixable'])} HIGH/CRITICAL image findings without upstream fix "
+                            "need written human risk acceptance (reports/risk_acceptance.json)")
+        if det["trivy_secrets"]:
+            problems.append(f"{det['trivy_secrets']} secrets in image")
     if problems:
         return (NOTRUN if all("NOT RUN" in p for p in problems) else FAIL), "; ".join(problems), det
     return PASS, "SEC01-SEC16 pass; scanners clean", det
@@ -253,7 +275,7 @@ def gate_benchmarks(results: list[dict], latest: dict | None) -> dict[str, tuple
     reg = [r["id"] for r in paired if (r["arms"]["full"]["score"] or {}).get("passed") and not (r["arms"]["optimized"]["score"] or {}).get("passed")]
     g["Quality"] = (FAIL, f"critical failures {crit}; regressions {reg}; full {fp} vs optimized {op}") if crit or op < fp else \
         (PASS, f"optimized {op}/{len(paired)} vs full {fp}/{len(paired)}; 0 critical failures; individual regressions: {reg or 'none'}")
-    from_rep = aggregate(paired)
+    from_rep = aggregate([r for r in paired if r["category"] not in NOT_EFFICIENCY])
     w = from_rep["cold_incl"]["weighted_pct"]
     g["Efficiency"] = (NOTRUN, "weighted savings unknown") if w is None else (
         (PASS if w > 0 else FAIL), f"weighted net generation-token savings incl. all prep on cold long-context cases: {w}%")
@@ -286,6 +308,9 @@ def gate_budget(latest: dict | None) -> tuple[str, str, dict | None]:
         return NOTRUN, "no budget snapshot in candidate evidence", None
     s = latest.get("settings", {})
     caps = {"usd": 2.75, "gen": 100, "emb": 150}
+    appr = load_json(REPORTS / "budget_approval.json")  # written ONLY by the project owner
+    if appr:
+        caps = {"usd": appr["caps"]["usd"], "gen": appr["caps"]["generation_calls"], "emb": appr["caps"]["embedding_calls"]}
     within = b["settled_usd"] + b["reserved_usd"] <= caps["usd"] and b["generation_calls"] <= caps["gen"] and b["embedding_calls"] <= caps["emb"]
     detail = (f"settled ${b['settled_usd']:.4f} (incl. unreconciled ${b['unreconciled_usd']:.4f}) of ${caps['usd']}; "
               f"generation {b['generation_calls']}/{caps['gen']}; embeddings {b['embedding_calls']}/{caps['emb']}; "
@@ -293,7 +318,7 @@ def gate_budget(latest: dict | None) -> tuple[str, str, dict | None]:
     if not within:
         return FAIL, detail, b
     remaining_gen = caps["gen"] - b["generation_calls"]
-    if remaining_gen < 12:
+    if remaining_gen < 12 and not appr:
         return FAIL, detail + f" — only {remaining_gen} generation calls left: insufficient for remaining mandatory live coverage", b
     return PASS, detail, b
 
@@ -437,7 +462,10 @@ def security_md(m, ju, sec_status, det) -> str:
               f"- SEC01–SEC16 missing: {det.get('sec_missing')} · failed: {det.get('sec_failed')}",
               f"- Bandit: {det.get('bandit')}", f"- pip-audit vulnerabilities: {det.get('pip_audit_vulns')}",
               f"- npm audit: {det.get('npm_audit')}", f"- Gitleaks (redacted): {det.get('gitleaks')}",
-              f"- Trivy container image: {det.get('trivy_image')}", f"- Trivy Dockerfile misconfig: {det.get('trivy_config_failures')}",
+              f"- Trivy container image (commit {str(det.get('trivy_image_commit'))[:8]}, image {det.get('image_id')}): {det.get('trivy_image')}",
+              f"- Fixable HIGH/CRITICAL: {det.get('trivy_fixable_high_critical')}",
+              f"- HIGH/CRITICAL without upstream fix: {len(det.get('trivy_unfixable_high_critical') or [])} "
+              f"(not risk-accepted: {len(det.get('trivy_unaccepted_unfixable') or [])})", f"- Trivy Dockerfile misconfig: {det.get('trivy_config_failures')}",
               ""])
     if ju:
         L.extend(["## Security tests", "", md_table(["test", "status"], [[c["name"], c["status"]] for c in ju["cases"]

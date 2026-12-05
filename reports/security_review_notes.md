@@ -15,7 +15,12 @@
 ### Residual risks (not fixed; require a decision)
 
 1. **Deployed service is NOT the candidate.** Revisions `tokenequity-00001-lb8` and `tokenequity-00002-dlr` predate every fix above and run with `APP_LIVE_ENABLED=true`. The service is private (no `allUsers` invoker binding; IAM required), which limits exposure to project principals holding the app key. Recommendation: set `APP_LIVE_ENABLED=false` on the deployed service or keep it private and unused until an approved candidate is deployed.
-2. **Container image vulnerability scan NOT RUN.** Docker daemon did not respond and Trivy could not download its vulnerability DB (`no space left on device`, ~2.2 GB free). Trivy Dockerfile misconfiguration scan ran (26 pass, 1 LOW: no HEALTHCHECK — Cloud Run uses its own probes). Mandatory before deploy.
+2. **Container image scan: RUN.** The local disk had no room and Docker was unavailable, so the exact Dockerfile was built in Cloud Build (`scripts/cloudbuild-scan.yaml`, no push, no deploy) and scanned with Trivy 0.77.0 (DB 2026-12-05).
+   - Before hardening (commit 3d54fd4): 0 CRITICAL, 59 HIGH (12 fixable).
+   - Fixed in 2211284: Debian security upgrade (openssl 3.5.10, zstd); pip removed from the runtime image, which also removed its vendored msgpack 1.1.2, urllib3 2.7.0 and setuptools 70.3.0.
+   - After hardening (image `sha256:ccd0b4a7…`): 0 CRITICAL, **0 fixable HIGH**, 47 HIGH from 11 Debian CVEs with no upstream fix; 0 secrets. Assessed not reachable (see `risk_acceptance.TEMPLATE.json`). They block release until a human signs `reports/risk_acceptance.json`.
+   - Trivy Dockerfile config scan: 1 LOW (no HEALTHCHECK).
+   - Gitleaks false positive: the python base image's public `GPG_KEY` fingerprint appears inside the Trivy report. Allowlisted by fingerprint in `.gitleaksignore`.
 3. **Default compute service account holds `roles/editor`** (project default, used by source-based Cloud Build deploys). Not the runtime identity (runtime SA has only `aiplatform.user`, `datastore.user`, and `secretAccessor` on the single secret; no user-managed keys). Recommendation: dedicated least-privilege build SA. Not changed without approval.
 4. **Auth model is static shared API keys** (no expiry, no per-user identity). SEC01's "expired credentials" case is therefore not applicable to this MVP; rotation is via new Secret Manager versions. Adequate only for private judge access.
 5. **Prompt injection:** no tools/function-calling are exposed and stored history is sent only as user-role untrusted data, so injected text cannot trigger actions or cross-session reads (SEC04, mocked). The model can still *repeat* injected text in its answer; no live adversarial injection run was performed.

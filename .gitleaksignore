@@ -1,0 +1,3 @@
+# Public CPython release-signing key fingerprint (python:3.13-slim ENV GPG_KEY) copied into the Trivy image report; not a secret.
+reports/trivy-image.json:generic-api-key:67
+reports/trivy-image.json:generic-api-key:179

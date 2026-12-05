@@ -1,0 +1,5 @@
+{"location":"gs://run-sources-gdp-event-ywjjb5-asia-south1/qa-scan/221128449ff066f700583d33f91a2ffd985ba51a/trivy-image.json#1796471724823211","file_hash":[{"file_hash":[{"type":2,"value":"UldQdGlrQ0dndTYyWDI5RU1RaGtmQT09"}]}]}
+{"location":"gs://run-sources-gdp-event-ywjjb5-asia-south1/qa-scan/221128449ff066f700583d33f91a2ffd985ba51a/trivy-version.json#1796471725106284","file_hash":[{"file_hash":[{"type":2,"value":"VmtFNGdLV1RDTHprK1psaHAybFp4dz09"}]}]}
+{"location":"gs://run-sources-gdp-event-ywjjb5-asia-south1/qa-scan/221128449ff066f700583d33f91a2ffd985ba51a/image_id.txt#1796471726162433","file_hash":[{"file_hash":[{"type":2,"value":"L243Z2xzZ3VmbkpyQXFyTjlTUG4wdz09"}]}]}
+{"location":"gs://run-sources-gdp-event-ywjjb5-asia-south1/qa-scan/221128449ff066f700583d33f91a2ffd985ba51a/image_tar_sha256.txt#1796471726494473","file_hash":[{"file_hash":[{"type":2,"value":"SEV3NHcyMW0zUHpjb0JTZ015K1B3UT09"}]}]}
+{"location":"gs://run-sources-gdp-event-ywjjb5-asia-south1/qa-scan/221128449ff066f700583d33f91a2ffd985ba51a/commit.txt#1796471727550345","file_hash":[{"file_hash":[{"type":2,"value":"eVp4aGR5RDhYK01yaURZUlg2b3pCUT09"}]}]}
