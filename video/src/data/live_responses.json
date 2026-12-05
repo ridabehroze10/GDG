@@ -1,0 +1,1488 @@
+{
+ "chat": [
+  {
+   "request_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+   "session_id": "0a1eeced-4e12-4de8-b61f-82c14c3c9a1a",
+   "answer": "اب تک کی تمام طے شدہ ضروریات (requirements) کا خلاصہ درج ذیل ہے:\n\n* **پروجیکٹ کی نوعیت:** طلباء (students) کے لیے فری لانسنگ مارکیٹ پلیس۔\n* **بیک اینڈ (Backend):** Express (Node.js)۔\n* **ڈیٹا بیس (Database):** MongoDB۔\n* **بجٹ:** کل بجٹ 75,000 روپے (75k PKR) ہے (پہلی 50k کی حد بڑھا کر 75k کر دی گئی ہے، جس میں ہوسٹنگ اور ڈومین وغیرہ شامل ہیں)۔\n* **APIs پر پابندی:** کوئی بھی پیڈ (paid) API استعمال نہیں ہوگی؛ تمام سروسز فری ٹائر (free tier) یا اوپن سورس ہونی چاہئیں۔\n* **UI/UX ڈیزائن:** مکمل ریسپانسو (responsive) ڈیزائن اور ڈارک تھیم (dark theme)، خاص طور پر موبائل صارفین کو مدنظر رکھتے ہوئے۔",
+   "mode_used": "balanced",
+   "context": {
+    "recent_ids": [
+     "61e4d7509d714defaee97986e924d63d",
+     "95d8f0d5ce6246548bc038c488b165a1",
+     "12c7c153926b4f9d873c70490c3d2655",
+     "8e7717e9ddd6423395d5df9c2a3b98ad",
+     "34213b6c711a4fc7b4bc2790d2ed0809",
+     "7b712c2141b8467593b93d042215a2d3"
+    ],
+    "retrieved_ids": [
+     "76949eb9c5f6429ba12e1184f5bb0b8b",
+     "5676d4dce29e44f7aba43dd323be9e3b",
+     "f912529a3d2f426e8c1a77ada08be58a",
+     "f6eb2d808bfd40cbb1783c403c0295b9",
+     "26d8ece237b04c08ab6cc19da9f8fbed"
+    ],
+    "pinned_fact_ids": [
+     "dd63ef9ab42c40bc9a170f3fe70015f7",
+     "41396b1f4730418b899936bffd416fd3",
+     "9a4930555fa14d6887b9fe265fdf9498",
+     "04dbdf24f9ff411eb17e006e6deaa03d",
+     "0eabf19a0a2c4296af4f9ded96add1a5",
+     "19565969870c4e20bb73d4d4d57fff96",
+     "aa997b4a4af24fd194de243826970061"
+    ],
+    "paged_out_ids": [
+     "788f07db9e87483b92d637d9e19e97dc",
+     "e4f4dbcfbe694f2fafc25e7801273ae1",
+     "ee4f3f3cc4db4592970b5469f283acf1",
+     "51695d08314b42d5b40d21c3d4cc1073",
+     "da78e9136884434dbdb3d5927eaaf268",
+     "7d140b442bcf493a92c8d3dbf7cf5191",
+     "9d37177a26af4f73951fc7ec6dfc94b6",
+     "8251e93c9b7045e3ad2f0d927f7b4811",
+     "a3b8ac82d1574e8e83a530c9f57add69",
+     "860584a5f6b9491e988d409d6dc13c2b",
+     "3f27caa5f3224a6196a360a097aace35",
+     "70940bd303a245b485294a448604f80b",
+     "aec39e6f0f6146839971023bfc67b01e"
+    ],
+    "retrieval_mode": "hybrid",
+    "full_input_estimate": 1806,
+    "assembled_input_estimate": 1157,
+    "bypassed": false,
+    "bypass_reason": null
+   },
+   "quality": {
+    "checks": [
+     {
+      "name": "current_message_unchanged",
+      "passed": true,
+      "detail": "latest user message is passed verbatim"
+     },
+     {
+      "name": "trusted_instructions_unchanged",
+      "passed": true,
+      "detail": null
+     },
+     {
+      "name": "critical_facts_included",
+      "passed": true,
+      "detail": "7 active/uncertain facts pinned"
+     },
+     {
+      "name": "fact_provenance_available",
+      "passed": true,
+      "detail": "all pinned facts link to stored raw turns"
+     },
+     {
+      "name": "retrieval_confidence",
+      "passed": true,
+      "detail": "heuristic ok"
+     },
+     {
+      "name": "possible_retrieval_miss",
+      "passed": true,
+      "detail": "heuristic; not proof of quality"
+     }
+    ],
+    "status": "not_evaluated",
+    "fallback_used": false,
+    "reason": null,
+    "attempts": [
+     {
+      "stage": "pre_check",
+      "mode": "balanced",
+      "fault_injected": null,
+      "failed_checks": [],
+      "scores": {
+       "top_cosine": 0.6831474304199219,
+       "top_lexical": 2.454
+      },
+      "assembled_estimate": 1157
+     },
+     {
+      "stage": "generation",
+      "purpose": "generation",
+      "mode": "balanced",
+      "receipt_id": "608c614b851448ed9aa1de2ca414e878",
+      "failed_checks": [],
+      "usage": {
+       "input_tokens": 1094,
+       "output_tokens": 214,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 1308
+      },
+      "parsed": null,
+      "retrieved_ids": [
+       "76949eb9c5f6429ba12e1184f5bb0b8b",
+       "5676d4dce29e44f7aba43dd323be9e3b",
+       "f912529a3d2f426e8c1a77ada08be58a",
+       "f6eb2d808bfd40cbb1783c403c0295b9",
+       "26d8ece237b04c08ab6cc19da9f8fbed"
+      ],
+      "pinned_fact_ids": [
+       "dd63ef9ab42c40bc9a170f3fe70015f7",
+       "41396b1f4730418b899936bffd416fd3",
+       "9a4930555fa14d6887b9fe265fdf9498",
+       "04dbdf24f9ff411eb17e006e6deaa03d",
+       "0eabf19a0a2c4296af4f9ded96add1a5",
+       "19565969870c4e20bb73d4d4d57fff96",
+       "aa997b4a4af24fd194de243826970061"
+      ]
+     }
+    ]
+   },
+   "usage": {
+    "generation_tokens": 1308,
+    "overhead_tokens": 1834,
+    "embedding_tokens": 1380,
+    "net_total_tokens": 3142,
+    "estimated_cost_usd": 0.0055785,
+    "receipts": [
+     {
+      "run_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 1366,
+       "total_token_count": 1366,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1366
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "e71be61ba2e74a54b076325f13f46b74",
+      "request_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "arm": "ingest",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 1366,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 1366,
+      "billable_characters": null,
+      "latency_ms": 2226,
+      "estimated_cost_usd": 0.0002732,
+      "reserved_usd": 0.001845,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:20:24.421151+00:00"
+     },
+     {
+      "run_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 768,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 768
+        }
+       ],
+       "prompt_token_count": 1066,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1066
+        }
+       ],
+       "total_token_count": 1834,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "77b3798ad35d4b5e95c66457a14d9586",
+      "request_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "arm": "ingest",
+      "purpose": "fact_extraction",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 1066,
+      "output_tokens": 768,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 1834,
+      "billable_characters": null,
+      "latency_ms": 23324,
+      "estimated_cost_usd": 0.0036795,
+      "reserved_usd": 0.0207495,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:20:47.962853+00:00"
+     },
+     {
+      "run_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 14,
+       "total_token_count": 14,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 14
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "0cf2387ae43f40abb9b6f10d14576434",
+      "request_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "arm": "online",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 14,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 14,
+      "billable_characters": null,
+      "latency_ms": 434,
+      "estimated_cost_usd": 0.0000028,
+      "reserved_usd": 0.0000138,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:20:48.650748+00:00"
+     },
+     {
+      "run_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 214,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 214
+        }
+       ],
+       "prompt_token_count": 1094,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1094
+        }
+       ],
+       "total_token_count": 1308,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "608c614b851448ed9aa1de2ca414e878",
+      "request_id": "da13b239-f84a-4ed2-aa1f-5cd2a093f4c0",
+      "arm": "online",
+      "purpose": "generation",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 1094,
+      "output_tokens": 214,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 1308,
+      "billable_characters": null,
+      "latency_ms": 21324,
+      "estimated_cost_usd": 0.001623,
+      "reserved_usd": 0.02251575,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:21:10.090720+00:00"
+     }
+    ]
+   },
+   "latency_ms": 48193,
+   "warnings": [
+    "full_input_estimate is a local heuristic estimate of baseline input, not a measured baseline run."
+   ],
+   "turn_ids": {
+    "user": "168bd9b067e04cf08a12b682d906a1dd",
+    "assistant": "bea3e5d6722f4510a1e9cf42863b204e"
+   }
+  },
+  {
+   "request_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+   "session_id": "0a1eeced-4e12-4de8-b61f-82c14c3c9a1a",
+   "answer": "Here is the final architecture plan structured strictly around all your stated requirements and constraints:\n\n---\n\n### **System Architecture Overview**\n\n```\n [ Mobile / Web Clients ]\n            │\n            ▼  (HTTPS / REST / WebSockets)\n    [ Express Gateway ]\n       ├── Authentication (JWT / bcrypt - Open Source)\n       ├── Rate Limiter (express-rate-limit)\n       └── Input Validation (Zod / Joi)\n            │\n            ▼\n    [ Application Services Layer ]\n       ├── User & Profile Service (Students / Clients)\n       ├── Gig / Job Posting Service\n       ├── Proposal & Escrow/Milestone Logic Service\n       └── Messaging & Notification Service (Socket.io)\n            │\n            ▼\n      [ MongoDB Database ]\n       ├── Collections: Users, Gigs, Orders, Reviews, Chats\n       └── Managed via Mongoose ODM\n```\n\n---\n\n### **1. Core Tech Stack & Tools**\n\n| Layer | Technology | Details & Justification |\n| :--- | :--- | :--- |\n| **Backend** | **Node.js + Express** | High concurrency, lightweight, fast I/O for marketplace messaging and gig browsing. |\n| **Database** | **MongoDB** | Schema flexibility for varying job descriptions, profiles, portfolios, and reviews. |\n| **Frontend / UI** | **Responsive Mobile-First (Dark Theme)** | Tailwind CSS or modern CSS custom properties configured for a native-like dark theme on mobile devices. |\n| **Real-time Engine** | **Socket.io** | Completely open-source real-time messaging for negotiations, chat, and order alerts. |\n\n---\n\n### **2. Infrastructure, Hosting & Zero-Paid-API Strategy**\n\nUnder the rule of **no paid APIs** and operating comfortably within the **75k PKR budget**:\n\n* **Database Hosting:** **MongoDB Atlas (M0 Free Tier)** (512 MB storage, shared RAM, automated backups, zero cost).\n* **Backend Hosting:** **Render / Railway / Fly.io (Free Tier)** or a self-hosted low-cost VPS (e.g., Hetzner / DigitalOcean at ~$4–$6/month, well within the 75k PKR budget for the full development & launch cycle).\n* **Authentication:** Built in-house using **JWT (JSON Web Tokens)** + **bcryptjs** (No Auth0, Clerk, or paid identity providers).\n* **File & Media Storage (Portfolio / Attachments):** **Cloudinary Free Tier** or **Supabase Storage (Free Tier)** / **Local S3-compatible MinIO**.\n* **Email & Notifications:** **Nodemailer** using free SMTP tiers (e.g., Brevo/Sendinblue free tier: 300 emails/day) or Gmail SMTP.\n* **Search Functionality:** MongoDB native text indexing (Atlas Search / `$text` indices), avoiding paid search services like Algolia.\n\n---\n\n### **3. Database Schema Blueprint (MongoDB)**\n\n* **`Users`**: Profile data, role (`student`, `client`, or dual), skills, bio, portfolio links, rating aggregates, auth hashes.\n* **`Gigs / Jobs`**: Title, description, budget (PKR), tags, author reference, timestamps, status (`open`, `in-progress`, `completed`, `cancelled`).\n* **`Proposals / Bids`**: Bidder reference, gig reference, proposed amount, cover note, delivery timeline, status.\n* **`Orders / Contracts`**: Active milestones, status, student ID, client ID, final submission links.\n* **`Messages`**: Sender, recipient, gig/contract ID, content, read receipts.\n\n---\n\n### **4. UI/UX Specifications**\n\n* **Color Palette:** Pure dark/slate background (`#0F172A` / `#1E293B`), high-contrast text (`#F8FAFC`), and an accent color for primary actions.\n* **Mobile-First Layout:** Bottom navigation bar for mobile views (Home, Messages, Orders, Profile), responsive drawers, touch-friendly tap targets (minimum 44x44px).\n\n---\n\n### **5. Budget Allocation Breakdown (75,000 PKR)**\n\n* **Domain Name (.com / .pk):** ~3,000 to 5,000 PKR / year.\n* **Compute / VPS Reserve:** ~15,000 to 20,000 PKR (for production deployment if scaling beyond free tiers).\n* **Buffer / Contingency / Student Promotion:** ~50,000 PKR remaining, as all APIs and core infrastructure use open-source/free-tier tools.",
+   "mode_used": "balanced",
+   "context": {
+    "recent_ids": [
+     "12c7c153926b4f9d873c70490c3d2655",
+     "8e7717e9ddd6423395d5df9c2a3b98ad",
+     "34213b6c711a4fc7b4bc2790d2ed0809",
+     "7b712c2141b8467593b93d042215a2d3",
+     "168bd9b067e04cf08a12b682d906a1dd",
+     "bea3e5d6722f4510a1e9cf42863b204e"
+    ],
+    "retrieved_ids": [
+     "f912529a3d2f426e8c1a77ada08be58a",
+     "ee4f3f3cc4db4592970b5469f283acf1",
+     "5676d4dce29e44f7aba43dd323be9e3b",
+     "51695d08314b42d5b40d21c3d4cc1073"
+    ],
+    "pinned_fact_ids": [
+     "dd63ef9ab42c40bc9a170f3fe70015f7",
+     "41396b1f4730418b899936bffd416fd3",
+     "9a4930555fa14d6887b9fe265fdf9498",
+     "04dbdf24f9ff411eb17e006e6deaa03d",
+     "0eabf19a0a2c4296af4f9ded96add1a5",
+     "19565969870c4e20bb73d4d4d57fff96",
+     "aa997b4a4af24fd194de243826970061"
+    ],
+    "paged_out_ids": [
+     "76949eb9c5f6429ba12e1184f5bb0b8b",
+     "788f07db9e87483b92d637d9e19e97dc",
+     "26d8ece237b04c08ab6cc19da9f8fbed",
+     "e4f4dbcfbe694f2fafc25e7801273ae1",
+     "da78e9136884434dbdb3d5927eaaf268",
+     "7d140b442bcf493a92c8d3dbf7cf5191",
+     "9d37177a26af4f73951fc7ec6dfc94b6",
+     "8251e93c9b7045e3ad2f0d927f7b4811",
+     "a3b8ac82d1574e8e83a530c9f57add69",
+     "860584a5f6b9491e988d409d6dc13c2b",
+     "f6eb2d808bfd40cbb1783c403c0295b9",
+     "3f27caa5f3224a6196a360a097aace35",
+     "70940bd303a245b485294a448604f80b",
+     "aec39e6f0f6146839971023bfc67b01e",
+     "61e4d7509d714defaee97986e924d63d",
+     "95d8f0d5ce6246548bc038c488b165a1"
+    ],
+    "retrieval_mode": "hybrid",
+    "full_input_estimate": 2059,
+    "assembled_input_estimate": 1119,
+    "bypassed": false,
+    "bypass_reason": null
+   },
+   "quality": {
+    "checks": [
+     {
+      "name": "current_message_unchanged",
+      "passed": true,
+      "detail": "latest user message is passed verbatim"
+     },
+     {
+      "name": "trusted_instructions_unchanged",
+      "passed": true,
+      "detail": null
+     },
+     {
+      "name": "critical_facts_included",
+      "passed": true,
+      "detail": "7 active/uncertain facts pinned"
+     },
+     {
+      "name": "fact_provenance_available",
+      "passed": true,
+      "detail": "all pinned facts link to stored raw turns"
+     },
+     {
+      "name": "retrieval_confidence",
+      "passed": true,
+      "detail": "heuristic ok; referential query (retrieval widened)"
+     },
+     {
+      "name": "possible_retrieval_miss",
+      "passed": true,
+      "detail": "heuristic; not proof of quality"
+     }
+    ],
+    "status": "not_evaluated",
+    "fallback_used": false,
+    "reason": null,
+    "attempts": [
+     {
+      "stage": "pre_check",
+      "mode": "balanced",
+      "fault_injected": null,
+      "failed_checks": [],
+      "scores": {
+       "top_cosine": 0.6420042514801025,
+       "top_lexical": 4.94
+      },
+      "assembled_estimate": 1119
+     },
+     {
+      "stage": "generation",
+      "purpose": "generation",
+      "mode": "balanced",
+      "receipt_id": "55bcfd4eb5584451a9e961282ea4ca1e",
+      "failed_checks": [],
+      "usage": {
+       "input_tokens": 1059,
+       "output_tokens": 1007,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2066
+      },
+      "parsed": null,
+      "retrieved_ids": [
+       "f912529a3d2f426e8c1a77ada08be58a",
+       "ee4f3f3cc4db4592970b5469f283acf1",
+       "5676d4dce29e44f7aba43dd323be9e3b",
+       "51695d08314b42d5b40d21c3d4cc1073"
+      ],
+      "pinned_fact_ids": [
+       "dd63ef9ab42c40bc9a170f3fe70015f7",
+       "41396b1f4730418b899936bffd416fd3",
+       "9a4930555fa14d6887b9fe265fdf9498",
+       "04dbdf24f9ff411eb17e006e6deaa03d",
+       "0eabf19a0a2c4296af4f9ded96add1a5",
+       "19565969870c4e20bb73d4d4d57fff96",
+       "aa997b4a4af24fd194de243826970061"
+      ]
+     }
+    ]
+   },
+   "usage": {
+    "generation_tokens": 2066,
+    "overhead_tokens": 1353,
+    "embedding_tokens": 275,
+    "net_total_tokens": 3419,
+    "estimated_cost_usd": 0.00579925,
+    "receipts": [
+     {
+      "run_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 264,
+       "total_token_count": 264,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 264
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "6925d3604ddb46c2a759e0d0f222d9ab",
+      "request_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "arm": "ingest",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 264,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 264,
+      "billable_characters": null,
+      "latency_ms": 946,
+      "estimated_cost_usd": 0.0000528,
+      "reserved_usd": 0.0001923,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:21:38.503298+00:00"
+     },
+     {
+      "run_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 11,
+       "total_token_count": 11,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 11
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "a6bc15b25f654224a23cea7ba1c94b86",
+      "request_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "arm": "online",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 11,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 11,
+      "billable_characters": null,
+      "latency_ms": 432,
+      "estimated_cost_usd": 0.0000022,
+      "reserved_usd": 0.0000207,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:21:39.085492+00:00"
+     },
+     {
+      "run_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 1007,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1007
+        }
+       ],
+       "prompt_token_count": 1059,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1059
+        }
+       ],
+       "total_token_count": 2066,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "55bcfd4eb5584451a9e961282ea4ca1e",
+      "request_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "arm": "online",
+      "purpose": "generation",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 1059,
+      "output_tokens": 1007,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 2066,
+      "billable_characters": null,
+      "latency_ms": 10864,
+      "estimated_cost_usd": 0.0045705,
+      "reserved_usd": 0.0219915,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:21:50.034955+00:00"
+     },
+     {
+      "run_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 5,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 5
+        }
+       ],
+       "prompt_token_count": 1300,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1300
+        }
+       ],
+       "thoughts_token_count": 48,
+       "total_token_count": 1353,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "3e60f65b4e5b4a89820169226f66513c",
+      "request_id": "e76bcc3c-fc2f-40ef-b08c-789de9e47981",
+      "arm": "online",
+      "purpose": "fact_extraction",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 1300,
+      "output_tokens": 5,
+      "thinking_tokens": 48,
+      "cached_tokens": null,
+      "total_tokens": 1353,
+      "billable_characters": null,
+      "latency_ms": 2661,
+      "estimated_cost_usd": 0.00117375,
+      "reserved_usd": 0.02144137,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:21:52.852218+00:00"
+     }
+    ]
+   },
+   "latency_ms": 15561,
+   "warnings": [
+    "full_input_estimate is a local heuristic estimate of baseline input, not a measured baseline run."
+   ],
+   "turn_ids": {
+    "user": "d1ebdbe00f5e40ec9a3e42dee3f8f2a0",
+    "assistant": "5dd2335807dd44e790af19631a939b25"
+   }
+  },
+  {
+   "request_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+   "session_id": "0a1eeced-4e12-4de8-b61f-82c14c3c9a1a",
+   "answer": "Final plan ke mutabiq:\n\n* **Budget:** **75k PKR** (75,000 PKR — sponsor milne ke baad 50k wali limit barha kar 75k kardi gayi thi).\n* **Database:** **MongoDB** (free tier ke liye MongoDB Atlas M0 ya self-hosted).",
+   "mode_used": "strict",
+   "context": {
+    "recent_ids": [
+     "61e4d7509d714defaee97986e924d63d",
+     "95d8f0d5ce6246548bc038c488b165a1",
+     "12c7c153926b4f9d873c70490c3d2655",
+     "8e7717e9ddd6423395d5df9c2a3b98ad",
+     "34213b6c711a4fc7b4bc2790d2ed0809",
+     "7b712c2141b8467593b93d042215a2d3",
+     "168bd9b067e04cf08a12b682d906a1dd",
+     "bea3e5d6722f4510a1e9cf42863b204e",
+     "d1ebdbe00f5e40ec9a3e42dee3f8f2a0",
+     "5dd2335807dd44e790af19631a939b25"
+    ],
+    "retrieved_ids": [
+     "76949eb9c5f6429ba12e1184f5bb0b8b",
+     "f6eb2d808bfd40cbb1783c403c0295b9",
+     "26d8ece237b04c08ab6cc19da9f8fbed",
+     "3f27caa5f3224a6196a360a097aace35",
+     "f912529a3d2f426e8c1a77ada08be58a",
+     "5676d4dce29e44f7aba43dd323be9e3b",
+     "da78e9136884434dbdb3d5927eaaf268",
+     "7d140b442bcf493a92c8d3dbf7cf5191",
+     "a3b8ac82d1574e8e83a530c9f57add69",
+     "860584a5f6b9491e988d409d6dc13c2b"
+    ],
+    "pinned_fact_ids": [
+     "dd63ef9ab42c40bc9a170f3fe70015f7",
+     "41396b1f4730418b899936bffd416fd3",
+     "9a4930555fa14d6887b9fe265fdf9498",
+     "04dbdf24f9ff411eb17e006e6deaa03d",
+     "0eabf19a0a2c4296af4f9ded96add1a5",
+     "19565969870c4e20bb73d4d4d57fff96",
+     "aa997b4a4af24fd194de243826970061"
+    ],
+    "paged_out_ids": [
+     "788f07db9e87483b92d637d9e19e97dc",
+     "e4f4dbcfbe694f2fafc25e7801273ae1",
+     "ee4f3f3cc4db4592970b5469f283acf1",
+     "51695d08314b42d5b40d21c3d4cc1073",
+     "9d37177a26af4f73951fc7ec6dfc94b6",
+     "8251e93c9b7045e3ad2f0d927f7b4811",
+     "70940bd303a245b485294a448604f80b",
+     "aec39e6f0f6146839971023bfc67b01e"
+    ],
+    "retrieval_mode": "hybrid",
+    "full_input_estimate": 3053,
+    "assembled_input_estimate": 2936,
+    "bypassed": false,
+    "bypass_reason": null
+   },
+   "quality": {
+    "checks": [
+     {
+      "name": "current_message_unchanged",
+      "passed": true,
+      "detail": "latest user message is passed verbatim"
+     },
+     {
+      "name": "trusted_instructions_unchanged",
+      "passed": true,
+      "detail": null
+     },
+     {
+      "name": "critical_facts_included",
+      "passed": true,
+      "detail": "7 active/uncertain facts pinned"
+     },
+     {
+      "name": "fact_provenance_available",
+      "passed": true,
+      "detail": "all pinned facts link to stored raw turns"
+     },
+     {
+      "name": "retrieval_confidence",
+      "passed": true,
+      "detail": "heuristic ok"
+     },
+     {
+      "name": "possible_retrieval_miss",
+      "passed": true,
+      "detail": "heuristic; not proof of quality"
+     }
+    ],
+    "status": "not_evaluated",
+    "fallback_used": true,
+    "reason": null,
+    "attempts": [
+     {
+      "stage": "pre_check",
+      "mode": "balanced",
+      "fault_injected": "retrieval_miss",
+      "failed_checks": [
+       "critical_facts_included"
+      ],
+      "scores": {
+       "top_cosine": 0.7156866788864136,
+       "top_lexical": 8.384
+      },
+      "assembled_estimate": 1651
+     },
+     {
+      "stage": "pre_check",
+      "mode": "strict",
+      "fault_injected": null,
+      "failed_checks": [],
+      "scores": {
+       "top_cosine": 0.6831671595573425,
+       "top_lexical": 7.932
+      },
+      "assembled_estimate": 2936
+     },
+     {
+      "stage": "generation",
+      "purpose": "generation",
+      "mode": "strict",
+      "receipt_id": "2ab3660e2eaf4fc5a2e9224f6a8c07db",
+      "failed_checks": [],
+      "usage": {
+       "input_tokens": 2857,
+       "output_tokens": 72,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2929
+      },
+      "parsed": null,
+      "retrieved_ids": [
+       "76949eb9c5f6429ba12e1184f5bb0b8b",
+       "f6eb2d808bfd40cbb1783c403c0295b9",
+       "26d8ece237b04c08ab6cc19da9f8fbed",
+       "3f27caa5f3224a6196a360a097aace35",
+       "f912529a3d2f426e8c1a77ada08be58a",
+       "5676d4dce29e44f7aba43dd323be9e3b",
+       "da78e9136884434dbdb3d5927eaaf268",
+       "7d140b442bcf493a92c8d3dbf7cf5191",
+       "a3b8ac82d1574e8e83a530c9f57add69",
+       "860584a5f6b9491e988d409d6dc13c2b"
+      ],
+      "pinned_fact_ids": [
+       "dd63ef9ab42c40bc9a170f3fe70015f7",
+       "41396b1f4730418b899936bffd416fd3",
+       "9a4930555fa14d6887b9fe265fdf9498",
+       "04dbdf24f9ff411eb17e006e6deaa03d",
+       "0eabf19a0a2c4296af4f9ded96add1a5",
+       "19565969870c4e20bb73d4d4d57fff96",
+       "aa997b4a4af24fd194de243826970061"
+      ]
+     }
+    ]
+   },
+   "usage": {
+    "generation_tokens": 2929,
+    "overhead_tokens": 1369,
+    "embedding_tokens": 9,
+    "net_total_tokens": 4298,
+    "estimated_cost_usd": 0.0036453,
+    "receipts": [
+     {
+      "run_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 9,
+       "total_token_count": 9,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 9
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "3e062eb6ed0847ec95431f50049a1d11",
+      "request_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+      "arm": "online",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 9,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 9,
+      "billable_characters": null,
+      "latency_ms": 452,
+      "estimated_cost_usd": 0.0000018,
+      "reserved_usd": 0.0000135,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:23:01.070884+00:00"
+     },
+     {
+      "run_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 72,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 72
+        }
+       ],
+       "prompt_token_count": 2857,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 2857
+        }
+       ],
+       "total_token_count": 2929,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "2ab3660e2eaf4fc5a2e9224f6a8c07db",
+      "request_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+      "arm": "online",
+      "purpose": "generation",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 2857,
+      "output_tokens": 72,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 2929,
+      "billable_characters": null,
+      "latency_ms": 34199,
+      "estimated_cost_usd": 0.00241275,
+      "reserved_usd": 0.03012413,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:23:35.366815+00:00"
+     },
+     {
+      "run_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "candidates_token_count": 5,
+       "candidates_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 5
+        }
+       ],
+       "prompt_token_count": 1301,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1301
+        }
+       ],
+       "thoughts_token_count": 63,
+       "total_token_count": 1369,
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "43f0b5fb32364d99b844056d5095533a",
+      "request_id": "6aeead6e-28a9-4916-a73c-eb74960529d1",
+      "arm": "online",
+      "purpose": "fact_extraction",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 1301,
+      "output_tokens": 5,
+      "thinking_tokens": 63,
+      "cached_tokens": null,
+      "total_tokens": 1369,
+      "billable_characters": null,
+      "latency_ms": 41286,
+      "estimated_cost_usd": 0.00123075,
+      "reserved_usd": 0.02141437,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:24:16.772552+00:00"
+     }
+    ]
+   },
+   "latency_ms": 76419,
+   "warnings": [
+    "DELIBERATE FAULT INJECTION: first context selection dropped retrieved turns and pinned facts.",
+    "full_input_estimate is a local heuristic estimate of baseline input, not a measured baseline run."
+   ],
+   "turn_ids": {
+    "user": "d08c2795f6f34367ae0f611f9cbe15fd",
+    "assistant": "83e2732662634fc3930998940718c3d5"
+   }
+  }
+ ],
+ "compare": [
+  {
+   "request_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+   "session_id": "0a1eeced-4e12-4de8-b61f-82c14c3c9a1a",
+   "history_turns": 28,
+   "canonical_history_ids": [
+    "76949eb9c5f6429ba12e1184f5bb0b8b",
+    "788f07db9e87483b92d637d9e19e97dc",
+    "26d8ece237b04c08ab6cc19da9f8fbed",
+    "e4f4dbcfbe694f2fafc25e7801273ae1",
+    "f912529a3d2f426e8c1a77ada08be58a",
+    "ee4f3f3cc4db4592970b5469f283acf1",
+    "5676d4dce29e44f7aba43dd323be9e3b",
+    "51695d08314b42d5b40d21c3d4cc1073",
+    "da78e9136884434dbdb3d5927eaaf268",
+    "7d140b442bcf493a92c8d3dbf7cf5191",
+    "9d37177a26af4f73951fc7ec6dfc94b6",
+    "8251e93c9b7045e3ad2f0d927f7b4811",
+    "a3b8ac82d1574e8e83a530c9f57add69",
+    "860584a5f6b9491e988d409d6dc13c2b",
+    "f6eb2d808bfd40cbb1783c403c0295b9",
+    "3f27caa5f3224a6196a360a097aace35",
+    "70940bd303a245b485294a448604f80b",
+    "aec39e6f0f6146839971023bfc67b01e",
+    "61e4d7509d714defaee97986e924d63d",
+    "95d8f0d5ce6246548bc038c488b165a1",
+    "12c7c153926b4f9d873c70490c3d2655",
+    "8e7717e9ddd6423395d5df9c2a3b98ad",
+    "34213b6c711a4fc7b4bc2790d2ed0809",
+    "7b712c2141b8467593b93d042215a2d3",
+    "168bd9b067e04cf08a12b682d906a1dd",
+    "bea3e5d6722f4510a1e9cf42863b204e",
+    "d1ebdbe00f5e40ec9a3e42dee3f8f2a0",
+    "5dd2335807dd44e790af19631a939b25"
+   ],
+   "message": "Create the final architecture based on all our previous requirements.",
+   "mode": "balanced",
+   "arms": {
+    "full": {
+     "arm": "full",
+     "answer": "Here is the complete and finalized architecture design tailored strictly to all your constraints and specifications:\n\n---\n\n### **System Architecture Diagram**\n\n```\n               [ Mobile & Web Clients ]\n         (Mobile-first, Dark Theme UI Layout)\n                          │\n                          │ HTTPS / WSS\n                          ▼\n             [ Node.js + Express Server ]\n     ┌────────────────────┼────────────────────┐\n     │                    │                    │\n[Security / Auth]   [REST API Modules]   [Real-Time Engine]\n • JWT + bcryptjs    • Users & Students   • Socket.io\n • express-rate-limit• Gigs & Jobs        • Messaging\n • Input validation  • Bids & Orders      • Status alerts\n     │                    │                    │\n     └────────────────────┼────────────────────┘\n                          │\n                          ▼ (Mongoose ODM)\n               [ MongoDB Database ]\n       (Atlas Free Tier M0 / Native Text Indexes)\n```\n\n---\n\n### **1. Core Technology Stack**\n\n| Component | Choice | Justification & Details |\n| :--- | :--- | :--- |\n| **Target Audience** | **Students & Clients** | Freelancing marketplace connecting student talent with hiring clients. |\n| **Backend** | **Express (Node.js)** | Non-blocking I/O for high concurrency, fast prototyping, and minimal overhead. |\n| **Database** | **MongoDB** | Document store ideal for semi-structured profiles, portfolios, job listings, and chat logs. |\n| **Real-time Engine** | **Socket.io (Open-Source)** | Self-hosted WebSocket layer for user-to-user chat, negotiation, and notifications. |\n| **Frontend Styling** | **Responsive & Dark Theme** | Mobile-first CSS/Tailwind using dark mode palettes (`#0B0F17`, `#1E293B`) and high-contrast text (`#F8FAFC`). |\n\n---\n\n### **2. Zero-Paid-API & Free-Tier Services Strategy**\n\nStrictly avoiding all paid APIs by relying on open-source libraries and verified free tiers:\n\n* **Authentication:** Completely self-hosted using `jsonwebtoken` (JWT) and `bcryptjs`. No paid identity providers (e.g., Clerk, Auth0).\n* **Database Hosting:** **MongoDB Atlas (M0 Free Tier)** (512 MB, multi-region replication, built-in text search).\n* **Transactional Email:** Open-source `nodemailer` paired with a free SMTP service (e.g., Brevo free tier with 300 emails/day, or standard Gmail SMTP).\n* **Search & Filter:** Native MongoDB `$text` search indices and regex filtering—no external services like Algolia.\n* **File & Media Storage:** **Supabase Storage (Free Tier - 1 GB)** or **Cloudinary (Free Tier - 25 GB credits)** for student portfolios, profile pictures, and project attachments.\n\n---\n\n### **3. Data Model Design (MongoDB Collections)**\n\n1. **`Users`**:\n   * `name`, `email`, `passwordHash`, `role` (`student` | `client`), `skills[]`, `bio`, `portfolioLinks[]`, `averageRating`, `createdAt`.\n2. **`Gigs / Projects`**:\n   * `title`, `description`, `category`, `budgetPKR`, `deadline`, `status` (`open` | `assigned` | `completed`), `clientId`.\n3. **`Proposals / Bids`**:\n   * `gigId`, `studentId`, `bidAmountPKR`, `coverLetter`, `proposedDuration`, `status` (`pending` | `accepted` | `rejected`).\n4. **`Orders / Contracts`**:\n   * `gigId`, `proposalId`, `clientId`, `studentId`, `totalAmountPKR`, `escrowStatus`, `deliverables[]`, `status` (`active` | `delivered` | `completed` | `disputed`).\n5. **`Messages`**:\n   * `conversationId`, `senderId`, `recipientId`, `messageText`, `attachmentUrl`, `readState`, `createdAt`.\n\n---\n\n### **4. UI/UX Specifications (Mobile-First & Dark Theme)**\n\n* **Mobile Navigation:** Fixed bottom app bar with 4-5 tap targets: **Browse Gigs**, **My Bids/Orders**, **Inbox**, and **Profile**.\n* **Contrast & Accessibility:** \n  * Backgrounds: Neutral dark slate (`#0B0F17`, `#161F30`).\n  * Cards & Containers: Elevated gray/navy (`#1E293B`).\n  * Text: Bright off-white (`#F8FAFC`) with secondary muted text",
+     "parsed": null,
+     "mode_used": "full",
+     "context": {
+      "recent_ids": [
+       "76949eb9c5f6429ba12e1184f5bb0b8b",
+       "788f07db9e87483b92d637d9e19e97dc",
+       "26d8ece237b04c08ab6cc19da9f8fbed",
+       "e4f4dbcfbe694f2fafc25e7801273ae1",
+       "f912529a3d2f426e8c1a77ada08be58a",
+       "ee4f3f3cc4db4592970b5469f283acf1",
+       "5676d4dce29e44f7aba43dd323be9e3b",
+       "51695d08314b42d5b40d21c3d4cc1073",
+       "da78e9136884434dbdb3d5927eaaf268",
+       "7d140b442bcf493a92c8d3dbf7cf5191",
+       "9d37177a26af4f73951fc7ec6dfc94b6",
+       "8251e93c9b7045e3ad2f0d927f7b4811",
+       "a3b8ac82d1574e8e83a530c9f57add69",
+       "860584a5f6b9491e988d409d6dc13c2b",
+       "f6eb2d808bfd40cbb1783c403c0295b9",
+       "3f27caa5f3224a6196a360a097aace35",
+       "70940bd303a245b485294a448604f80b",
+       "aec39e6f0f6146839971023bfc67b01e",
+       "61e4d7509d714defaee97986e924d63d",
+       "95d8f0d5ce6246548bc038c488b165a1",
+       "12c7c153926b4f9d873c70490c3d2655",
+       "8e7717e9ddd6423395d5df9c2a3b98ad",
+       "34213b6c711a4fc7b4bc2790d2ed0809",
+       "7b712c2141b8467593b93d042215a2d3",
+       "168bd9b067e04cf08a12b682d906a1dd",
+       "bea3e5d6722f4510a1e9cf42863b204e",
+       "d1ebdbe00f5e40ec9a3e42dee3f8f2a0",
+       "5dd2335807dd44e790af19631a939b25"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [],
+      "retrieval_mode": "none",
+      "full_input_estimate": null,
+      "assembled_input_estimate": 3059,
+      "bypassed": false,
+      "bypass_reason": null
+     },
+     "quality": {
+      "checks": [],
+      "status": "not_evaluated",
+      "fallback_used": false,
+      "reason": null,
+      "attempts": []
+     },
+     "usage": {
+      "generation_tokens": 3719,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00584925,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2699,
+      "output_tokens": 1020
+     },
+     "receipts": [
+      {
+       "run_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "case_id": null,
+       "parent_call_id": null,
+       "price_version": "2026-12-05#5571698837c5",
+       "usage_missing": false,
+       "raw_usage": {
+        "candidates_token_count": 1020,
+        "candidates_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 1020
+         }
+        ],
+        "prompt_token_count": 2699,
+        "prompt_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 2699
+         }
+        ],
+        "total_token_count": 3719,
+        "traffic_type": "ON_DEMAND"
+       },
+       "id": "73203223ee79451290ca29ba4748dae9",
+       "request_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "arm": "full",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2699,
+       "output_tokens": 1020,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 3719,
+       "billable_characters": null,
+       "latency_ms": 13396,
+       "estimated_cost_usd": 0.00584925,
+       "reserved_usd": 0.03065175,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T13:22:20.497311+00:00"
+      }
+     ],
+     "latency_ms": 13488,
+     "error": null,
+     "warnings": []
+    },
+    "truncated": {
+     "arm": "truncated",
+     "answer": "Here is the consolidated final architecture specification, designed strictly according to all confirmed requirements and constraints:\n\n---\n\n### **System Architecture Diagram**\n\n```text\n ┌────────────────────────────────────────────────────────┐\n │               Client Layer (Responsive)                │\n │  Mobile-First UI | Native-like Dark Theme | PWA Ready  │\n └───────────────────────────┬────────────────────────────┘\n                             │  HTTPS / WSS\n                             ▼\n ┌────────────────────────────────────────────────────────┐\n │              API Gateway & Reverse Proxy               │\n │           Nginx / Cloudflare Free SSL & CDN            │\n └───────────────────────────┬────────────────────────────┘\n                             │\n                             ▼\n ┌────────────────────────────────────────────────────────┐\n │                 Express.js Backend                     │\n │  ┌──────────────────────────────────────────────────┐  │\n │  │ Middleware: JWT Auth, Rate-Limit, Helmet, CORS   │  │\n │  └──────────────────────────────────────────────────┘  │\n │  ┌──────────────────────────────────────────────────┐  │\n │  │ Core Services:                                   │  │\n │  │  • Auth Service (bcryptjs, JWT)                  │  │\n │  │  • Student & Client Profiles Service             │  │\n │  │  • Gigs & Job Posting Engine                     │  │\n │  │  • Bidding / Proposal Workflow                   │  │\n │  │  • Order Lifecycle & Milestone Management        │  │\n │  │  • Real-time Chat & Alerts (Socket.io)           │  │\n │  └──────────────────────────────────────────────────┘  │\n └──────────────┬──────────────────────────┬──────────────┘\n                │                          │\n                ▼                          ▼\n ┌──────────────────────────────┐  ┌──────────────────────┐\n │     MongoDB Database         │  │ Free-Tier Integrations│\n │  • Atlas M0 / Self-Hosted    │  │ • Cloudinary Free     │\n │  • Collections: Users, Gigs, │  │   (Images/Portfolios)│\n │    Bids, Orders, Messages    │  │ • Free SMTP / Nodemailer│\n │  • Native Text Search Index  │  │   (Transactional Mail)│\n └──────────────────────────────┘  └──────────────────────┘\n```\n\n---\n\n### **1. Component Breakdown & Tech Stack**\n\n| Component | Selected Technology | Architecture Role & Constraints |\n| :--- | :--- | :--- |\n| **Backend Framework** | **Node.js + Express** | Handles RESTful endpoints, proposal processing, authentication, and lifecycle business logic. |\n| **Real-time Layer** | **Socket.io** | WebSockets for low-latency direct messaging, proposal updates, and system notifications without third-party services. |\n| **Database** | **MongoDB (Mongoose ODM)** | Document-based persistence. Handles student portfolios, gig variants, dynamic job descriptions, and chat threads. |\n| **UI / Frontend Interface** | **Mobile-First Responsive Web** | Dark theme optimized (`#0F172A` background palette, high-contrast typography, bottom navigation bar on mobile). |\n\n---\n\n### **2. Strict Zero-Paid-API Implementation Plan**\n\nTo satisfy the prohibition on paid APIs, all third-party dependencies rely exclusively on open-source libraries or non-expiring free tiers:\n\n* **Authentication & Authorization:** Self-hosted **JWT (JSON Web Tokens)** + **bcryptjs**. Role-based access control (`student`, `client`, `admin`) handled entirely within Express middleware.\n* **Search Engine:** **MongoDB native text search (`$text` indexes)**. Eliminates the need for Algolia, Elasticsearch cloud, or external search APIs.\n* **File & Media Storage:** **Cloudinary (Free Tier)** or **Supabase Storage (Free Tier)** for student resumes, profile avatars, and project attachments.\n* **Email & Notifications:** **Nodemailer** configured with a free SMTP relay (such as Brevo/Sendinblue free tier at 300 emails/day, or standard Gmail SMTP).\n\n---\n\n### **3. Data Model Blueprint (MongoDB)**\n\n```javascript\n// Core Collections Schema Structure\n\nUsers: {\n  _id: ObjectId,\n  name: String,\n  email: { type: String, unique: true },\n  passwordHash: String,\n  role: ['student', 'client'],\n  bio: String,\n  skills: [String],\n  portfolio: [{ title: String, url: String, mediaUrl: String }],\n  rating: { average: Number, count: Number },\n  createdAt: Date\n}\n\nGigs: {\n  _id: ObjectId,\n  clientId: ObjectId (ref: 'Users'),\n  title: String,\n  description: String,\n  budgetPKR",
+     "parsed": null,
+     "mode_used": "last-6",
+     "context": {
+      "recent_ids": [
+       "34213b6c711a4fc7b4bc2790d2ed0809",
+       "7b712c2141b8467593b93d042215a2d3",
+       "168bd9b067e04cf08a12b682d906a1dd",
+       "bea3e5d6722f4510a1e9cf42863b204e",
+       "d1ebdbe00f5e40ec9a3e42dee3f8f2a0",
+       "5dd2335807dd44e790af19631a939b25"
+      ],
+      "retrieved_ids": [],
+      "pinned_fact_ids": [],
+      "paged_out_ids": [
+       "76949eb9c5f6429ba12e1184f5bb0b8b",
+       "788f07db9e87483b92d637d9e19e97dc",
+       "26d8ece237b04c08ab6cc19da9f8fbed",
+       "e4f4dbcfbe694f2fafc25e7801273ae1",
+       "f912529a3d2f426e8c1a77ada08be58a",
+       "ee4f3f3cc4db4592970b5469f283acf1",
+       "5676d4dce29e44f7aba43dd323be9e3b",
+       "51695d08314b42d5b40d21c3d4cc1073",
+       "da78e9136884434dbdb3d5927eaaf268",
+       "7d140b442bcf493a92c8d3dbf7cf5191",
+       "9d37177a26af4f73951fc7ec6dfc94b6",
+       "8251e93c9b7045e3ad2f0d927f7b4811",
+       "a3b8ac82d1574e8e83a530c9f57add69",
+       "860584a5f6b9491e988d409d6dc13c2b",
+       "f6eb2d808bfd40cbb1783c403c0295b9",
+       "3f27caa5f3224a6196a360a097aace35",
+       "70940bd303a245b485294a448604f80b",
+       "aec39e6f0f6146839971023bfc67b01e",
+       "61e4d7509d714defaee97986e924d63d",
+       "95d8f0d5ce6246548bc038c488b165a1",
+       "12c7c153926b4f9d873c70490c3d2655",
+       "8e7717e9ddd6423395d5df9c2a3b98ad"
+      ],
+      "retrieval_mode": "none",
+      "full_input_estimate": null,
+      "assembled_input_estimate": 1657,
+      "bypassed": false,
+      "bypass_reason": null
+     },
+     "quality": {
+      "checks": [],
+      "status": "not_evaluated",
+      "fallback_used": false,
+      "reason": null,
+      "attempts": []
+     },
+     "usage": {
+      "generation_tokens": 2566,
+      "overhead_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.0049845,
+      "calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 1546,
+      "output_tokens": 1020
+     },
+     "receipts": [
+      {
+       "run_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "case_id": null,
+       "parent_call_id": null,
+       "price_version": "2026-12-05#5571698837c5",
+       "usage_missing": false,
+       "raw_usage": {
+        "candidates_token_count": 1020,
+        "candidates_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 1020
+         }
+        ],
+        "prompt_token_count": 1546,
+        "prompt_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 1546
+         }
+        ],
+        "total_token_count": 2566,
+        "traffic_type": "ON_DEMAND"
+       },
+       "id": "b467854782194f5aa87cab7abd158e14",
+       "request_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "arm": "truncated",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 1546,
+       "output_tokens": 1020,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 2566,
+       "billable_characters": null,
+       "latency_ms": 16912,
+       "estimated_cost_usd": 0.0049845,
+       "reserved_usd": 0.02437425,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T13:22:37.509910+00:00"
+      }
+     ],
+     "latency_ms": 17011,
+     "error": null,
+     "warnings": []
+    },
+    "optimized": {
+     "arm": "optimized",
+     "answer": "Here is the comprehensive production-ready architecture specification, strictly following your required stack, mobile-first dark UI guidelines, zero-paid-API mandate, and the 75k PKR budget constraint.\n\n---\n\n# Final System Architecture Specification\n### **Student Freelancing Marketplace**\n\n---\n\n## 1. High-Level Architecture Diagram\n\n```text\n       +-------------------------------------------------------+\n       |           Client Layer (Responsive / Dark UI)          |\n       |  - Mobile Web Viewport (Primary: Bottom Nav, Cards)   |\n       |  - Desktop Web Viewport (Secondary: Grid Dashboards)  |\n       +-------------------------------------------------------+\n                                  |\n                                  | HTTPS (REST API) & WSS (Socket.io)\n                                  v\n       +-------------------------------------------------------+\n       |               Backend Gateway & Security              |\n       |  - Express.js HTTP Server                             |\n       |  - CORS & Helmet Middleware                           |\n       |  - express-rate-limit (DDoS / Brute-force protection) |\n       |  - Custom JWT Auth Middleware (Self-contained)        |\n       +-------------------------------------------------------+\n                                  |\n             +--------------------+--------------------+\n             |                                         |\n             v                                         v\n+--------------------------+             +--------------------------+\n|  Application Controllers |             |  Real-time Socket Server |\n|  - Auth & Profile Logic  |             |  - 1-on-1 Student/Client |\n|  - Gig / Job Management  |             |    Direct Messaging      |\n|  - Bid / Proposal Engine |             |  - Live Status Updates   |\n|  - Milestone / Contracts |             |  - In-app Notifications  |\n+--------------------------+             +--------------------------+\n             |                                         |\n             +--------------------+--------------------+\n                                  |\n                                  v\n+-------------------------------------------------------------------+\n|                        Data & Storage Tier                        |\n|  - Primary DB: MongoDB (Mongoose ODM)                             |\n|  - Media/Attachments: Free Tier Cloud Object Storage / Local S3   |\n|  - Transports: Nodemailer via Free Tier SMTP                      |\n+-------------------------------------------------------------------+\n```\n\n---\n\n## 2. Technology Stack & Design Alignment\n\n| Component | Selected Technology | Compliance & Implementation Details |\n| :--- | :--- | :--- |\n| **Backend Engine** | **Node.js + Express** | Fast, event-driven REST API architecture handling bids, gigs, and user states. |\n| **Database** | **MongoDB (Mongoose ODM)** | Document model handles flexible student skill sets, portfolio objects, and varying gig requirements. |\n| **Real-time Layer** | **Socket.io** (Open Source) | Real-time chat between students and clients with zero third-party subscription fees. |\n| **UI Design System** | **Mobile-First / Dark Theme** | Theme base: Slate/Zinc dark (`#09090b` / `#18181b`), responsive cards, high-contrast typography, mobile bottom-bar navigation. |\n| **Authentication** | **JWT + bcryptjs** | Self-hosted, cryptographically signed tokens. No external identity services (Auth0/Clerk). |\n\n---\n\n## 3. Database Schema Models (MongoDB)\n\n### **A. Users Collection (`users`)**\n```javascript\n{\n  _id: ObjectId,\n  name: String,\n  email: { type: String, unique: true, index: true },\n  passwordHash: String,\n  role: { type: String, enum: ['student', 'client', 'both'], default: 'student' },\n  bio: String,\n  skills: [String],\n  university: String,\n  portfolioLinks: [{ title: String, url: String }],\n  ratingAverage: { type: Number, default: 0 },\n  createdAt: Date\n}\n```\n\n### **B. Gigs / Projects Collection (`gigs`)**\n```javascript\n{\n  _id: ObjectId,\n  clientId: { type: ObjectId, ref: 'users', index: true },\n  title: String,\n  description: String,\n  category: String,\n  budgetPKR: Number,\n  timelineDays: Number,\n  status: { type: String, enum: ['open', 'assigned', 'completed', 'closed'], default: 'open' },\n  bidsCount: { type: Number, default: 0 },\n  createdAt: Date\n}\n```\n\n### **C. Proposals / Bids Collection (`proposals`)**\n```javascript\n{\n  _id: ObjectId,\n  gigId: { type",
+     "parsed": null,
+     "mode_used": "balanced",
+     "context": {
+      "recent_ids": [
+       "34213b6c711a4fc7b4bc2790d2ed0809",
+       "7b712c2141b8467593b93d042215a2d3",
+       "168bd9b067e04cf08a12b682d906a1dd",
+       "bea3e5d6722f4510a1e9cf42863b204e",
+       "d1ebdbe00f5e40ec9a3e42dee3f8f2a0",
+       "5dd2335807dd44e790af19631a939b25"
+      ],
+      "retrieved_ids": [
+       "f912529a3d2f426e8c1a77ada08be58a",
+       "ee4f3f3cc4db4592970b5469f283acf1",
+       "5676d4dce29e44f7aba43dd323be9e3b",
+       "51695d08314b42d5b40d21c3d4cc1073"
+      ],
+      "pinned_fact_ids": [
+       "dd63ef9ab42c40bc9a170f3fe70015f7",
+       "41396b1f4730418b899936bffd416fd3",
+       "9a4930555fa14d6887b9fe265fdf9498",
+       "04dbdf24f9ff411eb17e006e6deaa03d",
+       "0eabf19a0a2c4296af4f9ded96add1a5",
+       "19565969870c4e20bb73d4d4d57fff96",
+       "aa997b4a4af24fd194de243826970061"
+      ],
+      "paged_out_ids": [
+       "76949eb9c5f6429ba12e1184f5bb0b8b",
+       "788f07db9e87483b92d637d9e19e97dc",
+       "26d8ece237b04c08ab6cc19da9f8fbed",
+       "e4f4dbcfbe694f2fafc25e7801273ae1",
+       "da78e9136884434dbdb3d5927eaaf268",
+       "7d140b442bcf493a92c8d3dbf7cf5191",
+       "9d37177a26af4f73951fc7ec6dfc94b6",
+       "8251e93c9b7045e3ad2f0d927f7b4811",
+       "a3b8ac82d1574e8e83a530c9f57add69",
+       "860584a5f6b9491e988d409d6dc13c2b",
+       "f6eb2d808bfd40cbb1783c403c0295b9",
+       "3f27caa5f3224a6196a360a097aace35",
+       "70940bd303a245b485294a448604f80b",
+       "aec39e6f0f6146839971023bfc67b01e",
+       "61e4d7509d714defaee97986e924d63d",
+       "95d8f0d5ce6246548bc038c488b165a1",
+       "12c7c153926b4f9d873c70490c3d2655",
+       "8e7717e9ddd6423395d5df9c2a3b98ad"
+      ],
+      "retrieval_mode": "hybrid",
+      "full_input_estimate": 3059,
+      "assembled_input_estimate": 2087,
+      "bypassed": false,
+      "bypass_reason": null
+     },
+     "quality": {
+      "checks": [
+       {
+        "name": "current_message_unchanged",
+        "passed": true,
+        "detail": "latest user message is passed verbatim"
+       },
+       {
+        "name": "trusted_instructions_unchanged",
+        "passed": true,
+        "detail": null
+       },
+       {
+        "name": "critical_facts_included",
+        "passed": true,
+        "detail": "7 active/uncertain facts pinned"
+       },
+       {
+        "name": "fact_provenance_available",
+        "passed": true,
+        "detail": "all pinned facts link to stored raw turns"
+       },
+       {
+        "name": "retrieval_confidence",
+        "passed": true,
+        "detail": "heuristic ok; referential query (retrieval widened)"
+       },
+       {
+        "name": "possible_retrieval_miss",
+        "passed": true,
+        "detail": "heuristic; not proof of quality"
+       }
+      ],
+      "status": "not_evaluated",
+      "fallback_used": false,
+      "reason": null,
+      "attempts": [
+       {
+        "stage": "pre_check",
+        "mode": "balanced",
+        "fault_injected": null,
+        "failed_checks": [],
+        "scores": {
+         "top_cosine": 0.6420042514801025,
+         "top_lexical": 5.215
+        },
+        "assembled_estimate": 2087
+       },
+       {
+        "stage": "generation",
+        "purpose": "generation",
+        "mode": "balanced",
+        "receipt_id": "4d10746a0c6c4bf3b5be9ae087ce0de4",
+        "failed_checks": [],
+        "usage": {
+         "input_tokens": 2052,
+         "output_tokens": 1020,
+         "thinking_tokens": null,
+         "cached_tokens": null,
+         "total_tokens": 3072
+        },
+        "parsed": null,
+        "retrieved_ids": [
+         "f912529a3d2f426e8c1a77ada08be58a",
+         "ee4f3f3cc4db4592970b5469f283acf1",
+         "5676d4dce29e44f7aba43dd323be9e3b",
+         "51695d08314b42d5b40d21c3d4cc1073"
+        ],
+        "pinned_fact_ids": [
+         "dd63ef9ab42c40bc9a170f3fe70015f7",
+         "41396b1f4730418b899936bffd416fd3",
+         "9a4930555fa14d6887b9fe265fdf9498",
+         "04dbdf24f9ff411eb17e006e6deaa03d",
+         "0eabf19a0a2c4296af4f9ded96add1a5",
+         "19565969870c4e20bb73d4d4d57fff96",
+         "aa997b4a4af24fd194de243826970061"
+        ]
+       }
+      ]
+     },
+     "usage": {
+      "generation_tokens": 3072,
+      "overhead_tokens": 0,
+      "embedding_tokens": 11,
+      "estimated_cost_usd": 0.0053662,
+      "calls": 2,
+      "unknown_usage_calls": 0,
+      "cost_unknown_calls": 0,
+      "input_tokens": 2052,
+      "output_tokens": 1020
+     },
+     "receipts": [
+      {
+       "run_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "case_id": null,
+       "parent_call_id": null,
+       "price_version": "2026-12-05#5571698837c5",
+       "usage_missing": false,
+       "raw_usage": {
+        "prompt_token_count": 11,
+        "total_token_count": 11,
+        "prompt_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 11
+         }
+        ],
+        "traffic_type": "ON_DEMAND"
+       },
+       "id": "8eb03288280a4a628f89c58eab93eb1a",
+       "request_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "arm": "optimized",
+       "purpose": "embedding",
+       "model": "gemini-embedding-2",
+       "input_tokens": 11,
+       "output_tokens": null,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 11,
+       "billable_characters": null,
+       "latency_ms": 421,
+       "estimated_cost_usd": 0.0000022,
+       "reserved_usd": 0.0000207,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T13:22:38.799702+00:00"
+      },
+      {
+       "run_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "case_id": null,
+       "parent_call_id": null,
+       "price_version": "2026-12-05#5571698837c5",
+       "usage_missing": false,
+       "raw_usage": {
+        "candidates_token_count": 1020,
+        "candidates_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 1020
+         }
+        ],
+        "prompt_token_count": 2052,
+        "prompt_tokens_details": [
+         {
+          "modality": "TEXT",
+          "token_count": 2052
+         }
+        ],
+        "total_token_count": 3072,
+        "traffic_type": "ON_DEMAND"
+       },
+       "id": "4d10746a0c6c4bf3b5be9ae087ce0de4",
+       "request_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+       "arm": "optimized",
+       "purpose": "generation",
+       "model": "gemini-3.8-flash",
+       "input_tokens": 2052,
+       "output_tokens": 1020,
+       "thinking_tokens": null,
+       "cached_tokens": null,
+       "total_tokens": 3072,
+       "billable_characters": null,
+       "latency_ms": 10694,
+       "estimated_cost_usd": 0.005364,
+       "reserved_usd": 0.026307,
+       "status": "ok",
+       "error": null,
+       "created_at": "2026-12-05T13:22:49.589345+00:00"
+      }
+     ],
+     "latency_ms": 12080,
+     "error": null,
+     "warnings": []
+    }
+   },
+   "prep": {
+    "receipts": [
+     {
+      "run_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+      "case_id": null,
+      "parent_call_id": null,
+      "price_version": "2026-12-05#5571698837c5",
+      "usage_missing": false,
+      "raw_usage": {
+       "prompt_token_count": 1016,
+       "total_token_count": 1016,
+       "prompt_tokens_details": [
+        {
+         "modality": "TEXT",
+         "token_count": 1016
+        }
+       ],
+       "traffic_type": "ON_DEMAND"
+      },
+      "id": "ac44fcb518664e40945dff760dc2b229",
+      "request_id": "cf29d237-d976-49a5-af7e-b05f3cfdb44d",
+      "arm": "ingest",
+      "purpose": "embedding",
+      "model": "gemini-embedding-2",
+      "input_tokens": 1016,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": 1016,
+      "billable_characters": null,
+      "latency_ms": 642,
+      "estimated_cost_usd": 0.0002032,
+      "reserved_usd": 0.0011793,
+      "status": "ok",
+      "error": null,
+      "created_at": "2026-12-05T13:22:38.237370+00:00"
+     }
+    ],
+    "summary": {
+     "generation_tokens": 0,
+     "overhead_tokens": 0,
+     "embedding_tokens": 1016,
+     "estimated_cost_usd": 0.0002032,
+     "calls": 1,
+     "unknown_usage_calls": 0,
+     "cost_unknown_calls": 0
+    },
+    "warnings": []
+   },
+   "savings": {
+    "available": true,
+    "baseline_generation_tokens": 3719,
+    "optimized_generation_tokens": 3072,
+    "optimized_request_overhead_tokens": 0,
+    "prep_overhead_tokens_this_request": 0,
+    "session_prep_overhead_tokens_total": 1834,
+    "measured_optimized_requests_in_session": 3,
+    "amortized_prep_overhead_tokens": 611.33,
+    "gross_input_reduction": {
+     "net_saved": 647,
+     "net_savings_pct": 23.97
+    },
+    "net_excluding_prep": {
+     "net_saved": 647,
+     "net_savings_pct": 17.4
+    },
+    "net_with_amortized_prep": {
+     "net_saved": 36,
+     "net_savings_pct": 0.97
+    },
+    "net_with_all_session_prep": {
+     "net_saved": -1187,
+     "net_savings_pct": -31.92
+    },
+    "embedding_tokens": {
+     "optimized_request": 11,
+     "prep_this_request": 1016,
+     "note": "embedding tokens are not comparable generation units; reported separately, included in cost"
+    },
+    "cost_usd": {
+     "full": 0.00584925,
+     "optimized_request": 0.0053662,
+     "prep_this_request": 0.0002032,
+     "unknown_cost_calls": 0
+    }
+   },
+   "warnings": [],
+   "note": "Answers are not appended to the canonical history. Full-context answer is a reference, not ground truth."
+  }
+ ]
+}

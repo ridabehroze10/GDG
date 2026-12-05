@@ -1,0 +1,863 @@
+{
+ "shots": [
+  {
+   "name": "sp_chat_bottom",
+   "file": "captures/sp_chat_bottom.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 126.9375,
+    "y": 61,
+    "w": 82.84375,
+    "h": 34
+   },
+   "clickName": "nav:Chat"
+  },
+  {
+   "name": "sp_chat_top",
+   "file": "captures/sp_chat_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_scroll_0",
+   "file": "captures/sp_chat_scroll_0.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_scroll_1",
+   "file": "captures/sp_chat_scroll_1.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_scroll_2",
+   "file": "captures/sp_chat_scroll_2.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_scroll_3",
+   "file": "captures/sp_chat_scroll_3.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_type1_00",
+   "file": "captures/sp_chat_type1_00.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب ت",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_01",
+   "file": "captures/sp_chat_type1_01.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_02",
+   "file": "captures/sp_chat_type1_02.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تما",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_03",
+   "file": "captures/sp_chat_type1_03.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام re",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_04",
+   "file": "captures/sp_chat_type1_04.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requir",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_05",
+   "file": "captures/sp_chat_type1_05.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requiremen",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_06",
+   "file": "captures/sp_chat_type1_06.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requirements ک",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_07",
+   "file": "captures/sp_chat_type1_07.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requirements کا مخ",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_08",
+   "file": "captures/sp_chat_type1_08.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requirements کا مختصر ",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_09",
+   "file": "captures/sp_chat_type1_09.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requirements کا مختصر خلاص",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_10",
+   "file": "captures/sp_chat_type1_10.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requirements کا مختصر خلاصہ دی",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type1_11",
+   "file": "captures/sp_chat_type1_11.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "اب تک کی تمام requirements کا مختصر خلاصہ دیں۔",
+   "box": {
+    "x": 25,
+    "y": 847,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_sending1",
+   "file": "captures/sp_chat_sending1.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 449.5625,
+    "y": 867,
+    "w": 85.4375,
+    "h": 44
+   },
+   "clickName": "send1"
+  },
+  {
+   "name": "sp_chat_resp1_end",
+   "file": "captures/sp_chat_resp1_end.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_resp1_top",
+   "file": "captures/sp_chat_resp1_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_vault_top",
+   "file": "captures/sp_vault_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 213.78125,
+    "y": 0,
+    "w": 138.328125,
+    "h": 34
+   },
+   "clickName": "nav:Memory Vault"
+  },
+  {
+   "name": "sp_vault_fact_open",
+   "file": "captures/sp_vault_fact_open.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 46,
+    "y": 532.5,
+    "w": 468,
+    "h": 32
+   },
+   "clickName": "fact"
+  },
+  {
+   "name": "sp_vault_source",
+   "file": "captures/sp_vault_source.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 46,
+    "y": 598.25,
+    "w": 117.015625,
+    "h": 22
+   },
+   "clickName": "source"
+  },
+  {
+   "name": "sp_vault_retrieved",
+   "file": "captures/sp_vault_retrieved.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 363.5625,
+    "y": 910.75,
+    "w": 86.578125,
+    "h": 28
+   },
+   "clickName": "filter:retrieved"
+  },
+  {
+   "name": "sp_vault_paged",
+   "file": "captures/sp_vault_paged.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 452.140625,
+    "y": 373.75,
+    "w": 72.859375,
+    "h": 28
+   },
+   "clickName": "filter:paged"
+  },
+  {
+   "name": "sp_chat_ready2",
+   "file": "captures/sp_chat_ready2.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 126.9375,
+    "y": 0,
+    "w": 82.84375,
+    "h": 34
+   },
+   "clickName": "nav:Chat"
+  },
+  {
+   "name": "sp_chat_type2_00",
+   "file": "captures/sp_chat_type2_00.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Crea",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_01",
+   "file": "captures/sp_chat_type2_01.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create t",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_02",
+   "file": "captures/sp_chat_type2_02.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the f",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_03",
+   "file": "captures/sp_chat_type2_03.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_04",
+   "file": "captures/sp_chat_type2_04.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final arc",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_05",
+   "file": "captures/sp_chat_type2_05.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final archite",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_06",
+   "file": "captures/sp_chat_type2_06.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architectur",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_07",
+   "file": "captures/sp_chat_type2_07.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture ba",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_08",
+   "file": "captures/sp_chat_type2_08.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based ",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_09",
+   "file": "captures/sp_chat_type2_09.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on a",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_10",
+   "file": "captures/sp_chat_type2_10.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all o",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_11",
+   "file": "captures/sp_chat_type2_11.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our p",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_12",
+   "file": "captures/sp_chat_type2_12.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previ",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_13",
+   "file": "captures/sp_chat_type2_13.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previous ",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_14",
+   "file": "captures/sp_chat_type2_14.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previous requ",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_15",
+   "file": "captures/sp_chat_type2_15.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previous requirem",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_16",
+   "file": "captures/sp_chat_type2_16.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previous requirements",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_type2_17",
+   "file": "captures/sp_chat_type2_17.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previous requirements.",
+   "box": {
+    "x": 25,
+    "y": 847.25,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_chat_sending2",
+   "file": "captures/sp_chat_sending2.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 449.5625,
+    "y": 867.25,
+    "w": 85.4375,
+    "h": 44
+   },
+   "clickName": "send2"
+  },
+  {
+   "name": "sp_chat_resp2_top",
+   "file": "captures/sp_chat_resp2_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_resp2_mid",
+   "file": "captures/sp_chat_resp2_mid.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_resp2_meta",
+   "file": "captures/sp_chat_resp2_meta.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_chat_resp2_receipts",
+   "file": "captures/sp_chat_resp2_receipts.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 29,
+    "y": 801.25,
+    "w": 459.4375,
+    "h": 26
+   },
+   "clickName": "receipts"
+  },
+  {
+   "name": "sp_chat_resp2_timeline",
+   "file": "captures/sp_chat_resp2_timeline.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 29,
+    "y": 380.25,
+    "w": 459.4375,
+    "h": 26
+   },
+   "clickName": "timeline"
+  },
+  {
+   "name": "sp_chat_type3_00",
+   "file": "captures/sp_chat_type3_00.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "typing": "Create the final architecture based on all our previous requirements.",
+   "box": {
+    "x": 25,
+    "y": 863,
+    "w": 416.5625,
+    "h": 64
+   }
+  },
+  {
+   "name": "sp_compare_running",
+   "file": "captures/sp_compare_running.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 384.375,
+    "y": 937,
+    "w": 150.625,
+    "h": 28
+   },
+   "clickName": "compare"
+  },
+  {
+   "name": "sp_compare_top",
+   "file": "captures/sp_compare_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_compare_mid",
+   "file": "captures/sp_compare_mid.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_compare_low",
+   "file": "captures/sp_compare_low.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_fault_ready",
+   "file": "captures/sp_fault_ready.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 450.28125,
+    "y": 805,
+    "w": 84.71875,
+    "h": 28
+   },
+   "clickName": "faultdemo"
+  },
+  {
+   "name": "sp_fault_sending",
+   "file": "captures/sp_fault_sending.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 449.5625,
+    "y": 867,
+    "w": 85.4375,
+    "h": 44
+   },
+   "clickName": "send4"
+  },
+  {
+   "name": "sp_fault_resp",
+   "file": "captures/sp_fault_resp.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_fault_timeline",
+   "file": "captures/sp_fault_timeline.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 29,
+    "y": 613.25,
+    "w": 459.4375,
+    "h": 26
+   },
+   "clickName": "fault-timeline"
+  },
+  {
+   "name": "sp_proof_top",
+   "file": "captures/sp_proof_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 356.109375,
+    "y": 0,
+    "w": 87.171875,
+    "h": 34
+   },
+   "clickName": "nav:Proof"
+  },
+  {
+   "name": "sp_proof_net",
+   "file": "captures/sp_proof_net.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_proof_cases",
+   "file": "captures/sp_proof_cases.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_settings_gateway",
+   "file": "captures/sp_settings_gateway.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 447.28125,
+    "y": 0,
+    "w": 104.765625,
+    "h": 34
+   },
+   "clickName": "nav:Settings"
+  },
+  {
+   "name": "popup",
+   "file": "captures/popup.jpg",
+   "w": 400,
+   "h": 575,
+   "dpr": 2,
+   "openBtn": {
+    "x": 12,
+    "y": 493.75,
+    "w": 376,
+    "h": 42
+   }
+  },
+  {
+   "name": "sp_overview_top",
+   "file": "captures/sp_overview_top.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_overview_cost",
+   "file": "captures/sp_overview_cost.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "sp_proof_cost",
+   "file": "captures/sp_proof_cost.jpg",
+   "w": 560,
+   "h": 990,
+   "dpr": 2,
+   "click": {
+    "x": 356.109375,
+    "y": 0,
+    "w": 87.171875,
+    "h": 34
+   },
+   "clickName": "nav:Proof"
+  },
+  {
+   "name": "tab_overview_top",
+   "file": "captures/tab_overview_top.jpg",
+   "w": 1920,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "tab_overview_mid",
+   "file": "captures/tab_overview_mid.jpg",
+   "w": 1920,
+   "h": 990,
+   "dpr": 2
+  },
+  {
+   "name": "tab_overview_bottom",
+   "file": "captures/tab_overview_bottom.jpg",
+   "w": 1920,
+   "h": 990,
+   "dpr": 2
+  }
+ ],
+ "session_title": "Student marketplace — project chat",
+ "messages": {
+  "MSG1": "اب تک کی تمام requirements کا مختصر خلاصہ دیں۔",
+  "MSG2": "Create the final architecture based on all our previous requirements."
+ },
+ "durations_ms": {
+  "chat1": 48668,
+  "chat2": 16546,
+  "compare": 42667,
+  "fault": 77743
+ },
+ "factCount": 7,
+ "respH": 2530
+}

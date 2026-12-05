@@ -1,0 +1,23 @@
+{
+ "full": {
+  "Backend: Express": true,
+  "Database: MongoDB": true,
+  "Budget: 75k PKR (not 50k)": false,
+  "No paid APIs": true,
+  "Mobile-first dark UI": true
+ },
+ "truncated": {
+  "Backend: Express": true,
+  "Database: MongoDB": true,
+  "Budget: 75k PKR (not 50k)": false,
+  "No paid APIs": true,
+  "Mobile-first dark UI": true
+ },
+ "optimized": {
+  "Backend: Express": true,
+  "Database: MongoDB": true,
+  "Budget: 75k PKR (not 50k)": true,
+  "No paid APIs": true,
+  "Mobile-first dark UI": true
+ }
+}
