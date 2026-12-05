@@ -5,7 +5,7 @@
 **Deployment record:**
 - The owner explicitly requested deployment while the gate was still NO-GO, before the coverage run finished.
 - Revision `tokenequity-rc-2211284` was deployed privately (IAM required; no public invoker). Image `sha256:8cf97501…` was rebuilt from source and Trivy-rescanned: 0 fixable HIGH/CRITICAL, 0 secrets.
-- API key rotated: new secret version 2. Version 1 is still **enabled** (disabling it was left to the owner).
+- API key rotated: new secret version 2. Version 1 is still **enabled** (disabling it was left to the owner). The local copy is kept outside the repo in `~/.config/tokenequity/api_key` (mode 600), not in `backend/.env`.
 - Post-deploy smoke checks: no Google identity → 403; no or wrong app key → 401; correct key → 200; Firestore ok; cloud admin resume → 403.
 - The deployed service keeps `APP_MAX_GENERATION_CALLS=100`, and the shared counter is at 144, so live inference on the deployed service is refused by the budget guard until the owner raises the cloud cap.
 

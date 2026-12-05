@@ -6,4 +6,4 @@ backend/.venv.nosync/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
     from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-77 passed, 1 warning in 1.54s
+77 passed, 1 warning in 1.20s
