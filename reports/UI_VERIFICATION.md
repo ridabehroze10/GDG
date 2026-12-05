@@ -40,3 +40,8 @@ Views: Overview · Chat · Memory Vault · Proof · Settings.
 - Screenshots were taken with live inference disabled locally, so the per-response receipts/allocation panel in Chat is shown only in its empty state; it renders after a real `/api/chat` response.
 - The extension was verified as built pages served over HTTP plus manifest review; it was not loaded into a signed-in Chrome profile (`chrome.sidePanel.open` path untested in automation).
 - Quality numbers are deterministic checks on 14 curated cases, not proof of equivalence.
+
+## Deployment (2026-12-05, owner-approved)
+- Revision `tokenequity-ui-25361a9` serving 100% at https://tokenequity-986323853135.asia-south1.run.app (built from commit 25361a9; gate rerun 60a9567: all automated gates PASS).
+- Existing service config preserved: public invoker (allUsers), APP_MAX_GENERATION_CALLS=250, budget $2.75, API key from Secret Manager.
+- Post-deploy checks: /health ok (Firestore ok, live enabled); /api/sessions → 401 without key, 200 with key; /evidence.json 200; `reports/ui/live-public-1440.png`.
