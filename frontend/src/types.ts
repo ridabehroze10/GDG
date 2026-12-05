@@ -66,3 +66,31 @@ export interface FixtureCase { id: string; category: string; language: string; q
   expected: Record<string, unknown>; critical_keys: string[]; notes: string; history_turns: number }
 export interface Fixtures { default_cases: string[]; cases: FixtureCase[];
   demo: { history: { role: string; content: string }[]; suggested_message: string; suggested_fault_message: string; description: string } }
+
+export interface Aggregate { cases: number; sum_baseline?: number; sum_optimized?: number; net_saved?: number;
+  weighted_pct: number | null; median_pct?: number | null; min_pct?: number | null; max_pct?: number | null;
+  negative_cases?: number; per_case_pct?: number[]; reason?: string }
+export interface EvidenceCase {
+  id: string; kind: string; category: string; language: string; history_turns: number | null;
+  pass: Record<string, boolean | null>; error: Record<string, string>;
+  baseline_tokens: number | null; optimized_tokens_incl_prep: number | null; optimized_tokens_excl_prep: number | null;
+  prep_overhead_tokens: number; embedding_tokens: number;
+  net_pct_incl_prep: number | null; net_pct_excl_prep: number | null;
+  cost_full_usd: number | null; cost_optimized_incl_prep_usd: number | null;
+  latency_ms: Record<string, number | null>; fallback_used: boolean; evidence_recall: number | null; run: string;
+}
+export interface Evidence {
+  source: string; exported_at: string; exported_from_commit: string; measured: boolean; model: string; embed_model: string;
+  definition: string;
+  per_arm: Record<string, { cases: number; errors: number; task_pass_final: number; task_pass_first_attempt: number;
+    critical_correct: number; critical_total: number; input_tokens: number; generation_tokens: number;
+    estimated_cost_usd: number; median_latency_ms: number | null; mean_latency_ms: number | null; fallbacks: number;
+    unknown_usage_calls: number }>;
+  savings: { cold_start_including_all_prep: Aggregate; cold_start_excluding_prep: Aggregate; cold_start_gross_input_reduction: Aggregate;
+    warm_session_including_all_prep: Aggregate; warm_session_excluding_prep: Aggregate; embedding_tokens_total: number; definition: string };
+  cost: Record<string, { full_usd: number; optimized_incl_prep_and_embeddings_usd: number; net_usd_saved: number; net_pct: number | null }>;
+  quality: { regressions_full_pass_optimized_fail: string[]; optimized_critical_failures: { id: string }[];
+    mean_evidence_recall: number | null; mean_raw_turn_recall: number | null; fallback_rate_optimized: number | null;
+    answer_disagreements_full_vs_optimized: string[] };
+  cases: EvidenceCase[]; case_count: number; limitations: string[];
+}

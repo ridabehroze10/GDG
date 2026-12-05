@@ -1,128 +1,65 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { api, ApiError, setApiKey } from "./api";
-import type { Fixtures, Health, Mode, SessionDoc, Turn } from "./types";
-import ChatPlayground from "./components/ChatPlayground";
-import MemoryVault from "./components/MemoryVault";
-import QualityLab from "./components/QualityLab";
-import Integration from "./components/Integration";
-import UsageReceipts from "./components/UsageReceipts";
+import { useApp, connLabel, AppProvider, type View } from "./app/AppContext";
+import { Brand } from "./ui/Logo";
+import { IChat, IOverview, IProof, IRefresh, ISettings, IVault } from "./ui/icons";
+import Overview from "./views/Overview";
+import Chat from "./views/Chat";
+import Vault from "./views/Vault";
+import Proof from "./views/Proof";
+import Settings from "./views/Settings";
+import { surface } from "./lib/platform";
 
-type Tab = "playground" | "memory" | "quality" | "usage" | "integration";
+const NAV: { id: View; label: string; icon: typeof IOverview }[] = [
+  { id: "overview", label: "Overview", icon: IOverview },
+  { id: "chat", label: "Chat", icon: IChat },
+  { id: "vault", label: "Memory Vault", icon: IVault },
+  { id: "proof", label: "Proof", icon: IProof },
+  { id: "settings", label: "Settings", icon: ISettings },
+];
 
-export default function App() {
-  const [tab, setTab] = useState<Tab>("playground");
-  const [health, setHealth] = useState<Health | null>(null);
-  const [healthErr, setHealthErr] = useState<string | null>(null);
-  const [keyInput, setKeyInput] = useState("");
-  const [sessions, setSessions] = useState<SessionDoc[]>([]);
-  const [sid, setSid] = useState<string>("");
-  const [mode, setMode] = useState<Mode>("balanced");
-  const [turns, setTurns] = useState<Turn[]>([]);
-  const [fixtures, setFixtures] = useState<Fixtures | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  const refreshHealth = useCallback(() => {
-    api.health().then((h) => { setHealth(h); setHealthErr(null); }).catch((e) => setHealthErr(String(e.message ?? e)));
-  }, []);
-
-  const refreshSessions = useCallback(async () => {
-    try {
-      const s = await api.sessions();
-      setSessions(s.sessions);
-      setErr(null);
-      if (s.sessions.length) setSid((cur) => cur || s.sessions[0].session_id);
-    } catch (e) {
-      setErr(e instanceof ApiError ? `${e.code}: ${e.message}` : String(e));
-    }
-  }, []);
-
-  const refreshTurns = useCallback(async () => {
-    if (!sid) { setTurns([]); return; }
-    try { setTurns((await api.memory(sid)).turns); } catch (e) { setErr(e instanceof ApiError ? `${e.code}: ${e.message}` : String(e)); }
-  }, [sid]);
-
-  useEffect(() => { refreshHealth(); }, [refreshHealth]);
-  // oxlint-disable-next-line react/set-state-in-effect -- async data load on mount/selection change (standard fetch pattern)
-  useEffect(() => { refreshSessions(); }, [refreshSessions]);
-  // oxlint-disable-next-line react/set-state-in-effect -- async data load on mount/selection change (standard fetch pattern)
-  useEffect(() => { refreshTurns(); }, [refreshTurns]);
-  const sessionCount = sessions.length;
-  useEffect(() => { if (sessionCount >= 0) api.fixtures().then(setFixtures).catch(() => undefined); }, [sessionCount]);
-
-  const turnsById = useMemo(() => Object.fromEntries(turns.map((t) => [t.id, t])), [turns]);
-
-  async function newSession(withDemo: boolean) {
-    setBusy(true); setErr(null);
-    try {
-      const s = await api.createSession(withDemo ? "demo: frozen 24-turn project chat" : undefined);
-      if (withDemo) {
-        const fx = fixtures ?? (await api.fixtures());
-        await api.append(s.session_id, fx.demo.history);
-      }
-      setSid(s.session_id);
-      await refreshSessions();
-    } catch (e) {
-      setErr(e instanceof ApiError ? `${e.code}: ${e.message}` : String(e));
-    } finally { setBusy(false); }
-  }
-
-  const live = health?.provider.live_enabled;
+function Shell() {
+  const { view, setView, conn, health, sessions, sid, setSid, reconnect, error, setError } = useApp();
+  const label = connLabel(conn, health?.provider.live_enabled);
   return (
-    <div className="app">
+    <div className={`shell surface-${surface}`}>
       <header className="topbar">
-        <span className="brand">TokenEquity<small>compress tokens, not intelligence</small></span>
-        <select aria-label="Session" value={sid} onChange={(e) => setSid(e.target.value)}>
-          <option value="">— select session —</option>
-          {sessions.map((s) => (
-            <option key={s.session_id} value={s.session_id}>
-              {(s.title ?? "session")} · {s.session_id.slice(0, 8)} · {s.next_seq} turns
-            </option>
-          ))}
-        </select>
-        <button disabled={busy} onClick={() => newSession(false)}>New session</button>
-        <button disabled={busy} onClick={() => newSession(true)} title="Creates a session pre-loaded with the frozen synthetic demo history (no model calls)">
-          New session + demo history
-        </button>
-        <label className="row small">Mode
-          <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-            <option value="efficient">efficient</option><option value="balanced">balanced</option>
-            <option value="strict">strict</option><option value="full">full</option>
+        <Brand sub={surface === "web"} />
+        <div className="spacer" />
+        {conn === "connected" && sessions.length > 0 && (
+          <select className="select" style={{ maxWidth: 220, height: 32 }} value={sid} onChange={(e) => setSid(e.target.value)} aria-label="Active session">
+            {sessions.map((s) => <option key={s.session_id} value={s.session_id}>{s.title || "Untitled"}</option>)}
           </select>
-        </label>
-        <span className="small mono" title="Generation / embedding model">
-          {health?.provider.model ?? "model: not configured"} · {health?.provider.embed_model ?? "embed: none"}
-        </span>
-        <span className={`badge ${live ? "ok" : "warn"}`} title={health?.provider.live_reason ?? ""}>
-          {healthErr ? "backend unreachable" : live ? "live" : "live disabled"}
-        </span>
-        <span className={`badge ${health?.storage.ok ? "ok" : "err"}`} title={health?.storage.error ?? ""}>
-          {health ? `${health.storage.backend}${health.storage.ok ? "" : " error"}` : "storage ?"}
-        </span>
-        {health?.auth === "bearer" && (
-          <span className="row">
-            <input type="password" placeholder="demo gateway key" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} />
-            <button onClick={() => { setApiKey(keyInput); refreshSessions(); }}>Use key</button>
-          </span>
         )}
+        <button className="pill" style={{ cursor: "pointer" }} onClick={() => (conn === "connected" ? reconnect() : setView("settings"))}
+          aria-label={`Gateway status: ${label.text}`} data-tip={health?.provider.model ? `Gemini via Vertex AI · ${health.provider.model}` : undefined}>
+          <span className={`dot ${label.dot}`} />{label.text}
+        </button>
       </header>
-      <nav className="tabs">
-        {(["playground", "memory", "quality", "usage", "integration"] as Tab[]).map((t) => (
-          <button key={t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>
-            {{ playground: "Playground", memory: "Memory Vault", quality: "Quality Lab", usage: "Usage & Budget", integration: "Integration" }[t]}
-          </button>
-        ))}
+      <nav className="nav" aria-label="Views">
+        {NAV.map((n) => (
+          <button key={n.id} aria-current={view === n.id ? "page" : undefined} onClick={() => setView(n.id)}>
+            <n.icon /><span className="lbl">{n.label}</span>
+          </button>))}
       </nav>
-      <main>
-        {healthErr && <div className="alert error">Backend unreachable: {healthErr}</div>}
-        {health && !live && <div className="alert">Live inference is disabled: {health.provider.live_reason}. No answers will be generated (no fake output is shown).</div>}
-        {err && <div className="alert error">{err}</div>}
-        {tab === "playground" && <ChatPlayground sid={sid} mode={mode} turnsById={turnsById} fixtures={fixtures} onChanged={refreshTurns} />}
-        {tab === "memory" && <MemoryVault sid={sid} turns={turns} onDeleted={() => { setSid(""); refreshSessions(); }} />}
-        {tab === "quality" && <QualityLab fixtures={fixtures} />}
-        {tab === "usage" && <UsageReceipts sid={sid} />}
-        {tab === "integration" && <Integration health={health} />}
+      <main className="content" key={view}>
+        {(conn === "needs_key" || conn === "invalid_key") && view !== "settings" && (
+          <div className="notice info between fade-in">
+            <span>{conn === "invalid_key" ? "The saved API key was rejected." : "Add your app API key to use chat, memory and receipts. Measured evidence is shown without a key."}</span>
+            <button className="btn btn-sm" onClick={() => setView("settings")}>Add key</button>
+          </div>)}
+        {conn === "disconnected" && (
+          <div className="notice error between"><span>Gateway unreachable. Measured evidence is still shown; live features are paused.</span>
+            <button className="btn btn-sm" onClick={reconnect}><IRefresh size={14} />Retry</button></div>)}
+        {error && <div className="notice error between"><span>{error}</span><button className="btn btn-sm btn-ghost" onClick={() => setError(null)}>Dismiss</button></div>}
+        {view === "overview" && <Overview />}
+        {view === "chat" && <Chat />}
+        {view === "vault" && <Vault />}
+        {view === "proof" && <Proof />}
+        {view === "settings" && <Settings />}
       </main>
     </div>
   );
+}
+
+export default function App() {
+  return <AppProvider><Shell /></AppProvider>;
 }

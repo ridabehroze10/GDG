@@ -1,0 +1,18 @@
+{
+  "reducedMotionTransition": "0.001s",
+  "chatTextareaDir": "auto",
+  "innerHTMLUsed": false,
+  "keyInDom": false,
+  "keyboardFocus": "SELECT outline=none",
+  "backdropSupported": true,
+  "sidepanel320Overflow": 0,
+  "popupWidth": 400,
+  "popupRequests": [
+    "GET /health",
+    "GET /popup.html",
+    "GET /evidence.json",
+    "GET /api/sessions",
+    "GET /api/memory/f85d5889-6593-4012-a459-52ded496f464"
+  ],
+  "popupNonGetRequests": 0
+}
