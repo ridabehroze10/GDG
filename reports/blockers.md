@@ -1,8 +1,21 @@
-1. **Coverage needs owner approval for more live calls.** 99/100 generation calls are used. The candidate has 3 live paired cases (A01, A02, and the L03 fault injection); 8 are required, including Urdu script and correction. Finishing needs about 56 more generation calls: re-run cases U01 C01 U04 C03 X01 N01 Q01 G01 (about 32), the warm workload W01 (about 13), and spare. That means raising the generation-call cap to about 160 while the $2.75 dollar ceiling stays. The agent's attempt to raise the cap itself was blocked, correctly; this is the owner's decision.
-2. **Security needs a human risk decision** on 11 unfixable Debian base-image CVEs (47 HIGH package findings). The alternative is switching to a minimal or distroless base image and rescanning.
-3. **The Efficiency gate fails on the evidence so far.** Single-question cold starts on about 2k-token histories: −0.8% net including one-time extraction, +47.9% excluding it. The warm and long-history workloads, where savings should amortise, are part of blocker 1.
-4. **Billing is not reconciled** with Cloud Billing (lag). All costs are receipt × price-table estimates. Cloud Build image scans (2 builds) ran on the free tier; small GCS artifacts are stored under `run-sources-…/qa-scan/`.
+**Resolved:** Coverage (15 live paired cases on the candidate), Recovery (live fault-injection fallback), container scan (Cloud Build image; the deployed image rescanned with the same result), and the call budget (owner raised the cap to 160 for local runs).
 
-Resolved since the first report: container scan run; live recovery (fault-injection fallback) observed.
+**Owner decisions recorded:** `budget_approval.json` (generation cap 160, $2.75 unchanged) and `risk_acceptance.json` (11 unfixable Debian CVEs, expires 2027-01-04).
 
-Protocol deviations to disclose: revisions 00001/00002 were deployed before the QA protocol was received; the Cloud Run timeout is 300 s, not 60 s; router thresholds were calibrated on the 10 default cases.
+**Deployment record:**
+- The owner explicitly requested deployment while the gate was still NO-GO, before the coverage run finished.
+- Revision `tokenequity-rc-2211284` was deployed privately (IAM required; no public invoker). Image `sha256:8cf97501…` was rebuilt from source and Trivy-rescanned: 0 fixable HIGH/CRITICAL, 0 secrets.
+- API key rotated: new secret version 2. Version 1 is still **enabled** (disabling it was left to the owner).
+- Post-deploy smoke checks: no Google identity → 403; no or wrong app key → 401; correct key → 200; Firestore ok; cloud admin resume → 403.
+- The deployed service keeps `APP_MAX_GENERATION_CALLS=100`, and the shared counter is at 144, so live inference on the deployed service is refused by the budget guard until the owner raises the cloud cap.
+
+**Caveats that PASS marks do not show:**
+- Efficiency passes only narrowly: +2.68% weighted net generation tokens including all one-time prep (10 cold cases, 6 of them negative).
+- **Estimated cost was higher with the optimizer in every workload class measured:** cold start −72% (8 cases in the latest run); warm 4-question session −53%.
+- Warm sessions reach about +21–29% token savings per question after setup, but the one-time setup (−84% on the first question) is not recovered within 4 questions.
+- Optimized latency median is about 30 s, versus about 7 s for full context.
+- 1 unknown-usage call (a timeout in the last-N comparison arm on C03). It is not part of any savings claim, but its reservation counts as possible spend.
+- Single run per case on synthetic fixtures; descriptive evidence only.
+- Billing not yet reconciled with Cloud Billing.
+
+Protocol deviations: revisions 00001/00002 were deployed before the QA protocol was received; Cloud Run timeout is 300 s, not 60 s; router thresholds were calibrated on the 10 default cases.

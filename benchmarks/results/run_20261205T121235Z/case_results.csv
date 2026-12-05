@@ -1,0 +1,37 @@
+case,kind,category,language,arm,pass_final,pass_first_attempt,critical_correct,critical_total,input_tokens,generation_tokens,overhead_tokens,prep_overhead_tokens,embedding_tokens,cost_usd,latency_ms,fallback,mode_used,raw_turn_recall,evidence_recall,error,failed_fields
+U01,cold_start,multilingual,urdu_script,full,True,True,1,1,2090,2106,0,0,0,0.0016275,23459,False,full,,,,
+U01,cold_start,multilingual,urdu_script,truncated,False,False,0,1,791,803,0,0,0,0.00063825,4936,False,last-6,,,,"{""budget_amount"": {""expected"": 50000, ""actual"": null, ""correct"": false, ""critical"": true}}"
+U01,cold_start,multilingual,urdu_script,optimized,True,True,1,1,970,1453,0,974,1940,0.00254975,29444,False,balanced,1.0,1.0,,
+C01,cold_start,correction,roman_urdu,full,True,True,1,1,2117,2144,0,0,0,0.001689,19245,False,full,,,,
+C01,cold_start,correction,roman_urdu,truncated,False,False,0,1,803,1089,0,0,0,0.00167475,8107,False,last-6,,,,"{""active_budget_pkr"": {""expected"": 75000, ""actual"": null, ""correct"": false, ""critical"": true}, ""previous_budget_pkr"": {""expected"": 50000, ""actual"": null, ""correct"": false, ""critical"": false}}"
+C01,cold_start,correction,roman_urdu,optimized,True,True,1,1,1040,1242,0,1075,1943,0.0015445,31453,False,balanced,1.0,1.0,,
+U04,cold_start,multilingual,mixed,full,True,True,2,2,2088,2104,0,0,0,0.001626,6121,False,full,,,,
+U04,cold_start,multilingual,mixed,truncated,False,False,0,2,723,896,0,0,0,0.001191,17254,False,last-6,,,,"{""product"": {""expected"": ""SQL Server"", ""actual"": null, ""correct"": false, ""critical"": true}, ""error_code"": {""expected"": ""18456"", ""actual"": null, ""correct"": false, ""critical"": true}}"
+U04,cold_start,multilingual,mixed,optimized,True,True,2,2,868,887,0,1006,1928,0.00073025,62470,False,balanced,1.0,1.0,,
+C03,cold_start,correction,english,full,True,True,2,2,2124,2140,0,0,0,0.001653,8532,False,full,,,,
+C03,cold_start,correction,english,truncated,,,,,,0,0,0,0,0.0,50918,False,last-6,,,timeout,
+C03,cold_start,correction,english,optimized,True,True,2,2,983,1156,0,1218,1953,0.0013922,31525,False,balanced,1.0,1.0,,
+X01,cold_start,long_history,roman_urdu,full,True,True,1,1,4653,4707,0,0,0,0.00369225,5853,False,full,,,,
+X01,cold_start,long_history,roman_urdu,truncated,False,False,0,1,738,908,0,0,0,0.001191,5434,False,last-6,,,,"{""max_monthly_hosting_pkr"": {""expected"": 0, ""actual"": null, ""correct"": false, ""critical"": true}}"
+X01,cold_start,long_history,roman_urdu,optimized,True,True,1,1,940,953,0,1266,4521,0.00076095,38579,False,balanced,1.0,1.0,,
+N01,cold_start,no_context_needed,english,full,True,True,1,1,2032,2041,0,0,0,0.00155775,34987,False,full,,,,
+N01,cold_start,no_context_needed,english,truncated,True,True,1,1,738,858,0,0,0,0.0010035,5644,False,last-6,,,,
+N01,cold_start,no_context_needed,english,optimized,True,True,1,1,2460,2469,0,934,1893,0.00188335,59737,True,strict,1.0,1.0,,
+Q01,cold_start,exact_quotation,english,full,True,True,1,1,2047,2058,0,0,0,0.0015765,5456,False,full,,,,
+Q01,cold_start,exact_quotation,english,truncated,False,False,0,1,743,749,0,0,0,0.00057975,5180,False,last-6,,,,"{""tagline"": {""expected"": ""Compress tokens, not intelligence"", ""actual"": null, ""correct"": false, ""critical"": true}}"
+Q01,cold_start,exact_quotation,english,optimized,True,True,1,1,920,936,0,956,1908,0.0007574,25471,False,balanced,1.0,1.0,,
+G01,cold_start,negation_paraphrase,english,full,True,True,1,1,2038,2047,0,0,0,0.00156225,5576,False,full,,,,
+G01,cold_start,negation_paraphrase,english,truncated,True,True,1,1,728,1301,0,0,0,0.00269475,8719,False,last-6,,,,
+G01,cold_start,negation_paraphrase,english,optimized,True,True,1,1,916,1085,0,1071,1890,0.00132755,50103,False,balanced,1.0,1.0,,
+W01.q1,warm_session,warm_session,roman_urdu+english,full,True,True,1,1,1529,1715,0,0,0,0.00184425,7296,False,full,,,,
+W01.q1,warm_session,warm_session,roman_urdu+english,truncated,False,False,0,1,583,806,0,0,0,0.0012735,6422,False,last-6,,,,"{""max_budget_pkr"": {""expected"": 75000, ""actual"": null, ""correct"": false, ""critical"": true}}"
+W01.q1,warm_session,warm_session,roman_urdu+english,optimized,True,True,1,1,1112,1126,0,2023,1392,0.0008917,38810,False,balanced,,,,
+W01.q2,warm_session,warm_session,roman_urdu+english,full,True,True,2,2,1536,1548,0,0,0,0.001197,5788,False,full,,,,
+W01.q2,warm_session,warm_session,roman_urdu+english,truncated,False,False,0,2,590,928,0,0,0,0.00171,5960,False,last-6,,,,"{""backend"": {""expected"": ""Express"", ""actual"": ""Not specified in conversation"", ""correct"": false, ""critical"": true}, ""database"": {""expected"": ""MongoDB"", ""actual"": ""Not specified in conversation"", ""correct"": false, ""critical"": true}}"
+W01.q2,warm_session,warm_session,roman_urdu+english,optimized,True,True,2,2,1214,1226,0,0,25,0.0009605,8978,False,balanced,,,,
+W01.q3,warm_session,warm_session,roman_urdu+english,full,True,True,1,1,1523,1583,0,0,0,0.00136725,5052,False,full,,,,
+W01.q3,warm_session,warm_session,roman_urdu+english,truncated,True,True,1,1,577,1020,0,0,0,0.002094,7513,False,last-6,,,,
+W01.q3,warm_session,warm_session,roman_urdu+english,optimized,True,True,1,1,1011,1170,0,0,24,0.0013593,10228,False,balanced,,,,
+W01.q4,warm_session,warm_session,roman_urdu+english,full,True,True,2,2,1566,1670,0,0,0,0.0015645,10855,False,full,,,,
+W01.q4,warm_session,warm_session,roman_urdu+english,truncated,True,True,2,2,620,724,0,0,0,0.000855,5529,False,last-6,,,,
+W01.q4,warm_session,warm_session,roman_urdu+english,optimized,True,True,2,2,1064,1179,0,0,40,0.00123725,12006,False,balanced,,,,

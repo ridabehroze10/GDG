@@ -1,0 +1,28 @@
+{
+ "reviewer": "project owner (explicit in-session answer: 'I accept the risk')",
+ "date": "2026-12-05",
+ "expires": "2027-01-04",
+ "accepted_vulnerability_ids": [
+  "CVE-2026-76642",
+  "CVE-2026-78408",
+  "CVE-2026-78409",
+  "CVE-2026-78410",
+  "CVE-2026-54369",
+  "CVE-2025-69720",
+  "CVE-2026-119373",
+  "CVE-2026-119374",
+  "CVE-2026-119379",
+  "CVE-2026-16742",
+  "CVE-2026-9538"
+ ],
+ "agent_applicability_assessment": {
+  "CVE-2026-76642/78408/78409/78410 (util-linux mount, nsenter, X-mount)": "Not reachable: the app never invokes mount/nsenter; the container runs as non-root uid 10001 on Cloud Run's sandbox, without mount privileges.",
+  "CVE-2026-54369 (libacl symlink traversal)": "Not reachable: the app performs no ACL operations.",
+  "CVE-2025-69720 (ncurses buffer overflow)": "Not reachable: no terminal or terminfo processing of untrusted input.",
+  "CVE-2026-119373/119374/119379 (sqlite FTS5, session)": "Not reachable: the app does not use sqlite (storage is Firestore). libsqlite3 is present only because CPython links it.",
+  "CVE-2026-16742 (systemd-homed)": "Not reachable: systemd and homed do not run in the container.",
+  "CVE-2026-9538 (perl Archive::Tar)": "Not reachable: no perl is executed by the app."
+ },
+ "mitigation_plan": "No Debian fix is available on 2026-12-05. Rebuild and rescan when Debian publishes fixes, or move to a distroless or minimal Python base, which removes util-linux, ncurses, perl and systemd libraries entirely.",
+ "scope": "Image built from commit 221128449ff066f700583d33f91a2ffd985ba51a (sha256:ccd0b4a7a456a70436f0d1c17dc2a46a7cb4ed18ff57e849b5ff04a3f0d7d532), Trivy 0.77.0, DB 2026-12-05. Rescan before any deployment; acceptance lapses on expiry or new findings."
+}

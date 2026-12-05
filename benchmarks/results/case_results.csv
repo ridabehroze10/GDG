@@ -7,3 +7,39 @@ A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,truncated,True,True,1,1,790,
 A02,cli-d948b57ada06,low_similarity_fact,roman_urdu,optimized,True,True,1,1,968,1032,0,987,0.0009732,31101,False,,{}
 L03+fault,fault-d636cd4190,fault_injection,english,full,True,True,1,1,2095,2176,0,0,0.001875,7862,False,,{}
 L03+fault,fault-d636cd4190,fault_injection,english,optimized,True,True,1,1,2530,2609,0,1142,0.00220175,31611,True,,{}
+U01,cli-53cac898cde7,multilingual,urdu_script,full,True,True,1,1,2090,2106,0,0,0.0016275,23459,False,,{}
+U01,cli-53cac898cde7,multilingual,urdu_script,truncated,False,False,0,1,791,803,0,0,0.00063825,4936,False,,"{""budget_amount"": {""expected"": 50000, ""actual"": null, ""correct"": false, ""critical"": true}}"
+U01,cli-53cac898cde7,multilingual,urdu_script,optimized,True,True,1,1,970,1453,0,974,0.00254975,29444,False,,{}
+C01,cli-53cac898cde7,correction,roman_urdu,full,True,True,1,1,2117,2144,0,0,0.001689,19245,False,,{}
+C01,cli-53cac898cde7,correction,roman_urdu,truncated,False,False,0,1,803,1089,0,0,0.00167475,8107,False,,"{""active_budget_pkr"": {""expected"": 75000, ""actual"": null, ""correct"": false, ""critical"": true}, ""previous_budget_pkr"": {""expected"": 50000, ""actual"": null, ""correct"": false, ""critical"": false}}"
+C01,cli-53cac898cde7,correction,roman_urdu,optimized,True,True,1,1,1040,1242,0,1075,0.0015445,31453,False,,{}
+U04,cli-53cac898cde7,multilingual,mixed,full,True,True,2,2,2088,2104,0,0,0.001626,6121,False,,{}
+U04,cli-53cac898cde7,multilingual,mixed,truncated,False,False,0,2,723,896,0,0,0.001191,17254,False,,"{""product"": {""expected"": ""SQL Server"", ""actual"": null, ""correct"": false, ""critical"": true}, ""error_code"": {""expected"": ""18456"", ""actual"": null, ""correct"": false, ""critical"": true}}"
+U04,cli-53cac898cde7,multilingual,mixed,optimized,True,True,2,2,868,887,0,1006,0.00073025,62470,False,,{}
+C03,cli-53cac898cde7,correction,english,full,True,True,2,2,2124,2140,0,0,0.001653,8532,False,,{}
+C03,cli-53cac898cde7,correction,english,truncated,,,,,,0,0,0,0.0,50918,False,timeout,{}
+C03,cli-53cac898cde7,correction,english,optimized,True,True,2,2,983,1156,0,1218,0.0013922,31525,False,,{}
+X01,cli-53cac898cde7,long_history,roman_urdu,full,True,True,1,1,4653,4707,0,0,0.00369225,5853,False,,{}
+X01,cli-53cac898cde7,long_history,roman_urdu,truncated,False,False,0,1,738,908,0,0,0.001191,5434,False,,"{""max_monthly_hosting_pkr"": {""expected"": 0, ""actual"": null, ""correct"": false, ""critical"": true}}"
+X01,cli-53cac898cde7,long_history,roman_urdu,optimized,True,True,1,1,940,953,0,1266,0.00076095,38579,False,,{}
+N01,cli-53cac898cde7,no_context_needed,english,full,True,True,1,1,2032,2041,0,0,0.00155775,34987,False,,{}
+N01,cli-53cac898cde7,no_context_needed,english,truncated,True,True,1,1,738,858,0,0,0.0010035,5644,False,,{}
+N01,cli-53cac898cde7,no_context_needed,english,optimized,True,True,1,1,2460,2469,0,934,0.00188335,59737,True,,{}
+Q01,cli-53cac898cde7,exact_quotation,english,full,True,True,1,1,2047,2058,0,0,0.0015765,5456,False,,{}
+Q01,cli-53cac898cde7,exact_quotation,english,truncated,False,False,0,1,743,749,0,0,0.00057975,5180,False,,"{""tagline"": {""expected"": ""Compress tokens, not intelligence"", ""actual"": null, ""correct"": false, ""critical"": true}}"
+Q01,cli-53cac898cde7,exact_quotation,english,optimized,True,True,1,1,920,936,0,956,0.0007574,25471,False,,{}
+G01,cli-53cac898cde7,negation_paraphrase,english,full,True,True,1,1,2038,2047,0,0,0.00156225,5576,False,,{}
+G01,cli-53cac898cde7,negation_paraphrase,english,truncated,True,True,1,1,728,1301,0,0,0.00269475,8719,False,,{}
+G01,cli-53cac898cde7,negation_paraphrase,english,optimized,True,True,1,1,916,1085,0,1071,0.00132755,50103,False,,{}
+W01.q1,cli-53cac898cde7,warm_session,roman_urdu+english,full,True,True,1,1,1529,1715,0,0,0.00184425,7296,False,,{}
+W01.q1,cli-53cac898cde7,warm_session,roman_urdu+english,truncated,False,False,0,1,583,806,0,0,0.0012735,6422,False,,"{""max_budget_pkr"": {""expected"": 75000, ""actual"": null, ""correct"": false, ""critical"": true}}"
+W01.q1,cli-53cac898cde7,warm_session,roman_urdu+english,optimized,True,True,1,1,1112,1126,0,2023,0.0008917,38810,False,,{}
+W01.q2,cli-53cac898cde7,warm_session,roman_urdu+english,full,True,True,2,2,1536,1548,0,0,0.001197,5788,False,,{}
+W01.q2,cli-53cac898cde7,warm_session,roman_urdu+english,truncated,False,False,0,2,590,928,0,0,0.00171,5960,False,,"{""backend"": {""expected"": ""Express"", ""actual"": ""Not specified in conversation"", ""correct"": false, ""critical"": true}, ""database"": {""expected"": ""MongoDB"", ""actual"": ""Not specified in conversation"", ""correct"": false, ""critical"": true}}"
+W01.q2,cli-53cac898cde7,warm_session,roman_urdu+english,optimized,True,True,2,2,1214,1226,0,0,0.0009605,8978,False,,{}
+W01.q3,cli-53cac898cde7,warm_session,roman_urdu+english,full,True,True,1,1,1523,1583,0,0,0.00136725,5052,False,,{}
+W01.q3,cli-53cac898cde7,warm_session,roman_urdu+english,truncated,True,True,1,1,577,1020,0,0,0.002094,7513,False,,{}
+W01.q3,cli-53cac898cde7,warm_session,roman_urdu+english,optimized,True,True,1,1,1011,1170,0,0,0.0013593,10228,False,,{}
+W01.q4,cli-53cac898cde7,warm_session,roman_urdu+english,full,True,True,2,2,1566,1670,0,0,0.0015645,10855,False,,{}
+W01.q4,cli-53cac898cde7,warm_session,roman_urdu+english,truncated,True,True,2,2,620,724,0,0,0.000855,5529,False,,{}
+W01.q4,cli-53cac898cde7,warm_session,roman_urdu+english,optimized,True,True,2,2,1064,1179,0,0,0.00123725,12006,False,,{}

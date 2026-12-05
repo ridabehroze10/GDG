@@ -156,15 +156,9 @@ updated.
 
 ## Verification status
 
-See `reports/RELEASE_GATE.md`. The automated gate result as of commit `3d54fd4` is **NO-GO**:
+See `reports/RELEASE_GATE.md`. As of 2026-12-05, all automated gates pass, with owner-recorded budget and risk decisions. On 15 live paired cases:
+- Quality matched full context: 15/15 passed, 0 critical failures.
+- Net generation-token savings including all one-time prep were only +2.7% on cold starts, and estimated **cost was higher** with the optimizer (cold −72%, 4-question warm session −53%).
+- Optimized requests are about 4× slower.
 
-- **Build:** PASS.
-- **Privacy:** PASS.
-- **Quality:** PASS on 2 live held-out cases.
-- **Security:** NOT RUN, because the container image scan was blocked.
-- **Coverage / Recovery:** NOT RUN, because only 2 live cases fit the remaining call budget.
-- **Budget:** FAIL, with 96/100 generation calls used.
-- **Efficiency:** FAIL. Net generation-token savings were −0.8% including one-time prep, on single-question cold starts
-  over ~2k-token histories. Excluding prep they were +47.9%.
-
-No deployment of the candidate has been made or approved.
+The service is deployed privately as revision `tokenequity-rc-2211284`. Details and caveats are in `reports/blockers.md`.
